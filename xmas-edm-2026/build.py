@@ -32,7 +32,7 @@ def pax_grid(slug,paxes):
     cells=[]
     for i,x in enumerate(paxes):
         url=L(f'https://aoaodelivery.com/product/{x}pax-christmas-set-{slug}/')
-        st=('background:#C8A24A;border:1px solid #C8A24A;color:#111111;' if i==0 else 'background:#ffffff;border:1px solid #1A1A1A;color:#1A1A1A;')
+        st='background:#C8A24A;border:1px solid #C8A24A;color:#111111;'
         cells.append(f'<td align="center" style="padding:3px;"><a {A(url)} style="display:block;{st}padding:7px 4px;font-size:12.5px;font-weight:bold;text-decoration:none;white-space:nowrap;">{x.replace("-","–")} 人</a></td>')
     rows=[cells[i:i+3] for i in range(0,len(cells),3)]
     rows=[r+['<td style="padding:3px;"></td>']*(3-len(r)) for r in rows]
@@ -103,12 +103,12 @@ html=f'''<!-- Kitchen AO 2026 聖誕 EDM｜11/30 MEGA79 最後一日｜版型沿
 <tr><td align="center" style="padding:10px 30px 32px;background:#F3E7D2;"><p style="margin:0;font-size:15px;font-weight:bold;"><a {A(L(LP,'ao-menu'))} style="color:#9A7B2E;text-decoration:underline;">查看完整聖誕餐牌</a></p></td></tr>
 
 <tr><td style="padding:0;background:#111111;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td class="stack" width="45%" valign="middle" style="padding:0;font-size:0;line-height:0;background:#000000;"><a {A(L(TREE))}><img src="{U}IMG_3545-600x600.jpg" width="306" alt="聖誕樹芝士火腿拼盤：三款火腿、迷你水牛芝士及橄欖砌成立體聖誕樹" style="width:100%;max-width:306px;height:auto;display:block;border:0;"></a></td>
-<td class="stack" width="55%" valign="middle" align="center" style="padding:28px 22px;text-align:center;">
+<td class="stack" width="42%" valign="middle" style="padding:0;font-size:0;line-height:0;background:#000000;"><a {A(L(TREE))}><img src="https://expandsolutionshk.github.io/kitchenao-edm/xmas-edm-2026/img/tree-platter.jpg?v=1" width="270" alt="聖誕樹芝士火腿拼盤：三款火腿、迷你水牛芝士及橄欖砌成立體聖誕樹" style="width:100%;max-width:270px;height:auto;display:block;border:0;margin:0 auto;"></a></td>
+<td class="stack" width="58%" valign="middle" align="center" style="padding:28px 18px;text-align:center;">
 <p style="margin:0 0 8px;color:#C8A24A;font-size:11.5px;font-weight:bold;letter-spacing:3px;">NEW・聖誕神秘單品</p>
 <p style="margin:0 0 6px;color:#ffffff;font-size:22px;line-height:29px;font-weight:800;">聖誕樹芝士火腿拼盤</p>
 <p style="margin:0 0 12px;color:#E4C77E;{SER}font-size:15px;">Coppa・Salame・Pepperoni</p>
-<p style="margin:0 0 14px;color:#CFC7B8;font-size:14px;line-height:22px;">三款火腿．三種口感，配迷你水牛芝士、生果及橄欖砌成立體聖誕樹，一上桌即成全場焦點。</p>
+<p style="margin:0 0 14px;color:#CFC7B8;font-size:14px;line-height:22px;">三款火腿．三種口感<br>配迷你水牛芝士、生果及橄欖<br>砌成立體聖誕樹，一上桌即成全場焦點</p>
 <p style="margin:0 0 16px;"><span style="display:inline-block;background:#C8A24A;color:#111111;font-size:13px;font-weight:bold;letter-spacing:2px;padding:6px 12px;">所有聖誕套餐均可加配</span></p>
 <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td align="center" style="border:1px solid #C8A24A;border-radius:40px;"><a {A(L(TREE))} style="display:inline-block;padding:11px 26px;color:#E4C77E;font-size:15px;font-weight:bold;letter-spacing:1px;text-decoration:none;border-radius:40px;">查看加配</a></td></tr></table>
 </td></tr></table></td></tr>
@@ -120,6 +120,9 @@ html=f'''<!-- Kitchen AO 2026 聖誕 EDM｜11/30 MEGA79 最後一日｜版型沿
 <tr><td align="center" style="padding:34px 40px;background:#1A1A1A;"><p style="margin:0 0 6px;color:#C8A24A;font-size:12px;font-weight:bold;letter-spacing:3px;">CORPORATE</p><p style="margin:0 0 16px;color:#ffffff;font-size:18px;line-height:26px;">公司聖誕派對、年會或 100 人以上活動</p>
 <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td align="center" bgcolor="#ffffff" style="border-radius:40px;"><a {A(WA)} style="display:inline-block;padding:13px 30px;color:#9A7B2E;font-size:17px;font-weight:bold;letter-spacing:1px;text-decoration:none;border-radius:40px;">📱 WhatsApp 即時查詢</a></td></tr></table>
 <p style="margin:14px 0 0;font-size:15px;"><a {A(L('https://aoaodelivery.com/catering-quote-enquiry/'))} style="color:#C8A24A;">或填免費報價查詢</a></p></td></tr>
+
+<tr><td align="center" style="padding:30px 30px;background:#F6F1E7;"><p style="margin:0 0 6px;color:#9A7B2E;font-size:12px;font-weight:bold;letter-spacing:3px;">KOL 實測</p><p style="margin:0 0 6px;color:#1A1A1A;font-size:19px;line-height:27px;font-weight:800;">Foodie.ycy 美食實測｜真實食記</p><p style="margin:0 0 16px;color:#7A7268;font-size:14px;line-height:22px;">看看 @foodie.ycy 點樣評 Kitchen AO</p>
+<table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td align="center" bgcolor="#1A1A1A" style="background:#1A1A1A;border-radius:40px;"><a href="https://www.instagram.com/reel/DgSSCK7SsXW/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 28px;color:#E4C77E;font-size:15px;font-weight:bold;letter-spacing:1px;text-decoration:none;border-radius:40px;">▶ 在 Instagram 觀看 Reels</a></td></tr></table></td></tr>
 
 <tr><td align="center" style="padding:22px 30px;background:#241A12;"><img src="https://aoaodelivery.com/wp-content/uploads/2026/07/kitchenAO_logo-white.png" width="120" alt="Kitchen AO" style="width:120px;height:auto;margin:0 auto 10px;display:block;">
 <p style="margin:0 0 6px;color:#C9B18A;font-size:14px;line-height:18px;">WhatsApp +852 6901 1987 ｜ <a href="https://www.instagram.com/kitchen.ao/" target="_blank" rel="noopener noreferrer" style="color:#C9B18A;">IG @kitchen.ao</a> ｜ <a href="https://www.facebook.com/Kitchen.ao.official/" target="_blank" rel="noopener noreferrer" style="color:#C9B18A;">Facebook</a></p>
