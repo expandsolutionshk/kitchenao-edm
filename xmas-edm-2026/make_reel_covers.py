@@ -6,7 +6,7 @@ H=os.path.dirname(os.path.abspath(__file__))
 W,HH=540,960
 def play(im):
     ov=Image.new('RGBA',im.size,(0,0,0,0));d=ImageDraw.Draw(ov)
-    cx,cy,r=W//2,HH//2,64
+    cx,cy,r=W//2,HH//2,74
     d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=(0,0,0,110),outline=(255,255,255,235),width=5)
     d.polygon([(cx-20,cy-32),(cx-20,cy+32),(cx+34,cy)],fill=(255,255,255,240))
     g=Image.new('RGBA',im.size,(0,0,0,0));gd=ImageDraw.Draw(g)
