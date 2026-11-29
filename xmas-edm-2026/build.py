@@ -13,7 +13,7 @@ WA='https://wa.me/85269011987?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3
 TREE='https://aoaodelivery.com/product/christmas-tree-cold-cut-cheese-platter/'
 A=lambda u:f'href="{u}" target="_blank" rel="noopener noreferrer"'
 F="font-family:Arial,'PingFang HK','Microsoft JhengHei',sans-serif;"
-SER="font-family:Georgia,'Times New Roman',serif;font-style:italic;"
+SER="font-family:Baskerville,'Baskerville Old Face',Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;letter-spacing:.02em;"
 
 def head_title(eyb, t, sub='', dark=False):
     c1='#C8A24A' if dark else '#9A7B2E'; c2='#ffffff' if dark else '#1A1A1A'; c3='#CFC7B8' if dark else '#7A7268'; bg='#1A1A1A' if dark else '#ffffff'
@@ -74,7 +74,6 @@ html=f'''<!-- Kitchen AO 2026 聖誕 EDM｜11/30 MEGA79 最後一日｜版型沿
 
 <tr><td style="padding:11px 24px;background:#FBF7EE;border-bottom:1px solid #EEE6D6;"><div style="font-size:14.5px;color:#1A1A1A;font-weight:bold;">{{{{contact.first_name|"朋友"}}}}，你好 🎄</div><div style="font-size:13.5px;color:#9A8f7e;margin-top:3px;">電子報・2026 年 11 月・聖誕號</div></td></tr>
 
-<tr><td style="padding:0;background:#0F2A22;font-size:0;line-height:0;"><a {A(L(LP))}><img src="{U}26XMAS-banner-1536x648.jpg" width="680" alt="Kitchen AO 聖誕到會 2026：MEGA79 聖誕套餐七九折，11 月 30 日 23:59 前" style="width:100%;max-width:680px;height:auto;display:block;border:0;"></a></td></tr>
 
 <tr><td style="padding:24px 22px 26px;background:#000000;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#000000" style="background:#000000;border:1px solid #C8A24A;"><tr>
 <td class="stack pm" width="56%" valign="middle" style="padding:30px 10px 30px 30px;">
@@ -91,10 +90,9 @@ html=f'''<!-- Kitchen AO 2026 聖誕 EDM｜11/30 MEGA79 最後一日｜版型沿
 <td class="stack pi" width="44%" valign="middle" style="padding:20px 20px 20px 0;font-size:0;line-height:0;"><a {A(L(LP,'ao-dish-details'))}><img src="https://expandsolutionshk.github.io/kitchenao-edm/xmas-edm-2026/img/promo-set.jpg?v=4" width="260" alt="2026 聖誕新菜：聖誕馴鹿脆脆開心果朱古力撻" style="width:100%;max-width:260px;height:auto;display:block;border:0;margin-left:auto;"></a></td>
 </tr></table></td></tr>
 
-<tr><td align="center" style="padding:34px 40px 6px;background:#ffffff;"><p style="margin:0 0 12px;color:#9A7B2E;{SER}font-size:21px;">Open the Box! It&#8217;s Christmas!</p><p style="margin:0 auto;max-width:470px;color:#5d534d;font-size:15.5px;line-height:1.95;">慢煮數小時，煙燻數分鐘，開箱驚喜只需一秒。今年聖誕，交給 Kitchen AO：寶箱牛翼板肉、原隻黃油雞，配八款 XMAS SPECIAL 全新菜式，5 至 100 人都有合適套餐。網上落單輸入 <b style="color:#1A1A1A;">MEGA79</b>，聖誕套餐即享七九折（11月30日23:59 前使用）；之後輸入 <b style="color:#1A1A1A;">EARLY88</b>，仍享八八折（12月13日23:59 前使用）。</p></td></tr>
-<tr><td align="center" style="padding:20px 30px 30px;background:#ffffff;">{btn('立即預訂聖誕套餐', L(LP))}</td></tr>
+<tr><td align="center" style="padding:38px 28px 34px;background:#111111;"><p style="margin:0 0 12px;color:#C8A24A;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:4px;">CHRISTMAS CATERING 2026</p><p style="margin:0 0 10px;color:#ffffff;{SER}font-size:27px;line-height:34px;">Open the Box! It&#8217;s Christmas!</p><p style="margin:0 0 10px;color:#D8D0C2;{SER}font-size:16px;line-height:24px;">Hours to slow-cook. Minutes to smoke. One second to <span style="color:#E4C77E;">WOW</span></p><p style="margin:0 0 14px;color:#A89F90;font-size:14px;line-height:22px;letter-spacing:1px;">慢煮數小時，煙燻數分鐘，開箱驚喜只需一秒。</p><p style="margin:0 0 16px;color:#C8A24A;font-size:13px;letter-spacing:10px;">✦✦✦</p><p style="margin:0 auto 24px;max-width:470px;color:#E4C77E;font-size:15px;line-height:1.9;">今年聖誕，交給 Kitchen AO<br>寶箱牛翼板肉、原隻黃油雞<br>配八款 XMAS SPECIAL 全新菜式<br>5 至 100 人都有合適套餐</p><table role="presentation" cellpadding="0" cellspacing="0" align="center" width="100%" style="margin:0 auto;width:100%;max-width:300px;"><tr><td align="center" bgcolor="#C8A24A" style="background:#C8A24A;"><a {A(L(LP))} style="display:block;padding:15px 20px;color:#111111;font-size:16px;font-weight:bold;letter-spacing:3px;text-decoration:none;text-align:center;">立即預訂聖誕套餐</a></td></tr></table></td></tr>
 
-{head_title('THREE CHRISTMAS SERIES','三大聖誕套餐系列','每款均可配八款 XMAS SPECIAL 全新菜式')}
+{head_title('THREE CHRISTMAS SERIES','三大聖誕套餐系列')}
 {''.join(set_row(*s) for s in SETS)}
 <tr><td style="padding:0 0 18px;background:#ffffff;font-size:0;line-height:0;">&nbsp;</td></tr>
 
@@ -115,6 +113,7 @@ html=f'''<!-- Kitchen AO 2026 聖誕 EDM｜11/30 MEGA79 最後一日｜版型沿
 </td></tr></table></td></tr>
 
 <tr><td align="center" style="padding:26px 30px 6px;background:#ffffff;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF7EE;border:1px solid #C8A24A;border-radius:14px;"><tr><td align="left" style="padding:16px 18px;"><p style="margin:0;color:#8a5a00;font-size:15px;font-weight:700;line-height:1.9;">🏷️ MEGA79：聖誕套餐七九折，11月30日23:59 前使用<br>🏷️ EARLY88：聖誕套餐八八折，12月13日23:59 前使用<br>📅 聖誕套餐供應及送貨日期：12 月 12 日至 27 日<br>🚚 平安夜及聖誕節送貨時段有限，宜盡早預訂<br>🎄 聖誕樹芝士火腿拼盤：所有聖誕套餐均可加配</p></td></tr></table></td></tr>
+<tr><td style="padding:16px 30px 0;background:#ffffff;font-size:0;line-height:0;"><a {A(L(LP))}><img src="{U}26XMAS-banner-1536x648.jpg" width="620" alt="Kitchen AO 聖誕到會 2026 聖誕套餐早鳥優惠" style="width:100%;max-width:620px;height:auto;display:block;border:0;"></a></td></tr>
 <tr><td align="center" style="padding:18px 30px 30px;background:#ffffff;">{btn('立即預訂聖誕套餐', L(LP), w=300)}{btn('WhatsApp 查詢', WA, dark=False, w=300)}</td></tr>
 <tr><td style="padding:0 30px 26px;background:#ffffff;"><p style="margin:0;color:#9A8F7E;font-size:12px;line-height:19px;">條款：優惠碼 MEGA79 只適用於 2026 年 11 月 30 日 23:59 前、EARLY88 只適用於 2026 年 12 月 13 日 23:59 前於網站完成付款的聖誕套餐訂單；聖誕套餐於 2026 年 12 月 12 日至 27 日供應及送貨；全港限量套餐送完即止；如有任何爭議，Kitchen AO 保留最終決定權。</p></td></tr>
 
