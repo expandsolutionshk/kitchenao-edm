@@ -18,18 +18,25 @@ P = 'https://aoaodelivery.com'
 E = html.escape
 
 PAGES = {
- 'LP':    ('聖誕到會 Landing page（中文）', '建議新增：/product-category/christmas-set/'),
- 'LP-EN': ('聖誕到會 Landing page（英文）', '建議新增：/en/product-category/christmas-set/'),
- 'OLD':   ('舊 Blog：聖誕到會（Landing page 上線當日 301）', '/blog/christmas-catering-hong-kong/'),
+ 'LP':    ('聖誕到會 Landing page（中文）', '/catering/christmas/（11-19 已上線）'),
+ 'LP-EN': ('聖誕到會 Landing page（英文）', '/en/catering/christmas/（11-19 已上線）'),
+ 'OLD':   ('舊 Blog：聖誕到會（⚠ 仍上線，未 301）', '/blog/christmas-catering-hong-kong/（11-29 檢查：仍 200，Title 仍寫 2025）'),
  'B2':    ('Blog 2｜香港人聖誕餐吃甚麼？聖誕小食及派對食物（新文章＋搵食工具）', '建議新增：/blog/christmas-food-hong-kong/'),
- 'SER':   ('三個系列子分類（牛翼板肉／原隻黃油雞／開箱雙寶）', '父分類 /product-category/christmas-set/ 之下'),
- 'PRD':   ('16 個聖誕套餐產品頁', '/product/…（草稿，未上線）'),
+ 'SER':   ('三個系列子分類（牛翼板肉／原隻黃油雞／開箱雙寶）', '父分類 /product-category/christmas-party-catering-set/ 之下（已上線）'),
+ 'PRD':   ('16 個聖誕套餐產品頁', '/product/{人數}pax-christmas-set-{系列}/（11-29 檢查：16 頁全部上線、可收錄）'),
+ 'ADD':   ('聖誕神秘單品分類＋聖誕樹芝士火腿拼盤（11-29 新增）', '建議網址：/product-category/christmas-party-catering-set/christmas-add-ons/ 及 /product/christmas-tree-cold-cut-cheese-platter/'),
  'X':     ('不放', ''),
 }
 
 R = []
 def add(pg, typ, kws, lang='中', use=''):
     for k in kws: R.append(dict(kw=k, pg=pg, typ=typ, lang=lang, use=use))
+
+# ---------- 聖誕神秘單品（11-29 新增）----------
+add('ADD', '主要', ['聖誕小食到會'], use='分類 Focus：Rank Math Title／分類描述首句')
+add('ADD', '主要', ['芝士拼盤'], use='產品 Focus：聖誕樹芝士火腿拼盤 SEO Title／簡短說明首句')
+add('ADD', '次要', ['聖誕拼盤', '冷肉拼盤', '芝士火腿拼盤', '聖誕食物到會'], use='產品及分類 Meta／商品說明 H2')
+add('ADD', '長尾', ['風乾火腿拼盤', '聖誕樹拼盤', '聖誕派對拼盤', 'charcuterie board'], use='商品說明內文（風乾火腿、聖誕樹造型、英文名）')
 
 # ---------- Landing page（交易型）----------
 add('LP', '主要', ['聖誕到會'], use='H1／Title／頁頂首段')
@@ -200,6 +207,18 @@ B2 = card('B2', '資訊型＋搵食工具｜新文章｜11 月中前上線', [
   '「聖誕派對食物」（12 月 1,300，競爭低）及約 70 個派對食物字由 Landing page 及舊 Blog 1 移到這篇，成為搵食工具的食物清單。「聖誕蛋糕」（12 月 14,800）只放在聖誕甜品一節，Kitchen AO 沒有售賣聖誕蛋糕，不宜作主攻。',
   '對手品牌字（快餐、連鎖店）只寫類別，不寫品牌名、不放連結。'],
   ['→ 聖誕 Landing page', '→ 單點小食', '→ 甜品', '→ 公司到會'])
+ADD_C = card('ADD', '交易型｜加配單品＋分類｜11-29 新增', [
+  ('Focus Keyword', '分類：<mark>聖誕小食到會</mark>；產品：<mark>芝士拼盤</mark>'),
+  ('SEO Title', '分類：聖誕小食到會｜聖誕神秘單品及派對加配｜Kitchen AO；產品：聖誕樹芝士火腿拼盤｜聖誕小食・芝士拼盤加配｜Kitchen AO'),
+  ('網址', '分類 slug 改 <code>christmas-add-ons</code>；產品 slug 改 <code>christmas-tree-cold-cut-cheese-platter</code>（現時中文＋emoji 網址太長），改後 301 舊網址'),
+  ('分工', '「聖誕小食」「聖誕派對小食」仍由 Blog 2 主攻（資訊型）；呢兩頁只做「聖誕小食到會」及「芝士拼盤／聖誕拼盤／冷肉拼盤」交易字')], [
+  '產品簡短說明：首句「所有聖誕套餐均可加配」＋三款火腿三種口感，再列 4 個賣點',
+  '產品說明 H2：聖誕樹芝士火腿拼盤：派對焦點芝士拼盤；H3：三種口感／風味平衡／色彩繽紛／立體聖誕樹',
+  '分類描述：2 句，首句含「聖誕小食到會」，連去 LP 及聖誕套餐分類'], [
+  '產品現價 $0：必須設價錢或改為只可隨套餐加配／WhatsApp 查詢，否則客人可 $0 落單。',
+  '產品名、Title 唔好放 emoji 🎄（搜尋結果可能被刪或顯示怪）。',
+  'LP 聖誕樹區「WhatsApp 查詢加配」可改連去產品頁；Blog 2「聖誕小食推介」清單亦連去產品頁。'],
+  ['← LP 聖誕樹區', '← Blog 2 聖誕小食清單', '→ LP（查看全部聖誕到會套餐）', '→ 聖誕套餐分類'])
 PRD_C = card('PRD', '交易型｜產品頁｜11-15 新增', [
   ('Focus Keyword', '牛翼板肉及開箱雙寶：<mark>聖誕到會＋人數</mark>（例如 聖誕到會6人）；原隻黃油雞：<mark>聖誕套餐＋人數</mark>（例如 聖誕套餐6人）'),
   ('SEO Title', '牛：{人數}人聖誕到會｜煙燻慢煮美國牛翼板肉寶藏箱｜Kitchen AO；雞：{人數}人聖誕套餐｜燒南乳香慢煮原隻黃油雞｜Kitchen AO；雙寶：{人數}人聖誕到會｜南乳原隻黃油雞×慢煮牛翼板肉｜Kitchen AO'),
@@ -221,7 +240,7 @@ PRD_C = card('PRD', '交易型｜產品頁｜11-15 新增', [
   '完整文案及 16 頁 SEO：Downloads／Kitchen AO 聖誕套餐 2026 商品說明及 SEO.xlsx'],
   ['← LP 按人數連入', '→ LP（查看全部聖誕到會套餐）', '→ 公司到會（12 人以上）', '→ 送貨需知'])
 SERC = f'''<div class="pc" id="SER" data-pg="SER"><div class="ph"><b>SER</b><span class="st">子分類｜11-15 新增</span><a class="anc" href="#SER" title="複製這頁的連結">🔗</a></div>
-<h3>三個系列子分類</h3><p class="u">父分類 /product-category/christmas-set/ 之下</p>{num('SER')}
+<h3>三個系列子分類</h3><p class="u">父分類 /product-category/christmas-party-catering-set/ 之下（已上線）：<code>treasure-box-beef/</code>、<code>golden-roast-chicken/</code>、<code>twin-treasures-chicken-beef/</code></p>{num('SER')}
 <ul class="iss"><li><b>聖誕寶藏箱．煙燻慢煮美國牛翼板肉盛宴｜聖誕套餐</b>：主攻「牛翼板肉聖誕套餐」，頁頂一段介紹寶箱煙燻慢煮美國牛翼板肉（全港限量 100 個），列 6 個人數。</li>
 <li><b>聖誕金雞獻禮．燒南乳香慢煮原隻黃油雞｜聖誕套餐</b>：主攻「聖誕燒雞套餐」，頁頂一段介紹燒南乳香慢煮原隻黃油雞，列 6 個人數。</li>
 <li><b>聖誕開箱雙寶｜聖誕套餐</b>：主攻「大型聖誕派對到會」，48 至 100 人，連去公司到會及報價查詢。</li>
@@ -230,7 +249,9 @@ _P = [('牛翼板肉','5-6','聖誕到會6人'),('牛翼板肉','8-10','聖誕�
  ('原隻黃油雞','5-6','聖誕套餐6人'),('原隻黃油雞','8-10','聖誕套餐10人'),('原隻黃油雞','12-16','聖誕套餐16人'),('原隻黃油雞','18-22','聖誕套餐20人'),('原隻黃油雞','26-30','聖誕套餐30人'),('原隻黃油雞','35-40','聖誕套餐40人'),
  ('開箱雙寶','48-54','聖誕到會50人'),('開箱雙寶','63-68','聖誕到會65人'),('開箱雙寶','78-85','聖誕到會80人'),('開箱雙寶','90-100','聖誕到會100人')]
 _SC = {'5-6':'小型聖誕聚會','8-10':'小型聖誕派對','12-16':'中型聖誕派對','18-22':'中型聖誕派對','26-30':'大型聖誕派對','35-40':'大型聖誕派對','48-54':'大型聖誕派對','63-68':'大型聖誕派對','78-85':'大型聖誕派對','90-100':'大型聖誕派對'}
-PTAB = '<h2 id="prd-map">產品頁 Focus KW 對照（16 頁）</h2><div class="card"><div class="tw"><table class="pmap"><tr><th>#</th><th>系列</th><th>人數</th><th>Focus KW</th><th>規模（簡短說明首句）</th></tr>' + ''.join(f'<tr><td>{i}</td><td>{a}</td><td>{b}</td><td><mark>{c}</mark></td><td>{_SC[b]}</td></tr>' for i,(a,b,c) in enumerate(_P,1)) + '</table><p style="margin:10px 0 0;font-size:14px;color:#6b6252">16 頁場合一致：「家庭聚會、好友派對、公司部門、學校、教會及機構聖誕活動皆宜」，只按人數寫規模。</p></div></div><style>.pmap{border-collapse:collapse;width:100%;font-size:14px}.pmap th,.pmap td{border:1px solid #eee;padding:6px 10px;text-align:left}.pmap th{background:#1A1A1A;color:#F7CE46}</style>'
+_SLUG = {'牛翼板肉':'treasure-box-beef','原隻黃油雞':'golden-roast-chicken','開箱雙寶':'twin-treasures-chicken-beef'}
+_TT = {'牛翼板肉':'{n}人聖誕到會｜煙燻慢煮美國牛翼板肉寶藏箱','原隻黃油雞':'{n}人聖誕套餐｜燒南乳香慢煮原隻黃油雞','開箱雙寶':'{n}人聖誕到會｜南乳原隻黃油雞×慢煮牛翼板肉'}
+PTAB = '<h2 id="prd-map">產品頁 Focus KW 對照（16 頁・11-29 已全部上線）</h2><div class="card"><div class="tw"><table class="pmap"><tr><th>#</th><th>系列</th><th>人數</th><th>Focus KW</th><th>Live 網址</th><th>Live Title（11-29）</th><th>狀態</th></tr>' + ''.join(f'<tr><td>{i}</td><td>{a}</td><td>{b}</td><td><mark>{c}</mark></td><td><a href="{P}/product/{b}pax-christmas-set-{_SLUG[a]}/" target="_blank">/product/{b}pax-christmas-set-{_SLUG[a]}/</a></td><td>{_TT[a].format(n=b)}｜Kitchen AO</td><td>✅ 上線・可收錄・canonical 正確・有連 LP</td></tr>' for i,(a,b,c) in enumerate(_P,1)) + '</table><p style="margin:10px 0 0;font-size:14px;color:#6b6252">16 頁場合一致：「家庭聚會、好友派對、公司部門、學校、教會及機構聖誕活動皆宜」，只按人數寫規模。</p></div></div><style>.pmap{border-collapse:collapse;width:100%;font-size:14px}.pmap th,.pmap td{border:1px solid #eee;padding:6px 10px;text-align:left}.pmap th{background:#1A1A1A;color:#F7CE46}</style>'
 PAXTAB = '<h2 id="pax-map">LP 按人數揀套餐對照（5 至 100 人）</h2><div class="card"><p style="margin:0 0 8px;font-size:14px;color:#6b6252">放在 Landing page「按人數揀聖誕套餐」一節；黃底＝套餐人數之間的空隙，給兩個選擇。每行連去對應產品頁（5 至 40 人每個套餐都有牛翼板肉及原隻黃油雞兩款，兩款都要連）。</p><div class="tw"><table class="pmap"><tr><th>實際人數</th><th>建議套餐</th><th>另一選擇</th></tr><tr><td>5 至 6 人</td><td>5-6 人套餐</td><td></td></tr><tr class=gap><td>7 人</td><td>8-10 人套餐</td><td>或 5-6 人套餐加配單點</td></tr><tr><td>8 至 10 人</td><td>8-10 人套餐</td><td></td></tr><tr class=gap><td>11 人</td><td>12-16 人套餐</td><td>或 8-10 人套餐加配單點</td></tr><tr><td>12 至 16 人</td><td>12-16 人套餐</td><td></td></tr><tr class=gap><td>17 人</td><td>18-22 人套餐</td><td>或 12-16 人套餐加配單點</td></tr><tr><td>18 至 22 人</td><td>18-22 人套餐</td><td></td></tr><tr class=gap><td>23 至 25 人</td><td>26-30 人套餐</td><td>或 18-22 人套餐加配單點</td></tr><tr><td>26 至 30 人</td><td>26-30 人套餐</td><td></td></tr><tr class=gap><td>31 至 34 人</td><td>35-40 人套餐</td><td>或 26-30 人套餐加配單點</td></tr><tr><td>35 至 40 人</td><td>35-40 人套餐</td><td></td></tr><tr class=gap><td>41 至 47 人</td><td>48-54 人開箱雙寶聖誕套餐</td><td>或 35-40 人套餐加配單點</td></tr><tr><td>48 至 54 人</td><td>48-54 人開箱雙寶聖誕套餐</td><td></td></tr><tr class=gap><td>55 至 62 人</td><td>63-68 人開箱雙寶聖誕套餐</td><td>或 48-54 人套餐加配單點</td></tr><tr><td>63 至 68 人</td><td>63-68 人開箱雙寶聖誕套餐</td><td></td></tr><tr class=gap><td>69 至 77 人</td><td>78-85 人開箱雙寶聖誕套餐</td><td>或 63-68 人套餐加配單點</td></tr><tr><td>78 至 85 人</td><td>78-85 人開箱雙寶聖誕套餐</td><td></td></tr><tr class=gap><td>86 至 89 人</td><td>90-100 人開箱雙寶聖誕套餐</td><td>或 78-85 人套餐加配單點</td></tr><tr><td>90 至 100 人</td><td>90-100 人開箱雙寶聖誕套餐</td><td></td></tr><tr><td>100 人以上</td><td>報價查詢</td><td>連去報價查詢頁</td></tr></table></div></div><style>.pmap tr.gap td{background:#FFF8E6}</style>'
 OLDC = f'''<div class="pc" id="OLD" data-pg="OLD"><div class="ph"><b>OLD</b><span class="st">301 轉址｜Landing page 上線當日</span><a class="anc" href="#OLD" title="複製這頁的連結">🔗</a></div>
 <h3>舊 Blog：聖誕到會（併入 Landing page）</h3><p class="u"><a href="{P}/blog/christmas-catering-hong-kong/" target="_blank">/blog/christmas-catering-hong-kong/</a></p>
@@ -271,20 +292,20 @@ page = f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <title>聖誕 KW 分配｜Kitchen AO</title><style>{CSS}</style></head><body>
 {top_html('聖誕節')}
 <header><h1>🎄 聖誕節：架構圖＋KW 分配</h1>
-<p>資料：Google Keyword Planner 香港（2025-10 至 2026-09，10-27 及 10-31 匯出）、Semrush HK（10-23）、GSC（10-08）｜2026-11-16 更新（系列及產品命名、SEO Title 定稿）</p></header>
+<p>資料：Google Keyword Planner 香港（2025-10 至 2026-09，10-27 及 10-31 匯出）、Semrush HK（10-23）、GSC（10-08）｜2026-11-29 更新（LP、16 個產品頁及系列分類已上線，按 live 網址更新）</p></header>
 <div class="wrap">
-{DSEC(from_index("聖誕節"), "架構圖（聖誕節）", "Landing page 用聖誕套餐分類（類似萬聖節狂嘩套餐分類），原本計劃的 /catering/christmas/ 場景頁暫不做。")}
+{DSEC(from_index("聖誕節"), "架構圖（聖誕節）", "11-29 更新：Landing page 最後用場景頁 /catering/christmas/（中英已上線）；聖誕套餐分類 /product-category/christmas-party-catering-set/ 及三個系列子分類、16 個產品頁全部已上線。舊 Blog 仍未 301。")}
 <div class="rule"><b>分工（10-31 更新）：</b>只有兩頁。<b>聖誕到會 Landing page</b>負責所有訂購及揀套餐字（聖誕到會、聖誕大餐、聖誕節到會、聖誕到會推介、聖誕外賣、聖誕套餐、聖誕大餐到會），11 月 10 日前上線；<b>Blog 2（新文章＋搵食工具）</b>負責資訊字（聖誕小食、聖誕餐、聖誕派對食物、火雞、聖誕甜品），11 月中前上線，再連去 Landing page。舊 Blog「聖誕到會」在 Landing page 上線當日 301 轉到 Landing page。英文聖誕字全部交給英文 Landing page。對手品牌字不做。<br><b>產品頁（11-15 新增）：</b>LP 之下分三個系列子分類，再到 16 個產品頁。產品頁只做「人數＋聖誕到會／聖誕套餐」長尾字及產品字（牛翼板肉、南乳燒雞等），全部連回 LP。<br><b>連結：</b>每張卡右上角 🔗 可複製該頁的獨立網址（例如 <code>xmas-kw.html#B2</code>），打開後會自動跳到該頁及篩選關鍵字。</div>
-<h2>頁面分配</h2><div class="grid1">{LP}{PRD_C}{B2}{LPEN}</div>
+<h2>頁面分配</h2><div class="grid1">{LP}{PRD_C}{ADD_C}{B2}{LPEN}</div>
 <div class="grid">{SERC}</div>
 {PTAB}
 {PAXTAB}
 <div class="grid">{OLDC}{XC}</div>
 <h2 id="after">🎄 節後設定（12 月 27 日起）</h2><div class="card snote"><ol>
-<li><b>Landing page（聖誕套餐分類）：保留，不 301。</b>網址用 <code>/product-category/christmas-set/</code>，不要加年份，每年 11 月沿用；H1、Title 內的年份每年更新即可。</li>
+<li><b>Landing page：保留，不 301。</b>網址用 <code>/catering/christmas/</code>，不要加年份，每年 11 月沿用；H1、Title 內的年份每年更新即可。</li>
 <li><b>節後內容：</b>頁頂改為「2026 聖誕到會套餐已完結，2027 年 11 月再推出」；連去現行活動（年尾飯局、新年及團年飯）；加 WhatsApp 預先登記；保留今年餐單作參考；保持收錄。</li>
 <li><b>產品：</b>名稱不要加年份（例如「聖誕派對套餐 12–16 人」），節後設為「缺貨」或「預購已截止」，目錄可見度設為「隱藏」，不轉址；明年更新價錢及日期後重新上架。若產品名稱或網址有年份、明年不再沿用，才逐個 <b>301 到聖誕分類頁</b>（不要轉首頁）。</li>
-<li><b>舊 Blog：聖誕到會</b> <code>/blog/christmas-catering-hong-kong/</code>：按計劃於 Landing page 上線當日 301 到分類頁（永久合併，之後不再分開）。</li>
+<li><b>舊 Blog：聖誕到會</b> <code>/blog/christmas-catering-hong-kong/</code>：⚠ 11-29 檢查仍未 301（仍 200，Title 寫「聖誕到會2025」，同 LP 搶「聖誕到會」）。請即 301 到 <code>/catering/christmas/</code>（永久合併）。</li>
 <li><b>新 Blog：香港人聖誕餐吃甚麼？</b>不轉址，每年更新年份及推介。</li>
 <li><b>不想保留過期頁：</b>只可用 <b>302</b> 到現行活動頁，不要 301。</li>
 <li><b>內鏈清理：</b>首頁 Hero 及 pop up、頂部選單、派對分類 quick pick、EDM 連結，節後全部移除或改為下一個活動。</li>
