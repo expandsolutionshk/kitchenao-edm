@@ -221,3 +221,14 @@ D.update({
 D.update({'三種口感。':'Three textures.','風味平衡。':'Balanced flavours.','色彩繽紛。':'A feast of colour.','立體聖誕樹。':'A standing Christmas tree.','配紅白酒更佳。':'Best enjoyed with red or white wine.'})
 
 D.update({'所有聖誕套餐均可加配':'Add it to any Christmas set'})
+
+D.update({'三款火腿．三種口感。':'Three cold cuts, three textures.','Coppa 軟嫩、Salame 紮實、Pepperoni 乾爽有嚼勁。':'Silky Coppa, firm Salame and chewy Pepperoni.',
+ '配迷你水牛芝士、生果及橄欖，一上桌即成全場焦點。':'With mini buffalo mozzarella, fruit and olives, it steals the show the moment it hits the table.',
+ '中':'Medium','大':'Large','加大':'Extra Large','｜':' · ','直徑 × 高度':'Diameter × height','立即加配':'Add to Your Order','查看聖誕神秘單品':'View Christmas Add-ons',
+ '查看聖誕樹芝士火腿拼盤 →':'View the Christmas Tree Platter →','美食達人聖誕開箱實測':'Unboxed and Tasted by Hong Kong Foodies',
+ '全港最正聖誕到會':'Best Christmas catering in HK','希絲 @hazyymy':'Hazyymy @hazyymy','聖誕月開箱實測':'A Christmas-month unboxing','好食到要 Encore':'So good we want an encore',
+ '觀看開箱 Reels':'Watch the Reel','‹&nbsp; 左右滑動睇更多 &nbsp;›':'‹&nbsp; Swipe for more &nbsp;›','左右滑動睇更多':'Swipe for more',
+ 'Foodie.ycy 美食實測：Kitchen AO 聖誕到會開箱 Instagram Reels':'Foodie.ycy review: Kitchen AO Christmas catering unboxing on Instagram Reels',
+ '希絲 @hazyymy：Kitchen AO 聖誕到會開箱 Instagram Reels':'@hazyymy: Kitchen AO Christmas catering unboxing on Instagram Reels',
+ '@hk.eatagram 美食實測：Kitchen AO 聖誕到會 Instagram Reels':'@hk.eatagram review: Kitchen AO Christmas catering on Instagram Reels'})
+D.update({'希絲 @hazyymy 及 Puipui @charlottepuiii：Kitchen AO 聖誕到會開箱 Instagram Reels':'@hazyymy and @charlottepuiii: Kitchen AO Christmas catering unboxing on Instagram Reels','希絲 @hazyymy':'Hazyymy @hazyymy'})
