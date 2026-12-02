@@ -13,7 +13,7 @@ def play(im):
     for i in range(160):
         a=int(150*(i/160)**1.6);gd.line([(0,HH-160+i),(W,HH-160+i)],fill=(0,0,0,a))
     return Image.alpha_composite(Image.alpha_composite(im.convert('RGBA'),g),ov).convert('RGB')
-for n in (1,2):
+for n in (1,2,3):
     src=sorted(glob.glob(os.path.join(H,'src',f'reel-{n}.*')))
     if src:
         im=Image.open(src[0]).convert('RGB');w,h=im.size;t=9/16
