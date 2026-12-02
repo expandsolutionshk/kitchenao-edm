@@ -232,3 +232,4 @@ D.update({'三款火腿．三種口感。':'Three cold cuts, three textures.','C
  '希絲 @hazyymy：Kitchen AO 聖誕到會開箱 Instagram Reels':'@hazyymy: Kitchen AO Christmas catering unboxing on Instagram Reels',
  '@hk.eatagram 美食實測：Kitchen AO 聖誕到會 Instagram Reels':'@hk.eatagram review: Kitchen AO Christmas catering on Instagram Reels'})
 D.update({'希絲 @hazyymy 及 Puipui @charlottepuiii：Kitchen AO 聖誕到會開箱 Instagram Reels':'@hazyymy and @charlottepuiii: Kitchen AO Christmas catering unboxing on Instagram Reels','希絲 @hazyymy':'Hazyymy @hazyymy'})
+D.update({'Puipui @charlottepuiii 及希絲 @hazyymy：Kitchen AO 聖誕到會開箱 Instagram Reels':'@charlottepuiii and @hazyymy: Kitchen AO Christmas catering unboxing on Instagram Reels','&amp; 希絲 @hazyymy':'&amp; Hazyymy @hazyymy'})
