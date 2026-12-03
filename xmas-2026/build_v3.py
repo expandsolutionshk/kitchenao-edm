@@ -124,6 +124,7 @@ def row(pax, a, b, c, d, e, link):
 # KV Option 1（由 kv_xmas.py 取得；手機 .m 規則轉為 @media）
 import re as _re
 _src = open(os.path.join(HERE, 'kv_xmas.py'), encoding='utf-8').read().split('def pair(')[0].replace("OUT = sys.argv[1]", "")
+_src = _src.replace('>聖誕派對食物指南</b>', '>編輯精選</b>', 1).replace('香港人聖誕派對<br><span class="rib"><em>吃甚麼？</em>', '香港人聖誕餐<br><span class="rib"><em>點準備？</em>', 1).replace('<p class="dek"><b>小食・主菜・甜品・蛋糕</b><br>附份量公式及預算參考</p>', '<p class="dek"><b>聖誕小食及派對食物推介</b><br>聖誕派對小食・聖誕甜品・聖誕蛋糕</p>', 1)
 _kv = {}; exec(_src, _kv)
 _mob = '\n'.join(l.replace('.m .k', '.k') for l in _kv['CSS'].splitlines() if l.startswith('.m '))
 _base = '\n'.join(l for l in _kv['CSS'].splitlines() if not l.startswith('.m ') and not l.startswith('.k2') and not l.startswith('/* ===== Option 2'))
@@ -223,13 +224,13 @@ body.toc-open .mbar{z-index:62}body.toc-open .mbar .ar{transform:rotate(180deg)}
 CSS = CSS + SB_CSS
 
 page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聖誕派對食物 2026｜香港人聖誕派對吃甚麼？小食、主菜及甜品推介｜Kitchen AO</title>
-<meta name="description" content="香港人聖誕派對吃甚麼？2026 聖誕派對食物一次看：開胃小食、沙律冷盤、焦點主菜、意粉及飯、聖誕蛋糕與甜品，附份量配搭公式及常見問題。">
+<title>聖誕小食推介 2026｜香港人聖誕餐點準備？派對食物及甜品｜Kitchen AO</title>
+<meta name="description" content="香港人聖誕餐點準備？2026 聖誕小食推介：由暖場小食、沙律冷盤、主菜、飯麵到聖誕蛋糕及甜品，附香港可訂購推介、份量配搭公式及常見問題。">
 {KVFONT}<style>{CSS}</style><script type="application/ld+json">{ld}</script></head><body>
 <div class="mk"><b>Mock-up v3（2026-12-03）</b>｜整合 B2 補充內容：新增傳統食物、節日氣氛、香港可訂購推介、親子小食、Cupcake／朱古力／馬卡龍；香港推介相片暫時直接引用商戶網站，正式上線前需取得授權或改用自家相片</div>
 <div class="page">
 <div class="crumb"><a href="https://aoaodelivery.com/">首頁</a> / <a href="https://aoaodelivery.com/blog/category/catering-tips/">香港到會資訊</a> / 聖誕派對食物指南</div>
-<h1 class="ttl">香港人聖誕派對吃甚麼？2026 聖誕派對食物指南｜小食、主菜、甜品及蛋糕推介</h1>
+<h1 class="ttl">香港人聖誕餐點準備？除了快餐店外賣或酒店到會，編輯精選 2026 聖誕小食及派對食物推介</h1>
 <p class="meta">Kitchen AO 編輯部｜最後更新 2026-12-03｜閱讀約 12 分鐘</p>
 <div class="lay"><main class="ao-article">
 {KV}
@@ -237,7 +238,6 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p>臨近年尾，籌備聖誕聚會最花心思的，往往是敲定菜單。既要照顧不同朋友及同事的口味，又要兼顧拍照效果及保溫質素，一桌豐富得體的<strong>聖誕派對食物</strong>，正是聚會成功的關鍵。今個聖誕想邀請朋友到家大吃一頓，卻不想在廚房忙足一天？以下由 Kitchen AO 到會團隊整理，由經典傳統美食、香港可訂購的人氣聖誕食物，到 Kitchen AO 的聖誕外賣單品，一次看清。</p>
 <p>簡單來說，聖誕派對菜單可按「小食、沙律、主菜、主食、甜品」五類配搭：小食負責暖場，沙律及冷盤平衡油膩，主菜是全場焦點，意粉或飯確保賓客吃得飽，最後以蛋糕或甜品作結。人數愈多，款數亦要相應增加：8 至 10 人約準備 7 至 8 款食物，18 至 22 人約 12 至 14 款，並可安排一款牛或豬配一款雞或海鮮作雙主菜。各人數的詳細配搭，可參考下文的<a href="#portion">份量配搭公式</a>。</p>
 <details class="mtoc" id="mtoc"><summary><span>本篇目錄</span><em>共 {len(TOC)} 節</em><i>▾</i></summary><ol class="sb-toc">{tocg}</ol></details>
-{EB}
 {h2(1, 'tradition', '聖誕節傳統食物有哪些？認識經典聖誕美食文化')}
 <p>聖誕節傳統食物的代表包括火雞、蜜汁火腿、薑餅人、樹幹蛋糕及意大利聖誕麵包（Panettone）。這些美食有些源自昔日的節慶習俗，有些則承載着不同國家的飲食文化。</p>
 <p>不過，聖誕餐桌最迷人的地方，不只是一道道精心準備的佳餚，而是大家圍坐一起，你一件、我一件地分享美食的熱鬧氣氛。</p>
