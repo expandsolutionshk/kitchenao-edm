@@ -30,14 +30,18 @@ HK_MAC = [M('聖誕節慶馬卡龍（6 個）', 'Schoggi Meier', '$168', '本地
           M('聖誕節版本馬卡龍禮盒（8 件）', 'March Cake', '$240（預訂價）', '屯門手工蛋糕店將節日氣氛濃縮成八件馬卡龍，小巧禮盒既能放在甜品桌，也適合送給知心好友。', 'https://www.marchcake.com/en/product-page/%E8%81%96%E8%AA%95%E7%AF%80%E7%89%88%E6%9C%AC%E9%A6%AC%E5%8D%A1%E9%BE%8D%E7%A6%AE%E7%9B%92-%E5%85%AB%E4%BB%B6', 'https://static.wixstatic.com/media/d75341_c117ea6abb8f423a8f53e94995fc3951~mv2.jpg/v1/fill/w_699,h_707,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d75341_c117ea6abb8f423a8f53e94995fc3951~mv2.jpg')]
 
 def hk(items, label='香港可訂購推介'):
+    """媒體式介紹：標題、文字、大圖、圖片來源、商戶資料（參考 weekendhk 寫法）"""
     out = f'<p class="sub">{label}</p><div class="hk-list">'
     for i in items:
-        ph = (f'<img src="{html.escape(i["im"])}" alt="{html.escape(i["n"])}｜{html.escape(i["shop"])}" loading="lazy" referrerpolicy="no-referrer">' if i['im']
-              else '<span class="hk-noimg">相片待補<br>（需商戶授權）</span>')
-        pr = (f'<s>{i["price"]}</s> <b>{i["sale"]}</b>' if i['sale'] else f'<b>{i["price"]}</b>')
-        out += (f'<article class="hk"><div class="hk-ph">{ph}</div><div class="hk-tx"><h4>{i["n"]}</h4>'
-                f'<p class="hk-m"><span>商戶：{i["shop"]}</span><span>價錢：{pr}</span></p><p class="hk-d">{i["desc"]}</p>'
-                f'<a class="hk-go" href="{html.escape(i["url"])}" target="_blank" rel="nofollow noopener">前往訂購</a></div></article>')
+        if i['im']:
+            ph = (f'<figure class="hk-fig"><img src="{html.escape(i["im"])}" alt="{html.escape(i["n"])}｜{html.escape(i["shop"])}" loading="lazy" referrerpolicy="no-referrer">'
+                  f'<figcaption>（圖片來源：{i["shop"]}）</figcaption></figure>')
+        else:
+            ph = '<figure class="hk-fig"><span class="hk-noimg">相片待補（需商戶授權）</span><figcaption>（圖片來源：待補）</figcaption></figure>'
+        pr = (f'原價 {i["price"]}｜優惠價 <b>{i["sale"]}</b>' if i['sale'] else f'<b>{i["price"]}</b>')
+        out += (f'<article class="hk"><h4>{i["n"]}</h4><p class="hk-d">{i["desc"]}</p>{ph}'
+                f'<ul class="hk-info"><li><span>商戶：</span>{i["shop"]}</li><li><span>價錢：</span>{pr}</li>'
+                f'<li><span>訂購：</span><a href="{html.escape(i["url"])}" target="_blank" rel="nofollow noopener">按此前往商戶網站</a></li></ul></article>')
     return out + '</div>'
 
 def aocta(k, t, d, btn, href='#', im=''):
@@ -47,17 +51,18 @@ def aocta(k, t, d, btn, href='#', im=''):
             f'<a class="{cls}" href="{href}">{btn}</a></div></div>')
 
 HK_CSS = '''
-.hk-list{display:grid;gap:14px;margin:6px 0 26px}
-.hk{display:grid;grid-template-columns:200px 1fr;gap:18px;background:#fff;border:1px solid #EBE3D2;border-radius:14px;overflow:hidden}
-.hk-ph{background:#F5EFE2;display:flex;align-items:center;justify-content:center;min-height:170px}
-.hk-ph img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
-.hk-noimg{font-size:12px;color:#9A8F7E;text-align:center;line-height:1.6}
-.hk-tx{padding:14px 18px 16px 0}
-.hk-tx h4{margin:0 0 6px;font-size:17px;color:#1A1A1A;font-weight:800}
-.hk-m{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px!important;font-size:13px;color:#7A7268}
-.hk-m b{color:#9A7B2E}.hk-m s{color:#A89F90}
-.hk-d{margin:0 0 10px!important;font-size:14.5px;line-height:1.75;color:#4A4238}
-.hk-go{font-size:13.5px;font-weight:700;color:#9A7B2E!important;border-bottom:1px solid #C8A24A;text-decoration:none!important;padding-bottom:2px}
+.hk-list{margin:6px 0 26px}
+.hk{padding:0 0 22px;margin:0 0 22px;border-bottom:1px dashed #E2D6BC}
+.hk:last-child{border-bottom:0;margin-bottom:0}
+.hk h4{margin:0 0 8px;font-size:19px;color:#1A1A1A;font-weight:800;padding-left:12px;border-left:4px solid #C8A24A;line-height:1.4}
+.hk-d{margin:0 0 12px!important;font-size:16px;line-height:1.9;color:#3f3a33}
+.hk-fig{margin:0 0 12px}
+.hk-fig img{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:6px;background:#F5EFE2}
+.hk-fig figcaption{margin-top:6px;font-size:12.5px;font-style:italic;color:#9A8F7E;text-align:center}
+.hk-noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#F5EFE2;border-radius:6px;font-size:13px;color:#9A8F7E}
+.hk-info{list-style:none;margin:0!important;padding:12px 14px!important;background:#FBF7EE;border-radius:8px;font-size:14px;line-height:1.8;color:#3f3a33}
+.hk-info li{margin:0!important}.hk-info span{color:#9A7B2E;font-weight:700}.hk-info b{color:#B03426}
+.hk-info a{color:#9A7B2E!important;font-weight:700;border-bottom:1px solid #C8A24A;text-decoration:none!important}
 .aoc{display:flex;gap:18px;align-items:center;background:#111;color:#EDE6D8;border:1px solid #C8A24A;outline:1px solid rgba(200,162,74,.35);outline-offset:-6px;border-radius:4px;padding:22px 24px;margin:4px 0 30px}
 .aoc img{width:120px;height:120px;object-fit:cover;flex:0 0 120px;border:1px solid #C8A24A}
 .aoc small{display:block;font-size:11px;letter-spacing:.22em;color:#C8A24A;margin:0 0 6px}
@@ -65,5 +70,5 @@ HK_CSS = '''
 .aoc p{margin:0 0 12px!important;font-size:14px;line-height:1.7;color:#CFC7B8}
 .aoc a{display:inline-block;background:#C8A24A;color:#111!important;font-weight:800;font-size:13.5px;letter-spacing:.08em;padding:9px 18px;text-decoration:none!important}
 .mtab td,.mtab th{vertical-align:top}
-@media(max-width:640px){.hk{grid-template-columns:1fr;gap:0}.hk-ph{min-height:0;aspect-ratio:4/3;overflow:hidden}.hk-tx{padding:12px 14px 14px}.aoc{flex-direction:column;text-align:center}.aoc img{width:100%;height:auto;aspect-ratio:1/1;flex:none}}
+@media(max-width:640px){.hk h4{font-size:17px}.hk-d{font-size:15px}.aoc{flex-direction:column;text-align:center}.aoc img{width:100%;height:auto;aspect-ratio:1/1;flex:none}}
 '''
