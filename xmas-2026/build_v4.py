@@ -134,6 +134,7 @@ def row(pax, a, b, c, d, e, link, url):
 # KV Option 1（由 kv_xmas.py 取得；手機 .m 規則轉為 @media）
 import re as _re
 _src = open(os.path.join(HERE, 'kv_xmas.py'), encoding='utf-8').read().split('def pair(')[0].replace("OUT = sys.argv[1]", "")
+_src = _src.replace("薑餅人2026'", "薑餅人2026編輯精選香港人聖誕餐點準備聖誕小食及派對食物推介聖誕派對小食聖誕甜品聖誕蛋糕'", 1)
 _src = _src.replace('>聖誕派對食物指南</b>', '>編輯精選</b>', 1).replace('香港人聖誕派對<br><span class="rib"><em>吃甚麼？</em>', '香港人聖誕餐<br><span class="rib"><em>點準備？</em>', 1).replace('<p class="dek"><b>小食・主菜・甜品・蛋糕</b><br>附份量公式及預算參考</p>', '<p class="dek"><b>聖誕小食及派對食物推介</b><br>聖誕派對小食・聖誕甜品・聖誕蛋糕</p>', 1)
 _kv = {}; exec(_src, _kv)
 _mob = '\n'.join(l.replace('.m .k', '.k') for l in _kv['CSS'].splitlines() if l.startswith('.m '))
