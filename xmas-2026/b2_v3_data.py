@@ -56,10 +56,10 @@ HK_CSS = '''
 .hk:last-child{border-bottom:0;margin-bottom:0}
 .hk h4{margin:0 0 8px;font-size:19px;color:#1A1A1A;font-weight:800;padding-left:12px;border-left:4px solid #C8A24A;line-height:1.4}
 .hk-d{margin:0 0 12px!important;font-size:16px;line-height:1.9;color:#3f3a33}
-.hk-fig{margin:0 0 12px}
-.hk-fig img{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:6px;background:#F5EFE2}
+.hk-fig{margin:0 auto 12px;max-width:500px}
+.hk-fig img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;margin:0 auto;border-radius:6px;background:#F5EFE2}
 .hk-fig figcaption{margin-top:6px;font-size:12.5px;font-style:italic;color:#9A8F7E;text-align:center}
-.hk-noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#F5EFE2;border-radius:6px;font-size:13px;color:#9A8F7E}
+.hk-noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#F5EFE2;border-radius:6px;font-size:13px;color:#9A8F7E}
 .hk-info{list-style:none;margin:0!important;padding:12px 14px!important;background:#FBF7EE;border-radius:8px;font-size:14px;line-height:1.8;color:#3f3a33}
 .hk-info li{margin:0!important}.hk-info span{color:#9A7B2E;font-weight:700}.hk-info b{color:#B03426}
 .hk-info a{color:#9A7B2E!important;font-weight:700;border-bottom:1px solid #C8A24A;text-decoration:none!important}
