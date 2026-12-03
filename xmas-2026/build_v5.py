@@ -234,7 +234,8 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .stc-cta{display:block;text-align:center;font-size:13px;font-weight:700;color:#9A7B2E!important;border:1px solid #C8A24A;border-radius:20px;padding:7px 10px;text-decoration:none!important}
 .stc-cta:hover{background:#C8A24A;color:#111!important}
 @media(max-width:640px){.stc{grid-template-columns:1fr;gap:10px}.stc-i{padding:12px}.stc-tx b{font-size:15.5px}.stc-tx p{font-size:13.5px;margin-bottom:6px!important}.stc-ph{max-width:140px}}
-.tabs{margin:8px 0 30px}
+.tabs{margin:8px 0 34px;border-bottom:2px solid #1A1A1A;padding-bottom:20px}
+.tp>*:last-child{margin-bottom:0!important}
 .tbs{display:flex;gap:6px;border-bottom:2px solid #1A1A1A;margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
 .tbs::-webkit-scrollbar{display:none}
 .tabb{flex:0 0 auto;border:1px solid #E2D6BC;border-bottom:0;background:#FBF7EE;color:#7A7268;font:700 14px/1 -apple-system,"PingFang HK",sans-serif;padding:11px 16px;border-radius:8px 8px 0 0;cursor:pointer;letter-spacing:.04em}
