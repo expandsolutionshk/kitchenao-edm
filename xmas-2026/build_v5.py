@@ -229,6 +229,9 @@ aside .stk{position:static}
 .lay>main,.lay>aside{min-width:0}
 @media(max-width:1000px){.lay{grid-template-columns:minmax(0,1fr)!important}}
 aside>.sb{margin:0 0 14px}
+.sb-meta{display:block!important;padding:2px 2px 4px}.sb-meta div{display:flex;gap:14px;align-items:baseline;font-size:13.5px;margin:0 0 7px;color:#1A1A1A}.sb-meta div:last-child{margin:0}.sb-meta div b{display:inline!important;flex:0 0 auto;font-size:13px!important;color:#9A8f7e!important;font-weight:400!important}.sb-meta div span{font-weight:700}
+.meta-m{display:none}
+@media(max-width:1000px){.meta-m{display:block}aside .sb-au{display:none!important}}
 aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
 .stoc{max-height:calc(100vh - 330px);min-height:220px;overflow:auto}
 .prog{height:4px;background:#EBE3D2;border-radius:2px;margin:0 0 10px;overflow:hidden}.prog span{display:block;height:100%;width:0;background:#C8A24A}
@@ -444,8 +447,7 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <div class="page">
 <div class="crumb"><a href="https://aoaodelivery.com/">首頁</a> / <a href="https://aoaodelivery.com/blog/category/catering-tips/">香港到會資訊</a> / 聖誕派對食物指南</div>
 <h1 class="ttl">香港人聖誕餐點準備？2026 聖誕小食及派對食物推介：由暖場小食到聖誕甜品</h1>
-<p class="dek2">Kitchen AO 編輯部精選｜全港人氣聖誕外賣推介</p>
-<p class="meta">編輯部｜最後更新 2026-12-03｜閱讀約 12 分鐘</p>
+<p class="meta meta-m">Kitchen AO 編輯部｜2026-12-03 更新｜約 12 分鐘</p>
 <div class="lay"><main class="ao-article">
 {KV}
 <p><strong>聖誕節吃什麼？</strong>經典聖誕食物包括烤火雞、蜜汁火腿、薑餅人及聖誕蛋糕，而香港人的聖誕派對餐單還少不了雞翼、沙律、炒飯及各式分享小食。從西方傳統美食到小時候聖誕聯歡會的熟悉味道，不同飲食文化交織出香港獨有的聖誕餐桌風景。</p>
@@ -462,12 +464,12 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 {h2(1, 'tradition', '聖誕節傳統食物有哪些？認識經典聖誕美食文化')}
 <p>聖誕節傳統食物的代表包括火雞、蜜汁火腿、薑餅人、樹幹蛋糕及意大利聖誕麵包（Panettone）。這些美食有些源自昔日的節慶習俗，有些則承載着不同國家的飲食文化。</p>
 <p>不過，聖誕餐桌最迷人的地方，不只是一道道精心準備的佳餚，而是大家圍坐一起，你一件、我一件地分享美食的熱鬧氣氛。</p>
-<div class="tabs"><div class="tbs" role="tablist"><button type="button" role="tab" class="tabb on" data-t="0">火雞及火腿</button><button type="button" role="tab" class="tabb" data-t="1">薑餅人</button></div><div class="tp on" role="tabpanel" data-t="0"><h3 class="ao-h3">為甚麼聖誕節要吃火雞及火腿？</h3>
-<p>火雞之所以成為聖誕美食的代表，除了源於英國的節慶飲食傳統，其豐盛的份量亦十分適合一家大小分享。原產於美洲的火雞在 16 世紀傳入英國，後來逐漸成為當地聖誕大餐的經典菜式，亦成為「團圓、慷慨與分享」的節日象徵；蜜汁火腿（Ham）則源於歐洲古老習俗，寓意來年豐收吉祥。（參考：<a href="https://www.historytoday.com/archive/feature/rise-turkey" rel="noopener">History Today</a>）</p>
+<div class="tabs"><div class="tbs" role="tablist"><button type="button" role="tab" class="tabb on" data-t="0">火雞及火腿</button><button type="button" role="tab" class="tabb" data-t="1">薑餅人</button></div><div class="tp on" role="tabpanel" data-t="0"><h3 class="ao-h3">為甚麼聖誕節要吃火雞及火腿？</h3><figure class="diyf"><img src="https://aoaodelivery.com/wp-content/uploads/2026/12/b2-tradition-christmas-ham-table.jpg" alt="聖誕餐桌：蜜汁火腿配各式節日菜式" loading="lazy" width="1200" height="800"></figure>
+<p>火雞之所以成為聖誕美食的代表，除了源於英國的節慶飲食傳統，其豐盛的份量亦十分適合一家大小分享。原產於美洲的火雞在 16 世紀傳入英國，後來逐漸成為當地聖誕大餐的經典菜式，亦成為「團圓、慷慨與分享」的節日象徵；蜜汁火腿（Ham）則源於歐洲古老習俗，寓意來年豐收吉祥。</p>
 <p>原隻聖誕火雞烤得皮色金黃，再配上一點酸甜的金巴利醬，濃郁肉香與果酸互相襯托。當火雞端上餐桌，由主人家切開分給賓客，這份分享的儀式感也是聖誕節令人期待的地方。</p></div>
-<div class="tp" role="tabpanel" data-t="1"><h3 class="ao-h3">薑餅人：源自英女王款客小食</h3>
+<div class="tp" role="tabpanel" data-t="1"><h3 class="ao-h3">薑餅人：源自英女王款客小食</h3><figure class="diyf"><img src="https://aoaodelivery.com/wp-content/uploads/2026/12/b2-tradition-gingerbread-cookies.jpg" alt="糖霜彩繪薑餅人曲奇" loading="lazy" width="1200" height="800"></figure>
 <p>薑餅人成為聖誕傳統小食，與歐洲節慶烘焗香料曲奇的習俗有關，其可愛造型及暖暖香氣亦為聖誕增添童話色彩。傳統薑餅人通常以薑粉配搭肉桂、豆蔻或丁香等香料製成，帶着微微辛香及甜味，格外有冬日氣息。</p>
-<p>薑餅（Gingerbread）在中世紀歐洲已經出現，當時香料價格昂貴，加入香料的糕餅多在節慶或市集才會出售。相傳十六世紀英國伊利沙伯一世曾命宮廷廚師把薑餅造成賓客的模樣送給來訪者，人形薑餅由此廣為流傳。到了十九世紀，格林兄弟的童話《糖果屋》（Hansel and Gretel）令以糖果裝飾的薑餅屋在德國大受歡迎，其後隨移民傳到歐美各地。時至今日，圓圓的腦袋、短短的手腳，加上糖霜畫成的笑臉，依然是聖誕餐桌上最討人歡心的小角色。（參考：<a href="https://www.pbs.org/food/the-history-kitchen/history-gingerbread/" rel="noopener">PBS</a>）</p></div></div>
+<p>薑餅（Gingerbread）在中世紀歐洲已經出現，當時香料價格昂貴，加入香料的糕餅多在節慶或市集才會出售。相傳十六世紀英國伊利沙伯一世曾命宮廷廚師把薑餅造成賓客的模樣送給來訪者，人形薑餅由此廣為流傳。到了十九世紀，格林兄弟的童話《糖果屋》（Hansel and Gretel）令以糖果裝飾的薑餅屋在德國大受歡迎，其後隨移民傳到歐美各地。時至今日，圓圓的腦袋、短短的手腳，加上糖霜畫成的笑臉，依然是聖誕餐桌上最討人歡心的小角色。</p></div></div>
 {h2(2, 'style', '花點心思搭配，派對食物添節日氣氛')}
 <p>想讓聖誕派對食物更有節日氣氛，可以從<strong>節日造型、食物色彩及餐桌焦點</strong>三方面入手。即使不打算大肆布置，只要在食物的選擇及賣相上多花一點心思，也能讓平日熟悉的菜式換上聖誕新裝。</p>
 <p>日常食物只要換個造型，也能成為創意聖誕美食。例如將芝士火腿拼盤砌成<a href="{TREE_P}">立體聖誕樹</a>，或者為開心果撻加上一對可愛鹿角，不用額外布置，食物本身已經是派對上的打卡焦點。</p>
@@ -493,7 +495,7 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p>適合聖誕派對的甜品包括聖誕蛋糕、薑餅人、泡芙、芝士撻、Cupcake、朱古力及馬卡龍。派對尾聲，熄燈端出點起蠟燭的蛋糕，是節日氣氛最濃的一刻；除了一個用來打卡及分享的聖誕蛋糕，還可以多準備幾款一口大小的甜點，讓大家玩過遊戲、交換禮物後，仍有胃口多試幾款。</p>
 <h3 class="ao-h3">聖誕蛋糕怎樣選？意大利聖誕麵包 vs 鮮忌廉蛋糕</h3>
 <p>喜歡傳統歐陸風味，可選意大利聖誕麵包 Panettone；偏好清新果香，可選鮮忌廉蛋糕；想為派對添上節日氣氛，聖誕樹造型蛋糕則是不錯的選擇。Panettone 源自意大利米蘭，雖然中文常稱之為意大利聖誕蛋糕，但其實是一種經發酵製成的甜麵包：高高圓圓的外形像戴了一頂帽子，切開可見細緻的麵包纖維，常伴葡萄乾及糖漬果皮，與香港人熟悉的鮮忌廉海綿蛋糕截然不同。</p>
-<p class="ao-tcap">Panettone 與聖誕忌廉蛋糕比較</p><div class="cmpf"><figure><img src="https://images.unsplash.com/photo-1762304887659-7d4127c1e2e6?w=600&h=450&fit=crop&crop=entropy&q=75&auto=format" alt="意大利聖誕蛋糕 Panettone" loading="lazy" width="600" height="450"><figcaption><b>意大利聖誕蛋糕（Panettone）</b>（圖片來源：Unsplash／Lee Milo）</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1766585449820-01a8fa6f1473?w=600&h=450&fit=crop&crop=entropy&q=75&auto=format" alt="聖誕忌廉蛋糕" loading="lazy" width="600" height="450"><figcaption><b>聖誕忌廉蛋糕</b>（圖片來源：Unsplash／光术 山影）</figcaption></figure></div>
+<p class="ao-tcap">Panettone 與聖誕忌廉蛋糕比較</p><div class="cmpf"><figure><img src="https://images.unsplash.com/photo-1762304887659-7d4127c1e2e6?w=600&h=450&fit=crop&crop=entropy&q=75&auto=format" alt="意大利聖誕蛋糕 Panettone" loading="lazy" width="600" height="450"><figcaption><b>意大利聖誕蛋糕（Panettone）</b></figcaption></figure><figure><img src="https://images.unsplash.com/photo-1766585449820-01a8fa6f1473?w=600&h=450&fit=crop&crop=entropy&q=75&auto=format" alt="聖誕忌廉蛋糕" loading="lazy" width="600" height="450"><figcaption><b>聖誕忌廉蛋糕</b></figcaption></figure></div>
 <p class="swh">左右滑動查看更多 ›</p><table class="ao-rtable slide"><thead><tr><th></th><th>意大利聖誕蛋糕（Panettone）</th><th>聖誕忌廉蛋糕</th></tr></thead><tbody>
 <tr><td class="rh">特點</td><td data-label="Panettone">傳統發酵糕點，內有酒浸提子乾及糖漬橙皮，組織鬆軟如麵包</td><td data-label="聖誕忌廉蛋糕">海綿蛋糕夾草莓或鮮果，外層是輕盈的鮮忌廉</td></tr>
 <tr><td class="rh">保存</td><td data-label="Panettone">較耐存放，常溫食用</td><td data-label="聖誕忌廉蛋糕">需冷藏，宜當日食用</td></tr>
@@ -502,13 +504,13 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 {tabs4(aocta('節日造型不只得蛋糕', '聖誕限定造型甜品', '大蛋糕之外，聖誕馴鹿脆脆開心果朱古力撻同樣有節日造型，一人一件，不用忙着切餅。', '看看聖誕限定造型甜品', 'https://aoaodelivery.com/catering/christmas/', IB + '20_26xmas-pistachio-tart-600x600.jpg') + AO_DES, hk(HK_CAKE, '聖誕蛋糕') + hk(HK_SWEET, '薑餅人、泡芙及芝士撻') + hk(HK_CUP, '聖誕 Cupcake') + hk(HK_CHOC, '聖誕朱古力及 Brownie') + hk(HK_MAC, '聖誕馬卡龍'), common(CAKE, '常見聖誕蛋糕') + common(DES, '常見應節甜品'))}
 {h2(9, 'diy', '聖誕小食 DIY：3 款簡易派對小食做法')}
 <p>想在到會套餐以外親手加一兩款小食？以下 3 款步驟簡單，毋須專業廚具，適合派對前一晚或當日準備，可按分頁切換。</p>
-<div class="tabs"><div class="tbs" role="tablist"><button type="button" role="tab" class="tabb on" data-t="0">番茄芝士聖誕花環</button><button type="button" role="tab" class="tabb" data-t="1">酥皮聖誕樹芝士條</button><button type="button" role="tab" class="tabb" data-t="2">薑餅人曲奇</button></div><div class="tp on" role="tabpanel" data-t="0"><h3 class="ao-h3">1. 番茄芝士聖誕花環（約 15 分鐘）</h3><figure class="diyf"><img src="https://images.unsplash.com/photo-1735047195618-1fd5be2889a6?w=800&h=600&fit=crop&crop=entropy&q=75&auto=format" alt="番茄芝士聖誕花環：沙律菜排成花環配車厘茄" loading="lazy" width="800" height="600"><figcaption>（圖片來源：Unsplash／Beatriz Monteiro）</figcaption></figure>
+<div class="tabs"><div class="tbs" role="tablist"><button type="button" role="tab" class="tabb on" data-t="0">番茄芝士聖誕花環</button><button type="button" role="tab" class="tabb" data-t="1">酥皮聖誕樹芝士條</button><button type="button" role="tab" class="tabb" data-t="2">薑餅人曲奇</button></div><div class="tp on" role="tabpanel" data-t="0"><h3 class="ao-h3">1. 番茄芝士聖誕花環（約 15 分鐘）</h3><figure class="diyf"><img src="https://images.unsplash.com/photo-1735047195618-1fd5be2889a6?w=800&h=600&fit=crop&crop=entropy&q=75&auto=format" alt="番茄芝士聖誕花環：沙律菜排成花環配車厘茄" loading="lazy" width="800" height="600"></figure>
 <p><strong>材料：</strong>車厘茄 1 盒、迷你水牛芝士球 1 盒、羅勒葉 1 束、橄欖油及黑醋適量</p>
 <ol><li>把羅勒葉在大圓碟上排成一圈，作為花環底。</li><li>車厘茄及芝士球相間排在羅勒葉上。</li><li>上桌前淋上橄欖油及黑醋，撒少許鹽及黑椒。</li></ol></div>
-<div class="tp" role="tabpanel" data-t="1"><h3 class="ao-h3">2. 酥皮聖誕樹芝士條（約 30 分鐘）</h3><figure class="diyf"><img src="https://images.unsplash.com/photo-1701536714961-8b39c22d4bd8?w=800&h=600&fit=crop&crop=entropy&q=75&auto=format" alt="酥皮聖誕樹芝士條：酥皮扭成聖誕樹形狀" loading="lazy" width="800" height="600"><figcaption>（圖片來源：Unsplash／Jametlene Reskp）</figcaption></figure>
+<div class="tp" role="tabpanel" data-t="1"><h3 class="ao-h3">2. 酥皮聖誕樹芝士條（約 30 分鐘）</h3><figure class="diyf"><img src="https://images.unsplash.com/photo-1701536714961-8b39c22d4bd8?w=800&h=600&fit=crop&crop=entropy&q=75&auto=format" alt="酥皮聖誕樹芝士條：酥皮扭成聖誕樹形狀" loading="lazy" width="800" height="600"></figure>
 <p><strong>材料：</strong>急凍酥皮 2 塊、青醬 3 湯匙、巴馬臣芝士碎 50 克、蛋黃 1 隻</p>
 <ol><li>酥皮解凍後，一塊掃上青醬及撒上芝士碎，再蓋上另一塊。</li><li>切成三角形聖誕樹，中間切出橫條，扭成樹枝形狀。</li><li>掃上蛋黃漿，以 200°C 焗約 15 分鐘至金黃。</li></ol></div>
-<div class="tp" role="tabpanel" data-t="2"><h3 class="ao-h3">3. 簡易薑餅人曲奇（約 1 小時，另需冷藏 1 小時）</h3><figure class="diyf"><img src="https://images.unsplash.com/photo-1698672463670-77197d241e86?w=800&h=600&fit=crop&crop=entropy&q=75&auto=format" alt="簡易薑餅人曲奇" loading="lazy" width="800" height="600"><figcaption>（圖片來源：Unsplash／Jennie Razumnaya）</figcaption></figure>
+<div class="tp" role="tabpanel" data-t="2"><h3 class="ao-h3">3. 簡易薑餅人曲奇（約 1 小時，另需冷藏 1 小時）</h3><figure class="diyf"><img src="https://images.unsplash.com/photo-1698672463670-77197d241e86?w=800&h=600&fit=crop&crop=entropy&q=75&auto=format" alt="簡易薑餅人曲奇" loading="lazy" width="800" height="600"></figure>
 <p><strong>材料：</strong>中筋麵粉 250 克、無鹽牛油 80 克、黑糖 70 克、蜜糖 70 克、雞蛋 1 隻、薑粉 2 茶匙、肉桂粉 1 茶匙、梳打粉半茶匙</p>
 <ol><li>牛油、黑糖及蜜糖隔水加熱至溶化，稍涼後加入雞蛋拌勻。</li><li>加入已篩勻的麵粉、香料及梳打粉，搓成麵糰，冷藏 1 小時。</li><li>擀成約 5 毫米厚，用模具壓出薑餅人，以 175°C 焗 8 至 10 分鐘。</li><li>放涼後以糖霜畫上表情及鈕扣。</li></ol></div></div>
 <p>如派對人數較多、時間有限，可把 DIY 留給一兩款小食，主菜及其餘食物交給到會套餐，主人家亦可專心招呼賓客。</p>
@@ -549,7 +551,7 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p class="src">資料於 2026 年 11 月查閱。市面常見推介相片來自 Unsplash。</p>
 </main>
 <aside>
-<div class="sb"><div class="sb-meta"><div><b>作者</b>Kitchen AO 編輯部</div><div><b>更新</b>2026-12-03</div><div><b>閱讀</b>約 12 分鐘</div></div></div>
+<div class="sb sb-au"><div class="sb-meta"><div><b>作者</b><span>Kitchen AO 編輯部</span></div><div><b>更新</b><span>2026-12-03</span></div><div><b>閱讀</b><span>約 12 分鐘</span></div></div></div>
 <div class="sb sbx">{SB_SETS}</div>
 <div class="sb sb-b2b">{SB_B2B}</div>
 <div class="stick">
