@@ -30,7 +30,8 @@ HK_MAC = [M('聖誕節慶馬卡龍（6 個）', 'Schoggi Meier', '$168', '本地
 
 def hk(items, label='編輯單點推介'):
     """媒體式介紹：標題、文字、大圖、圖片來源、商戶資料（參考 weekendhk 寫法）"""
-    out = f'<p class="sub">{label}</p><div class="hk-list">'
+    multi = len(items) > 1
+    out = f'<p class="sub{" sw" if multi else ""}">{label}</p><div class="hk-list{"" if multi else " one"}">'
     for i in items:
         if i['im']:
             ph = (f'<figure class="hk-fig"><img src="{html.escape(i["im"])}" alt="{html.escape(i["n"])}｜{html.escape(i["shop"])}" loading="lazy" referrerpolicy="no-referrer">'

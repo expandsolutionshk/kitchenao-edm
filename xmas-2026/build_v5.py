@@ -290,6 +290,14 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .ans li{margin:0 0 6px!important;color:#CFC7B8}.ans li a{color:#E4C77E!important;text-decoration:underline!important;text-decoration-color:#C8A24A!important;text-underline-offset:3px}.ans li a b{color:#E4C77E}
 .ans-n{margin:0!important;font-size:13px;color:#9b948a}.ans-n a{color:#E4C77E!important}
 @media(max-width:640px){.ans{padding:18px 16px}.ans-h{font-size:17px!important}.ans ol{font-size:13.5px}}
+@media(max-width:640px){.hk-list{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 8px;margin-bottom:18px}
+.hk-list::-webkit-scrollbar{display:none}
+.hk{flex:0 0 82%;scroll-snap-align:start;margin:0!important;padding:14px!important;border:1px solid #EBE3D2!important;border-radius:12px;background:#fff}
+.hk-fig{max-width:none!important}.hk-fig img{aspect-ratio:4/3;max-height:none}
+.tp .sub+.hk-list:before{content:none}
+.hk-list+.sub,.tp .sub{position:relative}
+.hk-list.one{display:block}.hk-list.one .hk{width:auto}
+.tp p.sub.sw:after{content:"左右滑動 ›";float:right;font-size:11.5px;letter-spacing:0;color:#9A7B2E;font-weight:700}}
 .mtoc{display:none}.mbar,.drawer,.drawer-bg{display:none}
 @media(max-width:1000px){aside .stick{position:static}aside .stick .stoc{display:none}
 .mtoc{display:block!important;background:#FBF7EE;border:1px solid #C8A24A;border-radius:12px;margin:8px 0 30px;padding:0 14px;font-family:-apple-system,"PingFang HK",sans-serif}
