@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Blog 2 聖誕派對食物 mock-up 生成器
 用法：python3 build.py <輸出 html>"""
-import html, sys, os, json, urllib.parse
+import html, sys, os, json, urllib.parse, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from b2_v3_data import *
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,13 +10,56 @@ OUT = sys.argv[1]
 def img(p, w=600, h=450):
     return f'https://images.unsplash.com/{p}?w={w}&h={h}&fit=crop&crop=entropy&q=80&auto=format'
 
+# 常見款式 vs Kitchen AO 對照（常見名稱: (常見重點, Kitchen AO 菜式, Kitchen AO 重點, 心思標籤)）
+_IB = 'https://aoaodelivery.com/wp-content/uploads/2026/11/'
+VSMAP = {
+    '煙三文魚一口小食': ('脆餅配忌廉芝士及煙三文魚', '明太子芝士忌廉牛角酥', '脆餅換成牛角酥，夾入明太子芝士忌廉，鹹香柔滑', '2026 新菜', _IB + '20_26xmas-mentaiko-crossant.jpg'),
+    '芝士流心多士粒': ('多士粒包芝士焗脆', '芒果粟子蓉冬日酥盒', '同樣一口一件，改用酥盒盛載日本栗子蓉及新鮮芒果粒', '2026 新菜', _IB + '20_26xmas-chestnut-pastry.jpg'),
+    '香烤牛肉丸配番茄汁': ('牛肉丸配番茄汁', '夏威夷茄醬菠蘿燴手工肉丸', '肉丸改為人手打製，茄汁加入菠蘿，酸甜解膩', '人手製作', _IB + '20_26xmas-meatball.jpg'),
+    '紅石榴果仁沙律': ('沙律菜配紅石榴及果仁', '紅寶神石榴大蝦柚肉沙律', '保留紅石榴，再加大蝦及柚肉，配柚子檸檬油醋汁', '2026 新菜', _IB + '20_26xmas-prawn-salad-600x600.jpg'),
+    '巴馬火腿蜜瓜冷盤': ('火腿配蜜瓜平鋪上碟', '聖誕樹芝士火腿拼盤', '火腿不再平鋪，三款火腿配芝士砌成立體聖誕樹', '節日造型', _IB + 'xmas-tree-platter-1-t.webp'),
+    '經典香烤聖誕火雞': ('原隻火雞在家烤 3 至 4 小時', '燒南乳香慢煮原隻黃油雞', '同樣原隻上枱，改用本地黃油雞南乳醃製慢煮，毋須自己烤', '中西合璧', _IB + '20_26xmas-chicken-2-768x768.jpg'),
+    '香草烤原塊牛肉': ('原塊牛肉香草烘烤', '寶箱煙燻慢煮美國牛翼板肉', '同樣原塊上枱，改用稀有翼板肉慢煮後煙燻，以復古寶箱送上', '原箱上枱', _IB + '20_26xmas-beef-box.jpg'),
+    '西班牙海鮮飯（Paella）': ('海鮮湯煮飯，原鑊上桌', '雙重龍蝦三重芝士煲仔鍋飯', '同樣原鍋上桌，飯底吸滿龍蝦汁，再加原個布袋芝士', '2026 新菜', _IB + '20_26xmas-bowl-jai-600x600.jpg'),
+    '肉醬千層麵（Lasagna）': ('肉醬白汁層層焗', '香濃鹹蛋黃卡邦尼長通粉', '同樣濃郁芝士醬，改為流沙鹹蛋黃卡邦尼，港式新口味', '港式新意', _IB + '20_26xmas-carbonara-pene.jpg'),
+    '法式聖誕馬卡龍': ('紅綠白配色馬卡龍', '雷射刻名馬卡龍', '同樣是馬卡龍，再刻上名字、Logo 或 Merry Christmas', '專屬刻字', 'https://aoaodelivery.com/wp-content/uploads/2025/05/DSC01522-768x577.jpeg'),
+    '聖誕忌廉蛋糕': ('一個大蛋糕，要即場切件', '聖誕馴鹿脆脆開心果朱古力撻', '同樣有節日造型，改為一人一件開心果朱古力撻，不用切件', '節日造型', _IB + '20_26xmas-pistachio-tart-600x600.jpg'),
+}
+_VS = []
+VS_CTA2 = {'法式聖誕馬卡龍': ('了解雷射刻名馬卡龍', 'https://aoaodelivery.com/blog/laser-printed-food-party/')}
 def common(items, label='市面常見款式'):
-    return f'<p class="sub">{label}</p><ul class="cm-list">' + ''.join(f'<li><b>{n}</b>{d.replace("（相片待揀）", "")}</li>' for n, d, p, u in items) + '</ul>'
+    li = ''
+    for n, d, p, u in items:
+        go = ''
+        if n in VSMAP:
+            _VS.append((n,) + VSMAP[n])
+        li += f'<li><b>{n}</b>{d.replace("（相片待揀）", "")}{go}</li>'
+    return f'<p class="sub">{label}</p><ul class="cm-list">' + li + '</ul>'
+def vs_block(cta=''):
+    if not _VS: return ''
+    rows = ''.join(f'<div class="vs-r"><div class="vs-a"><small>常見做法</small><b>{n}</b><p>{a}</p></div><div class="vs-ar" aria-hidden="true">›</div>'
+                   f'<div class="vs-b"><img src="{im}" alt="{b}" loading="lazy" width="200" height="200"><div><small>Kitchen AO 升級版</small><b>{b}</b><em>{t}</em><p>{c}</p></div></div></div>' for n, a, b, c, t, im in _VS)
+    _VS.clear()
+    return f'<div class="vs"><p class="vs-k">同樣是聖誕菜</p><p class="vs-h">Kitchen AO 多咗咩心思？</p><p class="vs-s">對比市面常見做法，看看 Kitchen AO 的版本</p>{rows}{cta}</div>'
+
 _TABN = [0]
 AOHEAD = '<p class="aoh">全港人氣聖誕外賣推介｜Kitchen AO 到會精選</p>'
+_AOC = re.compile(r'^<div class="aoc[^"]*">.*?<a class="[^"]*" href="([^"]*)">([^<]*)</a></div></div>', re.S)
+def vs_merge(ao_html):
+    if not _VS: return ao_html
+    m = _AOC.match(ao_html)
+    btns = ''
+    if m:
+        btns = f'<a class="vs-cta" href="{m.group(1)}">{m.group(2)} ›</a>'
+        ao_html = ao_html[m.end():]
+    for r in _VS:
+        if r[0] in VS_CTA2:
+            btns += f'<a class="vs-cta vs-cta2" href="{VS_CTA2[r[0]][1]}">{VS_CTA2[r[0]][0]} ›</a>'
+    cta = f'<p class="vs-c">{btns}</p>' if btns else ''
+    return vs_block(cta) + ao_html
 def tabs(ao_html, hk_html, cm_html, labels=('常見款式', '到會精選', '編輯單點推介')):
     _TABN[0] += 1; k = _TABN[0]
-    panes = (cm_html, AOHEAD + ao_html, hk_html)
+    panes = (cm_html, AOHEAD + vs_merge(ao_html), hk_html)
     btn = ''.join(f'<button type="button" role="tab" class="tabb{" on" if i == 0 else ""}" data-t="{i}">{l}</button>' for i, (l, x) in enumerate(zip(labels, panes)) if x)
     pn = ''.join(f'<div class="tp{" on" if i == 0 else ""}" role="tabpanel" data-t="{i}">{x}</div>' for i, x in enumerate(panes) if x)
     return f'<div class="tabs" id="tabs{k}"><div class="tbs" role="tablist">{btn}</div>{pn}</div>'
@@ -54,7 +97,7 @@ def ao(title, groups, cta, pics=(), dflt=ALC, ctah=LPU):
         g += '<div class="a-sec">' + (f'<p class="a-st"><i></i>{t}<i></i></p>' if t else '') + f'<ul class="{one.strip()}">' + ''.join(
             f'<li>{xs(n)}<a href="{u or auto_url(n, dflt)}">{n}</a><span>{d}</span></li>'
             for n, d, u in its) + '</ul></div>'
-    return (f'<div class="optA"><div class="a-in"><p class="xs-note">{XS} ＝ 2026 聖誕新菜及主打</p><div class="a-top">{HOLLY}</div><p class="a-k">KITCHEN AO · CHRISTMAS MENU</p>'
+    return (f'<div class="optA"><div class="a-in"><div class="a-top">{HOLLY}</div><p class="a-k">KITCHEN AO · CHRISTMAS MENU</p>'
             f'<h4>{title}</h4><p class="a-orn">— ✧ —</p>' + (('<div class="a-pics n' + str(len(pics)) + '">' + ''.join(f'<figure><img src="{IB}{f}" alt="{c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, c in pics) + '</div>') if pics else '') + f'{g}<a class="a-cta" href="{ctah}">{cta}</a></div></div>')
 
 P = 'https://aoaodelivery.com/product/'
@@ -320,7 +363,53 @@ body.toc-open .drawer{display:block;position:fixed;left:0;right:0;top:var(--dd-t
 body.toc-open .mbar{z-index:62}body.toc-open .mbar .ar{transform:rotate(180deg)}
 .drawer .sb-toc a.on{color:#1A1A1A!important;font-weight:800!important}.drawer .sb-toc a.on i{color:#B03426}}
 """
-CSS = CSS + SB_CSS
+VS_CSS = """
+.vs{border:1px solid #E6DCC8;border-radius:14px;background:#FFFCF5;padding:18px 18px 8px;margin:0 0 18px}
+.vs-h{font-weight:800;font-size:16.5px;margin:0 0 4px!important;text-align:center;color:#1A1A1A}
+.vs-s{color:#7A7268;font-size:12.5px!important;text-align:center;margin:0 0 14px!important}
+.vs-r{display:grid;grid-template-columns:minmax(0,1fr) 30px minmax(0,1.3fr);margin:0 0 10px}
+.vs-a,.vs-b{border-radius:10px;padding:10px 13px}
+.vs-a{background:#F1ECE2;color:#6b6258}
+.vs-b{background:#141414;color:#E9E1CF;border:1px solid #C8A24A;display:flex;gap:12px;align-items:center}
+.vs-b img{flex:0 0 92px;width:92px;height:92px;object-fit:cover;border-radius:8px;border:1px solid rgba(200,162,74,.5);margin:0!important}
+.vs-b>div{min-width:0}
+.vs-c{text-align:center;margin:6px 0 10px!important}
+.vs-cta{display:inline-block;background:#C8A24A;color:#111!important;font-weight:800;font-size:14px;padding:11px 22px;border-radius:4px;text-decoration:none!important;letter-spacing:.04em}
+.vs-cta:hover{background:#D9B65E}
+.vs-c .vs-cta{margin:4px 5px}
+.vs-cta2{background:#141414;color:#C8A24A!important;border:1px solid #C8A24A}
+.vs-cta2:hover{background:#000}
+.vs small{display:block;font-size:10.5px;letter-spacing:.14em;font-weight:700;margin:0 0 3px}
+.vs-a small{color:#9a9083}.vs-b small{display:table;background:#C8A24A;color:#111;border-radius:20px;padding:3px 9px;letter-spacing:.04em;font-weight:800;margin:0 0 6px}
+.vs-a b{color:#3a352f;font-size:14px}.vs-b b{color:#fff;font-size:14.5px}
+.vs-b em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;background:#C8A24A;color:#111;border-radius:20px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.vs-r p{margin:4px 0 0!important;font-size:13px!important;line-height:1.55}
+.vs-ar{display:flex;align-items:center;justify-content:center;color:#C8A24A;font-size:24px;font-weight:700}
+.cm-list .go{display:block;margin:6px 0 0;padding:0;border:0;background:none;color:#9A7B2E;font:700 13px/1.4 -apple-system,"PingFang HK",sans-serif;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.cm-list .go:hover{color:#C8A24A}
+.vs-k{text-align:center;color:#9A7B2E;font-size:12px!important;font-weight:700;letter-spacing:.18em;margin:0 0 2px!important}
+@media(max-width:640px){
+.vs{padding:16px 12px 8px}
+.vs-h{font-size:16px}
+.vs-s{font-size:12px!important;margin:0 0 12px!important}
+.vs-r{grid-template-columns:1fr;background:#141414;border:1px solid #C8A24A;border-radius:12px;margin:0 0 12px}
+.vs-ar{display:none}
+.vs-a{background:#26221E;border-radius:11px 11px 0 0;padding:9px 12px 12px;line-height:1.5}
+.vs-a small{display:inline;margin:0 6px 0 0;font-size:10.5px;color:#9a9083;letter-spacing:.08em}
+.vs-a b{color:#D8CFBD;font-size:12.5px;font-weight:600}
+.vs-a p{display:block;margin:1px 0 0!important;font-size:12px!important;color:#9a9083}
+.vs-b{border:0;border-top:1px dashed rgba(200,162,74,.55);border-radius:0 0 11px 11px;padding:18px 12px 12px;gap:12px;align-items:flex-start;position:relative}
+.vs-b:before{content:"▼ Kitchen AO 升級版";position:absolute;top:-10px;left:12px;background:#C8A24A;color:#111;font:800 10.5px/1 -apple-system,"PingFang HK",sans-serif;letter-spacing:.04em;padding:4px 9px;border-radius:20px}
+.vs-b img{flex:0 0 72px;width:72px;height:72px}
+.vs-b small{display:none}
+.vs-b b{display:block;font-size:14.5px;line-height:1.4}
+.vs-b em{margin:5px 0 0;vertical-align:0}
+.vs-b p{font-size:12.5px!important;color:#CFC6B5;margin:5px 0 0!important}
+.vs-c{margin:4px 0 6px!important}
+.vs-c .vs-cta{display:block;margin:8px 0 0;padding:12px 14px;font-size:14px;text-align:center}
+}
+"""
+CSS = CSS + SB_CSS + VS_CSS
 
 LASER = ('<div class="lz"><img src="https://aoaodelivery.com/wp-content/uploads/2025/04/IMG_4266-e1788770926121.jpg" alt="雷射包：迷你漢堡刻上 Happy Birthday" loading="lazy">'
          '<div><small>KITCHEN AO｜雷射包</small><b>把小朋友的名字刻在漢堡上</b>'
@@ -330,7 +419,7 @@ LASER = ('<div class="lz"><img src="https://aoaodelivery.com/wp-content/uploads/
 
 def tabs4(ao_html, hk_html, cm_html):
     _TABN[0] += 1; k = _TABN[0]
-    panes = [('常見款式', cm_html), ('到會精選', AOHEAD + ao_html), ('揀選小貼士', DES_TIPS), ('編輯單點推介', hk_html)]
+    panes = [('常見款式', cm_html), ('到會精選', AOHEAD + vs_merge(ao_html)), ('揀選小貼士', DES_TIPS), ('編輯單點推介', hk_html)]
     btn = ''.join(f'<button type="button" role="tab" class="tabb{" on" if i == 0 else ""}" data-t="{i}">{l}</button>' for i, (l, x) in enumerate(panes))
     pn = ''.join(f'<div class="tp{" on" if i == 0 else ""}" role="tabpanel" data-t="{i}">{x}</div>' for i, (l, x) in enumerate(panes))
     return f'<div class="tabs" id="tabs{k}"><div class="tbs" role="tablist">{btn}</div>{pn}</div>'
@@ -477,7 +566,7 @@ var on=L[i];if(on&&box&&box.scrollHeight>box.clientHeight){{var t=on.offsetTop-b
 var h=document.documentElement;if(pb)pb.style.width=Math.min(100,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)*100))+'%'}}
 addEventListener('scroll',f,{{passive:true}});f();[].forEach.call(document.querySelectorAll('.drawer a'),function(a){{a.addEventListener('click',function(){{document.body.classList.remove('drawer')}})}});
 [].forEach.call(document.querySelectorAll('a.todo'),function(a){{a.addEventListener('click',function(e){{e.preventDefault()}})}})}})();</script>
-<script>(function(){{[].forEach.call(document.querySelectorAll('.tabs'),function(t){{t.classList.add('js');var B=t.querySelectorAll('.tabb'),P=t.querySelectorAll('.tp');[].forEach.call(B,function(b){{b.addEventListener('click',function(){{var k=b.getAttribute('data-t');[].forEach.call(B,function(x){{x.classList.toggle('on',x===b)}});[].forEach.call(P,function(p){{p.classList.toggle('on',p.getAttribute('data-t')===k)}})}})}})}})}})();</script>
+<script>(function(){{[].forEach.call(document.querySelectorAll('.tabs'),function(t){{t.classList.add('js');var B=t.querySelectorAll('.tabb'),P=t.querySelectorAll('.tp');[].forEach.call(t.querySelectorAll('.go'),function(g){{g.addEventListener('click',function(){{var b=t.querySelector('.tabb[data-t="'+g.getAttribute('data-go')+'"]');if(b){{b.click();var y=t.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({{top:y,behavior:'smooth'}})}}}})}});[].forEach.call(B,function(b){{b.addEventListener('click',function(){{var k=b.getAttribute('data-t');[].forEach.call(B,function(x){{x.classList.toggle('on',x===b)}});[].forEach.call(P,function(p){{p.classList.toggle('on',p.getAttribute('data-t')===k)}})}})}})}})}})();</script>
 <script>(function(){{var bar=document.getElementById('mbar');if(!bar)return;var mt=document.getElementById('mtoc'),cur=document.getElementById('mcur'),pb=document.getElementById('mpbar');
 var L=[].slice.call(document.querySelectorAll('.drawer a')),S=L.map(function(a){{return document.querySelector(a.getAttribute('href'))}}),mq=matchMedia('(max-width:1000px)'),last=scrollY,ci=0;
 function upd(){{var y=scrollY;if(!mq.matches){{bar.classList.remove('show');last=y;return}}S.forEach(function(s,k){{if(s&&s.getBoundingClientRect().top<170)ci=k}});
