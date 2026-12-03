@@ -197,12 +197,26 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .biz-p li span{flex:0 0 18px;text-align:center}
 .biz-wa{display:block;text-align:center;background:linear-gradient(135deg,#E4C77E,#B8913A);color:#1A1A1A!important;font-weight:800;font-size:13.5px;padding:11px;border-radius:24px;text-decoration:none!important}
 .biz-lk{display:block;text-align:center;margin-top:8px;border:1.5px solid #1A1A1A;color:#1A1A1A!important;font-weight:700;font-size:13.5px;padding:9px;border-radius:24px;text-decoration:none!important}
-.fab,.drawer,.drawer-bg{display:none}
-.drawer .sb-h{display:flex;justify-content:space-between;align-items:center}.drawer .sb-h button{border:0;background:none;font-size:18px;cursor:pointer}
+.mtoc{display:none}.mbar,.drawer,.drawer-bg{display:none}
 @media(max-width:1000px){aside .stick{position:static}aside .stick .stoc{display:none}
-.fab{display:block;position:fixed;right:16px;bottom:18px;z-index:50;background:#1A1A1A;color:#E4C77E;border:1px solid #C8A24A;border-radius:24px;padding:12px 18px;font:700 14px/1 -apple-system,"PingFang HK",sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-body.drawer .drawer-bg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60}
-body.drawer .drawer{display:block;position:fixed;left:0;right:0;bottom:0;max-height:75vh;overflow:auto;background:#fff;z-index:61;border-radius:16px 16px 0 0;padding:18px 18px 28px;font-family:-apple-system,"PingFang HK",sans-serif}}
+.mtoc{display:block!important;background:#FBF7EE;border:1px solid #C8A24A;border-radius:12px;margin:8px 0 30px;padding:0 14px;font-family:-apple-system,"PingFang HK",sans-serif}
+.mtoc summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px 2px;font-weight:800;color:#1A1A1A;cursor:pointer;font-size:15px}
+.mtoc summary::-webkit-details-marker{display:none}
+.mtoc summary em{font-style:normal;font-weight:600;font-size:12.5px;color:#9A7B2E}
+.mtoc summary i{margin-left:auto;font-style:normal;color:#9A7B2E;transition:transform .2s}
+.mtoc[open] summary i{transform:rotate(180deg)}
+.mtoc ol{margin:0 0 12px!important}
+.mbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E2D6BC;padding:11px 16px 13px;font:13.5px/1.4 -apple-system,"PingFang HK",sans-serif;transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.mbar.show{transform:none;visibility:visible}
+.mbar .lb{flex:0 0 auto;font-weight:800;color:#9A7B2E;letter-spacing:.1em}
+.mbar .cur{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1A1A1A}
+.mbar .ar{flex:0 0 auto;color:#9A7B2E;transition:transform .2s}
+.mbar .mprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:#EBE3D2}.mbar .mprog span{display:block;height:100%;width:0;background:#C8A24A}
+body.toc-open .drawer-bg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:60}
+body.toc-open .drawer{display:block;position:fixed;left:0;right:0;top:var(--dd-top,48px);max-height:70vh;overflow:auto;background:#fff;z-index:61;border-radius:0 0 16px 16px;padding:6px 18px 18px;box-shadow:0 12px 24px rgba(0,0,0,.18);font-family:-apple-system,"PingFang HK",sans-serif;animation:aodd .2s ease-out}
+@keyframes aodd{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
+body.toc-open .mbar{z-index:62}body.toc-open .mbar .ar{transform:rotate(180deg)}
+.drawer .sb-toc a.on{color:#1A1A1A!important;font-weight:800!important}.drawer .sb-toc a.on i{color:#B03426}}
 """
 CSS = CSS + SB_CSS
 
@@ -220,7 +234,7 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p><strong>聖誕節吃什麼？</strong>經典聖誕食物包括烤火雞、蜜汁火腿、薑餅人及聖誕蛋糕，而香港人的聖誕派對餐單還少不了雞翼、沙律、炒飯及各式分享小食。從西方傳統美食到小時候聖誕聯歡會的熟悉味道，不同飲食文化交織出香港獨有的聖誕餐桌風景。</p>
 <p>臨近年尾，籌備聖誕聚會最花心思的，往往是敲定菜單。既要照顧不同朋友及同事的口味，又要兼顧拍照效果及保溫質素，一桌豐富得體的<strong>聖誕派對食物</strong>，正是聚會成功的關鍵。今個聖誕想邀請朋友到家大吃一頓，卻不想在廚房忙足一天？以下由 Kitchen AO 到會團隊整理，由經典傳統美食、香港可訂購的人氣聖誕食物，到 Kitchen AO 的聖誕外賣單品，一次看清。</p>
 <p>簡單來說，聖誕派對菜單可按「小食、沙律、主菜、主食、甜品」五類配搭：小食負責暖場，沙律及冷盤平衡油膩，主菜是全場焦點，意粉或飯確保賓客吃得飽，最後以蛋糕或甜品作結。人數愈多，款數亦要相應增加：8 至 10 人約準備 7 至 8 款食物，18 至 22 人約 12 至 14 款，並可安排一款牛或豬配一款雞或海鮮作雙主菜。各人數的詳細配搭，可參考下文的<a href="#portion">份量配搭公式</a>。</p>
-<div class="sb mtoc"><p class="sb-h">目錄</p><ol class="sb-toc">{tocli}</ol></div>
+<details class="mtoc" id="mtoc"><summary><span>本篇目錄</span><em>共 {len(TOC)} 節</em><i>▾</i></summary><ol class="sb-toc">{tocg}</ol></details>
 {EB}
 {h2(1, 'tradition', '聖誕節傳統食物有哪些？認識經典聖誕美食文化')}
 <p>聖誕節傳統食物的代表包括火雞、蜜汁火腿、薑餅人、樹幹蛋糕及意大利聖誕麵包（Panettone）。這些美食有些源自昔日的節慶習俗，有些則承載着不同國家的飲食文化。</p>
@@ -388,14 +402,26 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <div class="sb sb-eb xbg"><small>EARLY BIRD</small><b>聖誕套餐八八折</b><div class="code">EARLY88</div><span>12% OFF｜至 2026-12-13 23:59</span></div>
 <div class="sb sb-wa xbg"><b>聖誕派對想配搭菜單？</b>告訴我們日子、人數及預算，客服為你配搭。<a href="{WA}" target="_blank" rel="noopener">WhatsApp 查詢</a></div>
 </div></aside></div></div>
-<button class="fab" type="button" onclick="document.body.classList.add('drawer')">☰ 目錄</button><div class="drawer-bg" onclick="document.body.classList.remove('drawer')"></div>
-<div class="drawer"><p class="sb-h">本篇目錄<button type="button" onclick="document.body.classList.remove('drawer')">✕</button></p><ol class="sb-toc">{tocg}</ol></div>
+<div class="mbar" id="mbar" role="button" aria-label="打開本篇目錄" onclick="aoOpenToc()"><span class="lb">目錄</span><span class="cur" id="mcur"></span><span class="ar">▾</span><span class="mprog"><span id="mpbar"></span></span></div>
+<div class="drawer-bg" onclick="document.body.classList.remove('toc-open')"></div>
+<div class="drawer"><ol class="sb-toc">{tocg}</ol></div>
 <script>(function(){{var L=[].slice.call(document.querySelectorAll('#stoc a')),S=L.map(function(a){{return document.querySelector(a.getAttribute('href'))}}),box=document.querySelector('.stoc'),pb=document.getElementById('pbar');
 function f(){{var i=-1;S.forEach(function(s,k){{if(s&&s.getBoundingClientRect().top<140)i=k}});L.forEach(function(a,k){{a.classList.toggle('on',k===i)}});
 var on=L[i];if(on&&box&&box.scrollHeight>box.clientHeight){{var t=on.offsetTop-box.offsetTop;if(t<box.scrollTop+40||t>box.scrollTop+box.clientHeight-60)box.scrollTop=t-box.clientHeight/2}}
 var h=document.documentElement;if(pb)pb.style.width=Math.min(100,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)*100))+'%'}}
 addEventListener('scroll',f,{{passive:true}});f();[].forEach.call(document.querySelectorAll('.drawer a'),function(a){{a.addEventListener('click',function(){{document.body.classList.remove('drawer')}})}});
 [].forEach.call(document.querySelectorAll('a.todo'),function(a){{a.addEventListener('click',function(e){{e.preventDefault()}})}})}})();</script>
+<script>(function(){{var bar=document.getElementById('mbar');if(!bar)return;var mt=document.getElementById('mtoc'),cur=document.getElementById('mcur'),pb=document.getElementById('mpbar');
+var L=[].slice.call(document.querySelectorAll('.drawer a')),S=L.map(function(a){{return document.querySelector(a.getAttribute('href'))}}),mq=matchMedia('(max-width:1000px)'),last=scrollY,ci=0;
+function upd(){{var y=scrollY;if(!mq.matches){{bar.classList.remove('show');last=y;return}}S.forEach(function(s,k){{if(s&&s.getBoundingClientRect().top<170)ci=k}});
+cur.textContent=L[ci]?L[ci].textContent.replace(/^\d+/,'').trim():'';var h=document.documentElement;pb.style.width=Math.min(100,Math.max(0,y/(h.scrollHeight-h.clientHeight)*100))+'%';
+var past=mt?mt.getBoundingClientRect().bottom<0:y>600;if(document.body.classList.contains('toc-open')){{last=y;return}}
+if(!past)bar.classList.remove('show');else if(y<last-4)bar.classList.add('show');else if(y>last+4)bar.classList.remove('show');last=y}}
+addEventListener('scroll',upd,{{passive:true}});upd();
+window.aoOpenToc=function(){{var B=document.body;if(B.classList.contains('toc-open')){{B.classList.remove('toc-open');return}}document.documentElement.style.setProperty('--dd-top',Math.round(bar.getBoundingClientRect().bottom)+'px');B.classList.add('toc-open');
+L.forEach(function(a,k){{a.classList.toggle('on',k===ci)}});var on=L[ci],dr=document.querySelector('.drawer');if(on&&dr)dr.scrollTop=on.offsetTop-dr.clientHeight/2}};
+L.forEach(function(a){{a.addEventListener('click',function(){{document.body.classList.remove('toc-open')}})}});
+[].forEach.call(document.querySelectorAll('.mtoc a'),function(a){{a.addEventListener('click',function(){{document.getElementById('mtoc').open=false}})}})}})();</script>
 </body></html>'''
 page = page.replace('→', '›')
 open(OUT, 'w', encoding='utf-8').write(page)
