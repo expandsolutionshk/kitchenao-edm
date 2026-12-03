@@ -132,6 +132,59 @@ KV = '<div class="kvw">' + _kv['k1']() + '</div>'
 KVFONT = _kv['FONT']
 CSS = open(os.path.join(HERE, 'master.css'), encoding='utf-8').read() + open(os.path.join(HERE, 'xmas.css'), encoding='utf-8').read() + KVCSS + HK_CSS
 
+PARTS = {'tradition': ('第一部分', '聖誕美食文化'), 'snacks': ('第二部分', '聖誕美食推介'), 'diy': ('第三部分', '籌備派對')}
+tocg = ''.join((f'<li class="pt"><small>{PARTS[a][0]}</small>{PARTS[a][1]}</li>' if a in PARTS else '') + f'<li><a href="#{a}"><i>{i:02d}</i>{t}</a></li>' for i, (a, t) in enumerate(TOC, 1))
+IGU = 'https://aoaodelivery.com/wp-content/uploads/2026/11/'
+SETS_SB = [('2026-XMAS-IG-11-600x750.jpg', '5–6', '5-40 人．全港限量 100 個', '聖誕寶藏箱', '煙燻慢煮美國牛翼板肉盛宴', '1,928', P + '5-6pax-christmas-set-treasure-box-beef/'),
+           ('2026-XMAS-IG-10-600x750.jpg', '5–6', '5-40 人．全港限量 100 個', '聖誕金雞獻禮', '燒南乳香慢煮原隻黃油雞', '1,688', P + '5-6pax-christmas-set-golden-roast-chicken/'),
+           ('2026-XMAS-IG-16-600x750.jpg', '48–54', '48-100 人．年尾大型派對首選', '聖誕開箱雙寶', '原隻黃油雞 × 煙燻牛翼板肉', '12,418', P + '48-54pax-christmas-set-twin-treasures-chicken-beef/')]
+SB_SETS = ('<p class="sb-h">推介聖誕套餐</p>' + ''.join(
+    f'<a class="sx" href="{u}"><span class="sx-ph"><img src="{IGU}{im}" alt="{n}" loading="lazy"><em><b>{px}</b>pax</em></span>'
+    f'<span class="sx-tx"><small>{k}</small><b>{n}</b><i>{d}</i><strong>HK$<span>{pr}</span> 起</strong><u>立即配搭菜式</u></span></a>' for im, px, k, n, d, pr, u in SETS_SB)
+    + '<a class="sb-all" href="https://aoaodelivery.com/catering/christmas/">查看全部聖誕到會套餐</a>')
+SB_B2B = ('<p class="sb-h">CORPORATE｜公司聖誕派對</p><b class="b2-t">年終派對、部門聚餐及客戶活動到會</b>'
+          '<ul class="b2-l"><li>5 至 100 人聖誕套餐，可按人數加配小食及甜品</li><li>送貨至辦公室、會議室及活動場地</li><li>可提供正式報價及收據，方便公司報銷</li><li>大型活動可預先確認送貨時段及擺放安排</li></ul>'
+          '<a class="b2-btn" href="https://aoaodelivery.com/catering-quote-enquiry/">索取公司到會報價</a><a class="b2-lk" href="https://aoaodelivery.com/corporate-catering-hk/">了解公司到會服務</a>')
+SB_CSS = """
+aside .stk{position:static}
+.lay>aside{align-self:stretch}
+aside>.sb{margin:0 0 14px}
+aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+.stoc{max-height:calc(100vh - 330px);min-height:220px;overflow:auto}
+.prog{height:4px;background:#EBE3D2;border-radius:2px;margin:0 0 10px;overflow:hidden}.prog span{display:block;height:100%;width:0;background:#C8A24A}
+.sb-toc li.pt{margin:12px 0 2px!important;padding:6px 0 4px;border-top:1px solid #EBE3D2;font-size:12.5px;font-weight:800;color:#1A1A1A}
+.sb-toc li.pt:first-child{margin-top:0!important;border-top:0}
+.sb-toc li.pt small{display:block;font-size:10.5px;letter-spacing:.2em;color:#C8A24A;font-weight:700}
+.sb-toc li.pt+li a{border-top:0}
+.sbx{background:#111!important;border-color:#2a2620!important}
+.sbx .sb-h{color:#C8A24A}
+.sx{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(200,162,74,.3);text-decoration:none!important;color:#EDE6D8}
+.sx:first-of-type{border-top:0;padding-top:4px}
+.sx-ph{position:relative;flex:0 0 96px;width:96px}
+.sx-ph img{width:96px;aspect-ratio:4/5;object-fit:cover;display:block}
+.sx-ph em{position:absolute;top:0;right:0;background:#fff;border-left:1px solid #111;border-bottom:1px solid #111;padding:3px 5px;line-height:1;font-style:normal;font:700 7.5px/1 "Helvetica Neue",Arial,sans-serif;color:#111}
+.sx-ph em b{font:italic 400 12px/1 Baskerville,"Baskerville Old Face",Georgia,serif;color:#9A7B2E;margin-right:2px}
+.sx-tx{display:flex;flex-direction:column;min-width:0}
+.sx-tx small{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#C8A24A;margin:0 0 3px}
+.sx-tx b{font-family:"Songti TC","Noto Serif TC",serif;font-size:16px;color:#fff;line-height:1.35}
+.sx-tx i{font-style:normal;font-size:12px;color:#CFC7B8;line-height:1.45;margin:2px 0 6px}
+.sx-tx strong{font-size:11px;font-weight:400;color:#C8A24A;letter-spacing:.06em}.sx-tx strong span{font-size:16px;color:#fff;font-weight:600;margin:0 2px}
+.sx-tx u{text-decoration:none;align-self:flex-start;margin-top:8px;font-family:Baskerville,"Songti TC",Georgia,serif;font-size:14px;color:#E4C77E;border-bottom:1px solid #C8A24A;padding-bottom:2px}
+.sbx .sb-all{color:#E4C77E!important;border-top:1px solid rgba(200,162,74,.3);padding-top:10px}
+.sb-b2b{background:#FBF7EE!important;border-color:#C8A24A!important}
+.b2-t{display:block;font-size:16px;color:#1A1A1A;line-height:1.45;margin:0 0 8px}
+.b2-l{margin:0 0 12px!important;padding:0 0 0 18px!important;font-size:13px;line-height:1.7;color:#4A4238}.b2-l li{margin:0 0 2px!important}
+.b2-btn{display:block;text-align:center;background:#1A1A1A;color:#E4C77E!important;font-weight:800;font-size:14px;letter-spacing:.06em;padding:11px;text-decoration:none!important}
+.b2-lk{display:block;text-align:center;margin-top:8px;font-size:13px;color:#9A7B2E!important;font-weight:700}
+.fab,.drawer,.drawer-bg{display:none}
+.drawer .sb-h{display:flex;justify-content:space-between;align-items:center}.drawer .sb-h button{border:0;background:none;font-size:18px;cursor:pointer}
+@media(max-width:1000px){aside .stick{position:static}aside .stick .stoc{display:none}
+.fab{display:block;position:fixed;right:16px;bottom:18px;z-index:50;background:#1A1A1A;color:#E4C77E;border:1px solid #C8A24A;border-radius:24px;padding:12px 18px;font:700 14px/1 -apple-system,"PingFang HK",sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+body.drawer .drawer-bg{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:60}
+body.drawer .drawer{display:block;position:fixed;left:0;right:0;bottom:0;max-height:75vh;overflow:auto;background:#fff;z-index:61;border-radius:16px 16px 0 0;padding:18px 18px 28px;font-family:-apple-system,"PingFang HK",sans-serif}}
+"""
+CSS = CSS + SB_CSS
+
 page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>聖誕派對食物 2026｜香港人聖誕派對吃甚麼？小食、主菜及甜品推介｜Kitchen AO</title>
 <meta name="description" content="香港人聖誕派對吃甚麼？2026 聖誕派對食物一次看：開胃小食、沙律冷盤、焦點主菜、意粉及飯、聖誕蛋糕與甜品，附份量配搭公式及常見問題。">
@@ -305,19 +358,23 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p class="ao-tcap">資料來源</p><ol class="src"><li>USDA Food Safety and Inspection Service〈Let's Talk Turkey: A Consumer Guide to Safely Roasting a Turkey〉（火雞份量估算）</li><li>Kitchen AO 單點食物及聖誕套餐產品頁</li></ol>
 <p class="src">資料於 2026 年 11 月查閱。市面常見推介相片來自 Unsplash。</p>
 </main>
-<aside><div class="stk">
+<aside>
 <div class="sb"><div class="sb-meta"><div><b>作者</b>Kitchen AO 編輯部</div><div><b>更新</b>2026-12-03</div><div><b>閱讀</b>約 12 分鐘</div></div></div>
-<div class="sb"><p class="sb-h">目錄</p><ol class="sb-toc" id="stoc">{tocli}</ol></div>
+<div class="sb sbx">{SB_SETS}</div>
+<div class="sb sb-b2b">{SB_B2B}</div>
+<div class="stick">
+<div class="sb stoc"><p class="sb-h">本篇目錄</p><div class="prog"><span id="pbar"></span></div><ol class="sb-toc" id="stoc">{tocg}</ol></div>
 <div class="sb sb-eb xbg"><small>EARLY BIRD</small><b>聖誕套餐八八折</b><div class="code">EARLY88</div><span>12% OFF｜至 2026-12-13 23:59</span></div>
-<div class="sb"><p class="sb-h">推介聖誕套餐</p>
-<a class="sb-p todo" href="#">聖誕金雞獻禮 5-6 人<b>HK$1,688</b></a><a class="sb-p todo" href="#">聖誕寶藏箱 5-6 人<b>HK$1,928</b></a>
-<a class="sb-p todo" href="#">聖誕寶藏箱 12-16 人<b>HK$4,588</b></a><a class="sb-p todo" href="#">聖誕開箱雙寶 48-54 人<b>HK$12,418</b></a>
-<a class="sb-all todo" href="#">查看全部聖誕到會套餐</a></div>
 <div class="sb sb-wa xbg"><b>聖誕派對想配搭菜單？</b>告訴我們日子、人數及預算，客服為你配搭。<a href="{WA}" target="_blank" rel="noopener">WhatsApp 查詢</a></div>
 </div></aside></div></div>
-<script>(function(){{var L=[].slice.call(document.querySelectorAll('#stoc a')),S=L.map(function(a){{return document.querySelector(a.getAttribute('href'))}});
-function f(){{var y=scrollY+100,i=-1;S.forEach(function(s,k){{if(s&&s.offsetTop<=y)i=k}});L.forEach(function(a,k){{a.classList.toggle('on',k===i)}})}}
-addEventListener('scroll',f,{{passive:true}});f();[].forEach.call(document.querySelectorAll('a.todo'),function(a){{a.addEventListener('click',function(e){{e.preventDefault()}})}})}})();</script>
+<button class="fab" type="button" onclick="document.body.classList.add('drawer')">☰ 目錄</button><div class="drawer-bg" onclick="document.body.classList.remove('drawer')"></div>
+<div class="drawer"><p class="sb-h">本篇目錄<button type="button" onclick="document.body.classList.remove('drawer')">✕</button></p><ol class="sb-toc">{tocg}</ol></div>
+<script>(function(){{var L=[].slice.call(document.querySelectorAll('#stoc a')),S=L.map(function(a){{return document.querySelector(a.getAttribute('href'))}}),box=document.querySelector('.stoc'),pb=document.getElementById('pbar');
+function f(){{var i=-1;S.forEach(function(s,k){{if(s&&s.getBoundingClientRect().top<140)i=k}});L.forEach(function(a,k){{a.classList.toggle('on',k===i)}});
+var on=L[i];if(on&&box&&box.scrollHeight>box.clientHeight){{var t=on.offsetTop-box.offsetTop;if(t<box.scrollTop+40||t>box.scrollTop+box.clientHeight-60)box.scrollTop=t-box.clientHeight/2}}
+var h=document.documentElement;if(pb)pb.style.width=Math.min(100,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)*100))+'%'}}
+addEventListener('scroll',f,{{passive:true}});f();[].forEach.call(document.querySelectorAll('.drawer a'),function(a){{a.addEventListener('click',function(){{document.body.classList.remove('drawer')}})}});
+[].forEach.call(document.querySelectorAll('a.todo'),function(a){{a.addEventListener('click',function(e){{e.preventDefault()}})}})}})();</script>
 </body></html>'''
 page = page.replace('→', '›')
 open(OUT, 'w', encoding='utf-8').write(page)
