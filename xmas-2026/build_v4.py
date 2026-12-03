@@ -211,6 +211,12 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .biz-p li span{flex:0 0 18px;text-align:center}
 .biz-wa{display:block;text-align:center;background:linear-gradient(135deg,#E4C77E,#B8913A);color:#1A1A1A!important;font-weight:800;font-size:13.5px;padding:11px;border-radius:24px;text-decoration:none!important}
 .biz-lk{display:block;text-align:center;margin-top:8px;border:1.5px solid #1A1A1A;color:#1A1A1A!important;font-weight:700;font-size:13.5px;padding:9px;border-radius:24px;text-decoration:none!important}
+.stg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 22px}
+.stg-i{display:block;text-decoration:none!important;color:#1A1A1A!important;background:#fff;border:1px solid #EBE3D2;border-radius:10px;overflow:hidden}
+.stg-i img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#111}
+.stg-i span{display:block;padding:8px 10px 10px;font-size:13.5px;font-weight:700;line-height:1.4}
+.stg-i small{display:block;font-size:10.5px;letter-spacing:.15em;color:#9A7B2E;font-weight:700;margin-bottom:2px}
+@media(max-width:640px){.stg{gap:8px}.stg-i span{font-size:12px;padding:6px 7px 8px}}
 .mtoc{display:none}.mbar,.drawer,.drawer-bg{display:none}
 @media(max-width:1000px){aside .stick{position:static}aside .stick .stoc{display:none}
 .mtoc{display:block!important;background:#FBF7EE;border:1px solid #C8A24A;border-radius:12px;margin:8px 0 30px;padding:0 14px;font-family:-apple-system,"PingFang HK",sans-serif}
@@ -264,8 +270,13 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p class="ao-tcap">聖誕餐桌配搭概念</p>
 <table class="ao-rtable mtab"><thead><tr><th>配搭概念</th><th>如何營造節日氣氛</th><th>食物推介</th></tr></thead><tbody>
 <tr><td class="rh">節日造型</td><td data-label="如何營造節日氣氛">加入一至兩款聖誕造型食品，突出派對主題</td><td data-label="食物推介">聖誕樹芝士火腿拼盤、薑餅人、聖誕樹蛋糕</td></tr>
-<tr><td class="rh">色彩豐富</td><td data-label="如何營造節日氣氛">利用紅、綠、金三種聖誕代表色，令餐桌看起來更豐盛</td><td data-label="食物推介">石榴蜜桃沙律、綠色蔬菜、金黃色酥皮小食</td></tr>
+<tr><td class="rh">色彩豐富</td><td data-label="如何營造節日氣氛">利用紅、綠、金三種聖誕代表色，令餐桌看起來更豐盛</td><td data-label="食物推介">紅寶神石榴煙火雞胸蜜桃沙律、紅寶神石榴大蝦柚肉沙律、金黃色酥皮小食</td></tr>
 <tr><td class="rh">餐桌焦點</td><td data-label="如何營造節日氣氛">選擇一道賣相吸引、適合多人分享的主菜，其餘菜式作襯托</td><td data-label="食物推介">聖誕火雞、原隻黃油雞、烤乳豬、煙燻牛肉</td></tr></tbody></table>
+<div class="stg">
+<a class="stg-i" href="{TREE_P}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/IMG_3545-600x600.jpg" alt="聖誕樹芝士火腿拼盤：三款火腿、迷你水牛芝士及橄欖砌成立體聖誕樹" loading="lazy"><span><small>節日造型</small>聖誕樹芝士火腿拼盤</span></a>
+<a class="stg-i" href="{LPU}#ao-dish-details"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-prawn-salad-600x600.jpg" alt="紅寶神石榴大蝦柚肉沙律：紅綠配色的聖誕沙律" loading="lazy"><span><small>色彩豐富</small>紅寶神石榴大蝦柚肉沙律</span></a>
+<a class="stg-i" href="{SERU['chicken']}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-chicken-2-768x768.jpg" alt="燒南乳香慢煮原隻黃油雞：聖誕餐桌焦點主菜" loading="lazy"><span><small>餐桌焦點</small>燒南乳香慢煮原隻黃油雞</span></a>
+</div>
 {aocta('聖誕限定造型', '探索 Kitchen AO 聖誕限定美食', '聖誕樹芝士火腿拼盤、馴鹿脆脆開心果朱古力撻，為餐桌添上節日新意。', '探索聖誕限定美食', 'https://aoaodelivery.com/catering/christmas/', IB + '20_26xmas-pistachio-tart-600x600.jpg')}
 {h2(3, 'snacks', '聖誕小食推介：派對暖場的開胃手指食物')}
 <p>聖誕餐有哪些小食？方便拿取的一口<strong>聖誕小食</strong>，最適合在正式開餐前招待陸續到達的朋友。一人拿一件，邊吃邊聊，不知不覺間便炒熱了派對氣氛。籌備聖誕派對食物時，聖誕派對小食的定位在於「暖場」與「方便」，賓客剛到場時忙於寒暄，不沾手的款式最受歡迎。以下聖誕小食推介分為市面常見款式、香港可訂購推介及 Kitchen AO 精選三部分。</p>
