@@ -154,6 +154,8 @@ SB_B2B = ('<p class="sb-h">CORPORATE｜公司聖誕派對</p><b class="b2-t">年
 SB_CSS = """
 aside .stk{position:static}
 .lay>aside{align-self:stretch}
+.lay>main,.lay>aside{min-width:0}
+@media(max-width:1000px){.lay{grid-template-columns:minmax(0,1fr)!important}}
 aside>.sb{margin:0 0 14px}
 aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
 .stoc{max-height:calc(100vh - 330px);min-height:220px;overflow:auto}
