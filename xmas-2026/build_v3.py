@@ -142,9 +142,15 @@ SB_SETS = ('<p class="sb-h">推介聖誕套餐</p>' + ''.join(
     f'<a class="sx" href="{u}"><span class="sx-ph"><img src="{IGU}{im}" alt="{n}" loading="lazy"><em><b>{px}</b>pax</em></span>'
     f'<span class="sx-tx"><small>{k}</small><b>{n}</b><i>{d}</i><strong>HK$<span>{pr}</span> 起</strong><u>立即配搭菜式</u></span></a>' for im, px, k, n, d, pr, u in SETS_SB)
     + '<a class="sb-all" href="https://aoaodelivery.com/catering/christmas/">查看全部聖誕到會套餐</a>')
-SB_B2B = ('<p class="sb-h">CORPORATE｜公司聖誕派對</p><b class="b2-t">年終派對、部門聚餐及客戶活動到會</b>'
-          '<ul class="b2-l"><li>5 至 100 人聖誕套餐，可按人數加配小食及甜品</li><li>送貨至辦公室、會議室及活動場地</li><li>可提供正式報價及收據，方便公司報銷</li><li>大型活動可預先確認送貨時段及擺放安排</li></ul>'
-          '<a class="b2-btn" href="https://aoaodelivery.com/catering-quote-enquiry/">索取公司到會報價</a><a class="b2-lk" href="https://aoaodelivery.com/corporate-catering-hk/">了解公司到會服務</a>')
+BIZ = [('🍱', '商務飯盒'), ('🤝', 'Team Building'), ('🥂', '酒會 Finger Food 及 Canapé'), ('🎀', '簡易開張套餐'), ('🎪', 'Event 活動'), ('🏆', 'Annual Dinner'),
+       ('🍸', 'Cocktail 服務（Free Flow、Cocktail Bar）'), ('🤵', '服務生安排'), ('📝', '訂製食譜 Customised Recipe')]
+WA_BIZ = 'https://api.whatsapp.com/send?phone=85269011987&text=' + urllib.parse.quote('企業及商務到會服務查詢')
+SB_B2B = ('<p class="sb-h">CORPORATE｜公司聖誕派對</p><b class="b2-t">年終派對及公司聚餐到會</b>'
+          '<ul class="b2-l"><li>5 至 100 人，送到辦公室及場地</li><li>可提供正式報價及收據</li></ul>'
+          '<a class="b2-btn" href="https://aoaodelivery.com/catering-quote-enquiry/">索取公司到會報價</a>'
+          '<details class="biz"><summary><span><small>FOR BUSINESS</small>企業及商務到會服務</span><i aria-hidden="true"></i></summary><div class="biz-p"><ul>'
+          + ''.join(f'<li><em>✓</em><span>{e}</span>{t}</li>' for e, t in BIZ)
+          + f'</ul><a class="biz-wa" href="{WA_BIZ}" target="_blank" rel="noopener">WhatsApp 聯絡企業客戶專員</a><a class="biz-lk" href="https://aoaodelivery.com/business-event/">商務活動簡介</a></div></details>')
 SB_CSS = """
 aside .stk{position:static}
 .lay>aside{align-self:stretch}
@@ -176,6 +182,21 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .b2-l{margin:0 0 12px!important;padding:0 0 0 18px!important;font-size:13px;line-height:1.7;color:#4A4238}.b2-l li{margin:0 0 2px!important}
 .b2-btn{display:block;text-align:center;background:#1A1A1A;color:#E4C77E!important;font-weight:800;font-size:14px;letter-spacing:.06em;padding:11px;text-decoration:none!important}
 .b2-lk{display:block;text-align:center;margin-top:8px;font-size:13px;color:#9A7B2E!important;font-weight:700}
+.biz{margin-top:12px;border:1px solid #C8A24A;border-radius:10px;background:#fff;overflow:hidden}
+.biz summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.biz summary::-webkit-details-marker{display:none}
+.biz summary span{font-size:14px;font-weight:800;color:#1A1A1A;line-height:1.3}
+.biz summary small{display:block;font-size:10.5px;letter-spacing:.2em;color:#9A7B2E;font-weight:700}
+.biz summary i{width:9px;height:9px;border-right:2px solid #9A7B2E;border-bottom:2px solid #9A7B2E;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.biz[open] summary i{transform:rotate(-135deg);margin-top:4px}
+.biz-p{padding:0 12px 14px;border-top:1px solid #EBE3D2}
+.biz-p ul{list-style:none;margin:10px 0 12px!important;padding:0!important;background:#F7F8FB;border:1px solid #E6E8F0;border-radius:10px}
+.biz-p li{display:flex;align-items:center;gap:8px;margin:0!important;padding:8px 10px;border-top:1px solid #E6E8F0;font-size:13px;font-weight:700;color:#1A1A1A;line-height:1.4}
+.biz-p li:first-child{border-top:0}
+.biz-p li em{flex:0 0 20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#E4C77E,#B8913A);color:#1A1A1A;font:800 11px/20px sans-serif;text-align:center;font-style:normal}
+.biz-p li span{flex:0 0 18px;text-align:center}
+.biz-wa{display:block;text-align:center;background:linear-gradient(135deg,#E4C77E,#B8913A);color:#1A1A1A!important;font-weight:800;font-size:13.5px;padding:11px;border-radius:24px;text-decoration:none!important}
+.biz-lk{display:block;text-align:center;margin-top:8px;border:1.5px solid #1A1A1A;color:#1A1A1A!important;font-weight:700;font-size:13.5px;padding:9px;border-radius:24px;text-decoration:none!important}
 .fab,.drawer,.drawer-bg{display:none}
 .drawer .sb-h{display:flex;justify-content:space-between;align-items:center}.drawer .sb-h button{border:0;background:none;font-size:18px;cursor:pointer}
 @media(max-width:1000px){aside .stick{position:static}aside .stick .stoc{display:none}
