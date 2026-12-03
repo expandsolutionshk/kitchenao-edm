@@ -22,7 +22,7 @@ D = {
  '精選推介': 'Top Picks', '按人數揀': 'By Headcount', '按場合揀': 'By Occasion', '聖誕新菜': 'New Dishes', '送貨安排': 'Delivery', '常見問題': 'FAQ',
  '聖誕到會精選推介': 'Christmas Catering Top Picks',
  '由 5 人家庭聖誕大餐到 100 人公司聖誕派對，先看最受歡迎的六款聖誕套餐。': 'From a family Christmas dinner for 5 to an office party for 100, start with our six most popular Christmas sets.',
- '上一個': 'Previous', '下一個': 'Next', '上一組': 'Previous set', '下一組': 'Next set', 'Early Bird 七九折': 'Early Bird 21% Off',
+ '上一個': 'Previous', '下一個': 'Next', '上一組': 'Previous set', '下一組': 'Next set', 'Early Bird 八八折': 'Early Bird 12% Off',
  '2026 聖誕新菜': 'New Christmas Dishes 2026', '開箱，就是聖誕': 'Open the Box, It\'s Christmas',
  '按圖上的圓點，看看每款主菜屬於哪個聖誕套餐。': 'Tap the dots on the photo to see which Christmas set each main belongs to.',
  '查看套餐': 'View Set', '三大聖誕套餐系列': 'Three Christmas Set Series',
@@ -85,14 +85,14 @@ D = {
  '部門聚餐、年終派對及客戶活動，按人數配搭聖誕套餐，可索取正式報價及收據。': 'Team dinners, year-end parties and client events. Build your Christmas sets by headcount, with formal quotations and receipts available.',
  '公司到會方案': 'Corporate Catering', '聖誕到會常見問題': 'Christmas Catering FAQ',
  '聖誕到會要提早幾多日預訂？': 'How far in advance should I book Christmas catering?',
- '平安夜及聖誕節是全年到會高峰，熱門送貨時段較快額滿，建議盡早預訂。2026 年 11 月 30 日 23:59 前輸入優惠碼 MEGA79，聖誕套餐更可享七九折。':
-   'Christmas Eve and Christmas Day are the busiest catering days of the year and popular delivery slots fill up quickly, so we recommend booking early. Enter code MEGA79 before 30 Nov 2026, 23:59 for 21% off Christmas sets.',
+ '平安夜及聖誕節是全年到會高峰，熱門送貨時段較快額滿，建議盡早預訂。2026 年 12 月 13 日 23:59 前輸入優惠碼 EARLY88，聖誕套餐更可享八八折（12% OFF）。':
+   'Christmas Eve and Christmas Day are the busiest catering days of the year and popular delivery slots fill up quickly, so we recommend booking early. Enter code EARLY88 before 13 Dec 2026, 23:59 for 12% off Christmas sets.',
  '平安夜及聖誕節可以送貨嗎？': 'Do you deliver on Christmas Eve and Christmas Day?',
  '可以按落單頁面提供的日期及時段送貨。平安夜（12 月 24 日）及聖誕節（12 月 25 日）時段有限，建議預留至少 30 分鐘緩衝時間，詳情可參考送貨需知。':
    'Yes, on the dates and time slots shown on the order page. Slots on Christmas Eve (24 Dec) and Christmas Day (25 Dec) are limited. Please allow at least 30 minutes of buffer time and see our delivery information for details.',
  '聖誕到會套餐每位大約幾錢？': 'How much does Christmas catering cost per person?',
- 'Kitchen AO 2026 聖誕套餐以原價計，每位約 HK$226 至 386，人數愈多每位愈低；11 月 30 日前以 MEGA79 再享七九折。':
-   'At regular prices, Kitchen AO 2026 Christmas sets cost about HK$226 to 386 per person, and less per person for larger groups. Enter MEGA79 before 30 Nov for a further 21% off.',
+ 'Kitchen AO 2026 聖誕套餐以原價計，每位約 HK$226 至 386，人數愈多每位愈低；12 月 13 日前以 EARLY88 再享八八折。':
+   'At regular prices, Kitchen AO 2026 Christmas sets cost about HK$226 to 386 per person, and less per person for larger groups. Enter EARLY88 before 13 Dec for a further 12% off.',
  '聖誕大餐吃什麼？': 'What should I serve for Christmas dinner?',
  '一桌完整的聖誕大餐一般包括一至兩款焦點主菜（例如原隻燒雞或燒牛肉）、前菜、沙律、意粉或飯，以及甜品。Kitchen AO 聖誕套餐已按人數配搭好以上各類菜式。':
    'A complete Christmas dinner usually includes one or two showpiece mains (such as a whole roast chicken or roast beef), starters, salad, pasta or rice, and dessert. Kitchen AO Christmas sets include all of these, portioned by headcount.',
@@ -110,7 +110,7 @@ D = {
  '聖誕到會包括餐具嗎？': 'Is cutlery included?',
  '落單時可選擇是否需要碟及餐具，亦可加配食物夾等用品。': 'You can choose plates and cutlery when ordering, and add serving tongs and other supplies.',
  '今年聖誕，交給 Kitchen AO': 'This Christmas, Leave It to Kitchen AO',
- '5 至 100 人聖誕到會套餐，11 月 30 日前 MEGA79 七九折。': 'Christmas catering sets for 5 to 100 guests. 21% off with MEGA79 until 30 Nov.',
+ '5 至 100 人聖誕到會套餐，12 月 13 日前 EARLY88 八八折。': 'Christmas catering sets for 5 to 100 guests. 12% off with EARLY88 until 13 Dec.',
  # JS
  '｜尚餘 ': ' | ', ' 天 ': ' days ', ' 小時': ' hrs left',
  '請輸入人數': 'Please enter a headcount', '100 人以上請經到會報價查詢聯絡我們': 'For 100+ guests, please use our catering quote enquiry',
@@ -130,8 +130,8 @@ def tr(t):
     if m: return f'{SER_EN[m[1]]} Christmas Set'
     m = re.fullmatch(r'(\d+)–(\d+) 人(.*)聖誕套餐', t)
     if m: return f'{m[1]}–{m[2]} Guests' + (f' {FULL_EN[m[3]]}' if m[3] else '') + ' Christmas Set'
-    m = re.fullmatch(r'MEGA79 後(約)? (HK\$[\d,]+)( 起)?', t)
-    if m: return ('From ' if m[3] else 'Approx. ' if m[1] else '') + f'{m[2]} with MEGA79'
+    m = re.fullmatch(r'EARLY88 後(約)? (HK\$[\d,]+)( 起)?', t)
+    if m: return ('From ' if m[3] else 'Approx. ' if m[1] else '') + f'{m[2]} with EARLY88'
     m = re.fullmatch(r'每位約 (HK\$[\d,]+)–(HK\$[\d,]+)', t)
     if m: return f'Approx. {m[1]}–{m[2]} per guest'
     m = re.fullmatch(r'(\d+) 款套餐 ·', t)
@@ -188,7 +188,7 @@ def tr(t):
     if m: return f'{m.group(1)}–{m.group(2)} guests'
     return _tr0(t)
 D.update({'人': 'guests'})
-D.update({'48-100 人 · 年尾大型派對首選': '48-100 pax · For year-end celebrations', '5-40 人 · 全港限量 100 個': '5-40 pax · Limited to 100', '兩大主菜同場，以寶箱及專屬木箱送上': 'Both signature mains, delivered in the treasure chest and wooden box', '以專屬木箱原盒送上': 'Delivered in its own wooden box', '以復古寶箱原箱送上': 'Delivered in its vintage treasure chest', 'MEGA79 後': 'With MEGA79', '立即配搭菜式 →': 'Build your set now →', '稀有下肩胛翼板肉，每頭牛僅約 2 至 3 公斤。慢煮至五成熟後以煙燻木料炙烤，以復古寶箱盛載，全港限量 100 個。': 'Rare chuck flap, only 2 to 3 kg per cow. Slow-cooked to medium, then smoked over wood and served in a vintage treasure chest. Limited to 100 boxes in Hong Kong.', '兩大主菜同場：燒南乳香慢煮原隻黃油雞及寶箱煙燻慢煮美國牛翼板肉，專為 48 至 100 人的公司年終派對及大型活動而設。': 'Both signature mains together: the slow-cooked red beancurd whole yellow chicken and the smoked US beef chuck flap in a treasure chest, made for year-end office parties and large events of 48 to 100 guests.'})
+D.update({'48-100 人 · 年尾大型派對首選': '48-100 pax · For year-end celebrations', '5-40 人 · 全港限量 100 個': '5-40 pax · Limited to 100', '兩大主菜同場，以寶箱及專屬木箱送上': 'Both signature mains, delivered in the treasure chest and wooden box', '以專屬木箱原盒送上': 'Delivered in its own wooden box', '以復古寶箱原箱送上': 'Delivered in its vintage treasure chest', 'EARLY88 後': 'With EARLY88', '立即配搭菜式 →': 'Build your set now →', '稀有下肩胛翼板肉，每頭牛僅約 2 至 3 公斤。慢煮至五成熟後以煙燻木料炙烤，以復古寶箱盛載，全港限量 100 個。': 'Rare chuck flap, only 2 to 3 kg per cow. Slow-cooked to medium, then smoked over wood and served in a vintage treasure chest. Limited to 100 boxes in Hong Kong.', '兩大主菜同場：燒南乳香慢煮原隻黃油雞及寶箱煙燻慢煮美國牛翼板肉，專為 48 至 100 人的公司年終派對及大型活動而設。': 'Both signature mains together: the slow-cooked red beancurd whole yellow chicken and the smoked US beef chuck flap in a treasure chest, made for year-end office parties and large events of 48 to 100 guests.'})
 D.update({'聖誕開箱雙寶．燒南乳香慢煮原隻黃油雞 × 煙燻慢煮美國牛翼板肉': 'Christmas Twin Treasures · Whole Yellow Chicken × Smoked US Beef Chuck Flap'})
 D.update({'套餐可搭配：': 'Sets can be paired with:', 'KITCHEN AO · 48 至 100 人': 'KITCHEN AO · 48 TO 100 GUESTS', 'HK$1,688 起': 'From HK$1,688', 'HK$12,418 起': 'From HK$12,418', '第 1 款': 'Set 1', '第 2 款': 'Set 2', '第 3 款': 'Set 3', '本地優質黃油雞以南乳醬醃製，烹調前先以鹽水浸漬令肉質入味；低溫慢煮後以高溫炙燒逼出皮下脂肪，外皮金黃酥脆、內裏鮮嫩多汁，配聖誕玫瑰金巴利汁，以專屬木箱盛載。': 'Local yellow chicken marinated in red beancurd and brined for flavour, slow-cooked then roasted at high heat for golden, crisp skin and juicy meat. Served with Christmas rose Campari sauce in its own wooden box.', '兩大主菜同場：寶箱煙燻慢煮美國牛翼板肉配燒南乳香慢煮原隻黃油雞，以寶箱及專屬木箱一同送上，專為 48 至 100 人的公司年終派對及大型活動而設。': 'Both signature mains together: smoked US beef chuck flap in a treasure chest with the slow-cooked red beancurd whole yellow chicken in its wooden box, made for year-end office parties and large events of 48 to 100 guests.'})
 D.update({'Kitchen AO 提供全港到會送貨服務，標準運費已包括將食物送達指定地址樓下或車輛可停泊的位置。預留至少 30 分鐘緩衝時間；Party Room、辦公室及學校請先確認收貨安排。詳情見': 'Kitchen AO delivers catering across Hong Kong. The standard delivery fee covers delivery to the ground floor of your address or wherever the vehicle can park. Please allow at least 30 minutes of buffer time, and confirm receiving arrangements in advance for party rooms, offices and schools. See our '})

@@ -23,11 +23,11 @@ SER = [
 def url(s, a, b): return f'{P}{a}-{b}pax-christmas-set-{s["slug"]}/'
 def money(n): return f'HK${n:,.0f}'
 def card(s, a, b, pr, top=False):
-    eb = round(pr * .79)
+    eb = round(pr * .88)
     return (f'<a class="pc" href="{url(s, a, b)}"><div class="pc-im"><img src="{s["img"]}" alt="{a}-{b}人{s["name"]}聖誕套餐" loading="lazy">'
-            f'<img class="alt" src="{s["img2"]}" alt="" loading="lazy"><span class="badge">Early Bird 七九折</span></div>'
+            f'<img class="alt" src="{s["img2"]}" alt="" loading="lazy"><span class="badge">Early Bird 八八折</span></div>'
             f'<p class="pc-k">{s["name"]}</p><p class="pc-n">{a}–{b} 人{s["full"]}聖誕套餐</p>'
-            f'<p class="pc-p"><b>{money(pr)}</b><span>MEGA79 後約 {money(eb)}</span></p><p class="pc-pp">每位約 {money(pr / b)}–{money(pr / a)}</p></a>')
+            f'<p class="pc-p"><b>{money(pr)}</b><span>EARLY88 後約 {money(eb)}</span></p><p class="pc-pp">每位約 {money(pr / b)}–{money(pr / a)}</p></a>')
 TOP = [(SER[0], 5, 6, 1928), (SER[1], 5, 6, 1688), (SER[0], 12, 16, 4588), (SER[1], 18, 22, 5388), (SER[2], 48, 54, 12418), (SER[2], 90, 100, 22888)]
 PAX = [('5 至 6 人', '5-6 人套餐', ''), ('7 人', '8-10 人套餐', '或 5-6 人套餐加配單點'), ('8 至 10 人', '8-10 人套餐', ''), ('11 人', '12-16 人套餐', '或 8-10 人套餐加配單點'),
        ('12 至 16 人', '12-16 人套餐', ''), ('17 人', '18-22 人套餐', '或 12-16 人套餐加配單點'), ('18 至 22 人', '18-22 人套餐', ''), ('23 至 25 人', '26-30 人套餐', '或 18-22 人套餐加配單點'),
@@ -40,10 +40,10 @@ OCC = [('公司聖誕派對', '部門聚餐、年終派對及客戶活動，按�
        ('學校、教會及機構', '人數較多、年齡層闊，可加配兒童及素食選擇，並預先統計飲食需要。', 'https://aoaodelivery.com/catering-quote-enquiry/', '到會報價查詢'),
        ('素食朋友', '套餐以外可加配素食菜式，或選擇「素」味人生素食到會套餐。', 'https://aoaodelivery.com/product-category/party/vegetarians-set/', '素食到會套餐')]
 FAQ = [
- ('聖誕到會要提早幾多日預訂？', '平安夜及聖誕節是全年到會高峰，熱門送貨時段較快額滿，建議盡早預訂。2026 年 11 月 30 日 23:59 前輸入優惠碼 MEGA79，聖誕套餐更可享七九折。'),
+ ('聖誕到會要提早幾多日預訂？', '平安夜及聖誕節是全年到會高峰，熱門送貨時段較快額滿，建議盡早預訂。2026 年 12 月 13 日 23:59 前輸入優惠碼 EARLY88，聖誕套餐更可享八八折（12% OFF）。'),
  ('聖誕套餐甚麼日子供應？', '聖誕套餐於 2026 年 12 月 12 日至 12 月 27 日供應及送貨。12 月 19 日前，其他套餐及單點照常供應；除企業訂單外，其他日子不供應聖誕套餐。供應情況會持續於網站更新，請留意送貨需知。'),
  ('平安夜及聖誕節可以送貨嗎？', '可以按落單頁面提供的日期及時段送貨。平安夜（12 月 24 日）及聖誕節（12 月 25 日）時段有限，建議預留至少 30 分鐘緩衝時間，詳情可參考送貨需知。'),
- ('聖誕到會套餐每位大約幾錢？', 'Kitchen AO 2026 聖誕套餐以原價計，每位約 HK$226 至 386，人數愈多每位愈低；11 月 30 日前以 MEGA79 再享七九折。'),
+ ('聖誕到會套餐每位大約幾錢？', 'Kitchen AO 2026 聖誕套餐以原價計，每位約 HK$226 至 386，人數愈多每位愈低；12 月 13 日前以 EARLY88 再享八八折。'),
  ('聖誕大餐吃什麼？', '一桌完整的聖誕大餐一般包括一至兩款焦點主菜（例如原隻燒雞或燒牛肉）、前菜、沙律、意粉或飯，以及甜品。Kitchen AO 的聖誕大餐到會套餐已按人數配搭好以上各類菜式。'),
  ('聖誕套餐有沒有火雞？', '2026 年聖誕套餐的主菜為燒南乳香慢煮原隻黃油雞及寶箱煙燻慢煮美國牛翼板肉。如有其他主菜需要，歡迎 WhatsApp 查詢。'),
  ('10 人或 20 人聖誕派對應揀哪個套餐？', '10 人可選 8-10 人套餐；20 人可選 18-22 人套餐。人數介乎兩個套餐之間時，可選較大的套餐，或選較小的套餐再加配單點小食，詳見上方「按人數揀聖誕套餐」。'),
@@ -311,11 +311,11 @@ XS = [
 def xs_row(x, n):
     S = x['s']; a0, b0, p0 = S['rows'][0]
     tabs = ''.join(f'<button type="button" class="xt{" on" if j == 0 else ""}" data-u="{url(S, a, b)}" data-i="{U26}{x["imgs"][j % len(x["imgs"])]}" '
-                   f'data-p="{pr:,.0f}" data-e="{round(pr * .79):,.0f}">{a}–{b} pax</button>' for j, (a, b, pr) in enumerate(S['rows']))
+                   f'data-p="{pr:,.0f}" data-e="{round(pr * .88):,.0f}">{a}–{b} pax</button>' for j, (a, b, pr) in enumerate(S['rows']))
     return (f'<div class="xr{" xrv" if n % 2 else ""}" id="{S["id"]}"><div class="xim"><img class="{"trim" if "IG-11" in x["imgs"][0] else ""}" src="{U26}{x["imgs"][0]}" alt="{S["name"]}．{S["full"]}" loading="lazy"><span class="tag px"><b>{a0}–{b0}</b><i>pax</i></span></div>'
             f'<div class="xtx"><p class="xk">{x["k"]}</p><h3 class="xn">{S["name"]}</h3><p class="xf">{S["full"]}</p><p class="xd">{x["d"]}</p>'
             f'<p class="xds">{S["desc"]}</p>'
-            f'<p class="xp">HK$<em class="pv">{p0:,.0f}</em></p><p class="xe"><span>MEGA79 後</span> HK$<b class="ev">{round(p0 * .79):,.0f}</b></p>'
+            f'<p class="xp">HK$<em class="pv">{p0:,.0f}</em></p><p class="xe"><span>EARLY88 後</span> HK$<b class="ev">{round(p0 * .88):,.0f}</b></p>'
             f'<div class="xtabs n{len(S["rows"])}">{tabs}</div>'
             f'<p class="xcta"><a class="xgo" href="{url(S, a0, b0)}">立即配搭菜式 →</a><a class="xall" href="{C}{S["slug"]}/">查看系列頁</a></p></div></div>')
 XS_ROWS = '<div class="xsr">' + ''.join(xs_row(x, n) for n, x in enumerate(XS)) + '</div>'
@@ -463,7 +463,7 @@ _FT = [
 def _ft(f, i):
     return (f'<div class="fs{" on" if i == 0 else ""}"><div class="pd"><div class="im"><img src="{f["img"]}" alt="{f["n"]}" loading="lazy"><span class="tag px"><b>{f["px"]}</b><i>pax</i></span></div>'
             f'<div><p class="vd" style="margin-top:0">{f["k"]}</p><h2>{f["n"]}</h2>'
-            f'<p class="p2">HK${f["p"]:,} 起<span class="pe2">MEGA79 後 HK${round(f["p"] * .79):,} 起</span></p>'
+            f'<p class="p2">HK${f["p"]:,} 起<span class="pe2">EARLY88 後 HK${round(f["p"] * .88):,} 起</span></p>'
             f'<p>{f["d"]}</p><p style="margin-bottom:0">套餐可搭配：</p><ul>' + ''.join(f'<li>{x}</li>' for x in f['inc']) + '</ul>'
             f'<a class="bt" href="#{f["id"]}">選擇人數</a></div></div></div>')
 FEAT_SL = ('<section class="sec" id="feature"><div class="w"><div class="fsl">'
@@ -548,12 +548,12 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 {"".join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p></details>' for i, (q, a) in enumerate(FAQ))}</div></div></section>
 <section class="s" id="dishes"><div class="w" style="max-width:820px">@@DISHES@@</div></section>
 <div class="bxl">{FEAT_SL}</div>
-<div class="end"><p class="ser" style="font-size:22px;margin:0 0 6px">今年聖誕，交給 Kitchen AO</p><p style="color:var(--sub);margin:0 0 18px">5 至 100 人聖誕到會套餐，11 月 30 日前 MEGA79 七九折。</p>
+<div class="end"><p class="ser" style="font-size:22px;margin:0 0 6px">今年聖誕，交給 Kitchen AO</p><p style="color:var(--sub);margin:0 0 18px">5 至 100 人聖誕到會套餐，12 月 13 日前 EARLY88 八八折。</p>
 <a class="btn p" href="#sets">選購聖誕套餐</a><a class="btn d" href="{WA}" target="_blank" rel="noopener">WhatsApp 查詢</a></div>
 </div>
 <script>(function(){{var ax=document.querySelectorAll('.axl');if(!('IntersectionObserver' in window))return;var Q=['.sh','.mo .gb .c','.xsr .xr','section[id^="series"] .mg>*','.fsl','.occ>.oc','.split .tx','.split>img','.wide>.in','.faq details','.end','.msh','.hp.hpg'];ax.forEach(function(a){{if(a.closest('.ao-zh,.ao-en')===null&&a.parentNode&&a.parentNode.classList&&a.parentNode.classList.contains('ao-x'))return;a.classList.add('rvj');var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('rvd');io.unobserve(e.target)}}}})}},{{threshold:.12,rootMargin:'0px 0px -6% 0px'}});Q.forEach(function(q){{a.querySelectorAll(q).forEach(function(el){{if(el.closest('.hero'))return;el.classList.add('rv');var i=[].indexOf.call(el.parentNode.children,el);el.style.transitionDelay=Math.min(i,6)*.08+'s';io.observe(el)}})}})}})}})();
 </script>
-<script>(function(){{var end=new Date('2026-11-30T23:59:59+08:00').getTime(),cd=document.getElementById('axl-cd');function t(){{var s=Math.max(0,Math.floor((end-Date.now())/1000));if(!cd)return;cd.textContent=s?'｜尚餘 '+Math.floor(s/86400)+' 天 '+Math.floor(s%86400/3600)+' 小時':'';}}t();setInterval(t,60000);
+<script>(function(){{var end=new Date('2026-12-13T23:59:59+08:00').getTime(),cd=document.getElementById('axl-cd');function t(){{var s=Math.max(0,Math.floor((end-Date.now())/1000));if(!cd)return;cd.textContent=s?'｜尚餘 '+Math.floor(s/86400)+' 天 '+Math.floor(s%86400/3600)+' 小時':'';}}t();setInterval(t,60000);
 document.querySelectorAll('.axl .rail').forEach(function(r){{var tr=r.querySelector('.track');r.querySelectorAll('.nav').forEach(function(b){{b.addEventListener('click',function(){{var c=tr.firstElementChild,st=innerWidth<1025&&c?c.offsetWidth+16:tr.clientWidth*.8;tr.scrollBy({{left:(b.classList.contains('l')?-1:1)*st,behavior:'smooth'}})}})}})}});
 var S=[[5,6,'5-6 人套餐（寶藏箱 HK$1,928／金雞獻禮 HK$1,688）'],[8,10,'8-10 人套餐（寶藏箱 HK$3,028／金雞獻禮 HK$2,788）'],[12,16,'12-16 人套餐（寶藏箱 HK$4,588／金雞獻禮 HK$4,248）'],[18,22,'18-22 人套餐（寶藏箱 HK$5,888／金雞獻禮 HK$5,388）'],[26,30,'26-30 人套餐（寶藏箱 HK$7,888／金雞獻禮 HK$7,388）'],[35,40,'35-40 人套餐（寶藏箱 HK$9,888／金雞獻禮 HK$9,288）'],[48,54,'48-54 人開箱雙寶（HK$12,418）'],[63,68,'63-68 人開箱雙寶（HK$15,368）'],[78,85,'78-85 人開箱雙寶（HK$19,548）'],[90,100,'90-100 人開箱雙寶（HK$22,888）']];
 function go(){{var n=parseInt(document.getElementById('axl-n').value,10),r=document.getElementById('axl-res');if(!n||n<1){{r.textContent='請輸入人數';return;}}if(n>100){{r.textContent='100 人以上請經到會報價查詢聯絡我們';return;}}
