@@ -29,7 +29,7 @@ HK_MAC = [M('聖誕節慶馬卡龍（6 個）', 'Schoggi Meier', '$168', '本地
           M('Macaron Gift Box（6 件）', 'Paul Lafayet', '$158', '由經典果香到堅果口味，法式餅店的繽紛馬卡龍適合自由配搭餐桌色調，細細一件也能吃出層次。', 'https://www.paullafayet.com/zh-hant/collections/macaron-gift-boxes/products/macaron-gift-box-6pcs', 'https://www.paullafayet.com/cdn/shop/products/MacaronGiftBoxes6pc-Traditional_206dd138-6e39-41be-954a-664268af40a6_1800x1800.jpg?v=1722587177'),
           M('聖誕節版本馬卡龍禮盒（8 件）', 'March Cake', '$240（預訂價）', '屯門手工蛋糕店將節日氣氛濃縮成八件馬卡龍，小巧禮盒既能放在甜品桌，也適合送給知心好友。', 'https://www.marchcake.com/en/product-page/%E8%81%96%E8%AA%95%E7%AF%80%E7%89%88%E6%9C%AC%E9%A6%AC%E5%8D%A1%E9%BE%8D%E7%A6%AE%E7%9B%92-%E5%85%AB%E4%BB%B6', 'https://static.wixstatic.com/media/d75341_c117ea6abb8f423a8f53e94995fc3951~mv2.jpg/v1/fill/w_699,h_707,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/d75341_c117ea6abb8f423a8f53e94995fc3951~mv2.jpg')]
 
-def hk(items, label='香港可訂購推介'):
+def hk(items, label='其他編輯推介'):
     """媒體式介紹：標題、文字、大圖、圖片來源、商戶資料（參考 weekendhk 寫法）"""
     out = f'<p class="sub">{label}</p><div class="hk-list">'
     for i in items:

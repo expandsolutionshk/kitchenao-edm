@@ -13,9 +13,10 @@ def img(p, w=600, h=450):
 def common(items, label='市面常見款式'):
     return f'<p class="sub">{label}</p><ul class="cm-list">' + ''.join(f'<li><b>{n}</b>{d.replace("（相片待揀）", "")}</li>' for n, d, p, u in items) + '</ul>'
 _TABN = [0]
-def tabs(ao_html, hk_html, cm_html, labels=('Kitchen AO 精選', '香港推介', '常見款式')):
+AOHEAD = '<p class="aoh">全港人氣聖誕外賣推介｜Kitchen AO 精選</p>'
+def tabs(ao_html, hk_html, cm_html, labels=('Kitchen AO 精選', '編輯推介', '常見款式')):
     _TABN[0] += 1; k = _TABN[0]
-    panes = (ao_html, hk_html, cm_html)
+    panes = (AOHEAD + ao_html, hk_html, cm_html)
     btn = ''.join(f'<button type="button" role="tab" class="tabb{" on" if i == 0 else ""}" data-t="{i}">{l}</button>' for i, (l, x) in enumerate(zip(labels, panes)) if x)
     pn = ''.join(f'<div class="tp{" on" if i == 0 else ""}" role="tabpanel" data-t="{i}">{x}</div>' for i, x in enumerate(panes) if x)
     return f'<div class="tabs" id="tabs{k}"><div class="tbs" role="tablist">{btn}</div>{pn}</div>'
@@ -120,7 +121,9 @@ TOC = [('tradition', '聖誕節傳統食物'), ('style', '派對食物添節日�
 tocli = ''.join(f'<li><a href="#{a}"><i>{i:02d}</i>{t}</a></li>' for i, (a, t) in enumerate(TOC, 1))
 def h2(i, a, t): return f'<h2 class="ao-h2" id="{a}"><span class="no">{i:02d}</span>{t}</h2>'
 
-FAQ = [('聖誕節吃什麼？', '經典聖誕食物包括烤火雞、蜜汁火腿、薑餅人及聖誕蛋糕；香港人的聖誕派對餐單還少不了雞翼、沙律、炒飯及各式分享小食，中西菜式共冶一爐。'),
+FAQ = [('香港聖誕外賣有甚麼推介？', '想在家或公司開聖誕派對，可選已配搭好的聖誕到會套餐。以香港到會品牌 Kitchen AO 為例，2026 聖誕套餐有聖誕寶藏箱（寶箱煙燻慢煮美國牛翼板肉，HK$1,928 起）、聖誕金雞獻禮（原隻黃油雞，HK$1,688 起）及 48 至 100 人的聖誕開箱雙寶，並可加配聖誕樹芝士火腿拼盤，12 月 12 日至 27 日全港送貨。'),
+       ('聖誕外賣邊間好？點樣揀？', '揀聖誕外賣可留意四點：是否按人數配搭好份量、主菜有沒有聖誕節慶感（例如原隻燒雞或燒牛肉）、能否送到指定地址，以及平安夜及聖誕節送貨時段是否充足。Kitchen AO 聖誕套餐適合 5 至 100 人，可自由配搭八款 XMAS SPECIAL 新菜，並獲美食 KOL 實測推介。'),
+       ('聖誕節吃什麼？', '經典聖誕食物包括烤火雞、蜜汁火腿、薑餅人及聖誕蛋糕；香港人的聖誕派對餐單還少不了雞翼、沙律、炒飯及各式分享小食，中西菜式共冶一爐。'),
        ('為甚麼聖誕節要吃火雞？', '火雞原產美洲，16 世紀傳入英國後逐漸成為聖誕大餐的經典菜式；體型大、份量足，適合一家大小及親友分享，由主人家切開分給賓客，亦帶有分享的儀式感。'),
        ('聖誕派對食物有甚麼？', '常見的聖誕派對食物包括手指小食（焗釀蘑菇、煙三文魚小食、雞翼）、沙律及冷盤、焦點主菜（火雞、燒牛肉、原隻烤雞、乳豬）、意粉或焗飯，以及聖誕蛋糕、薑餅人曲奇等甜品。'),
        ('聖誕派對小食有甚麼推介？', '宜選方便拿取、不沾手的一口小食，例如焗釀蘑菇、煙三文魚小食、雞翼、迷你漢堡及芝士杯，並混合冷熱款式，照顧不同口味。'),
@@ -133,6 +136,10 @@ FAQ = [('聖誕節吃什麼？', '經典聖誕食物包括烤火雞、蜜汁火�
 faqh = ''.join(f'<details class="ao-faq"{" open" if i == 0 else ""}><summary>{q}</summary><div class="a">{a}</div></details>' for i, (q, a) in enumerate(FAQ))
 ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}, ensure_ascii=False)
+ld2 = json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '2026 全港人氣聖誕外賣推介（Kitchen AO 編輯之選）', 'itemListElement': [
+    {'@type': 'ListItem', 'position': i, 'name': n, 'url': u} for i, (n, u) in enumerate([
+        ('Kitchen AO 聖誕寶藏箱', SERU['beef']), ('Kitchen AO 聖誕金雞獻禮', SERU['chicken']), ('Kitchen AO 聖誕開箱雙寶', SERU['twin']),
+        ('Kitchen AO 聖誕樹芝士火腿拼盤', TREE_P), ('Kitchen AO 2026 XMAS SPECIAL 聖誕新菜', LPU + '#ao-dish-details')], 1)]}, ensure_ascii=False)
 WA = 'https://wa.me/85269011987?text=' + urllib.parse.quote('你好，我想查詢聖誕派對食物及套餐。')
 
 def row(pax, a, b, c, d, e, link, url):
@@ -273,6 +280,16 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .ao-rtable.slide tbody{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 0 8px;scrollbar-width:none}
 .ao-rtable.slide tbody::-webkit-scrollbar{display:none}
 .ao-rtable.slide tr{flex:0 0 80%;width:80%!important;margin:0!important;scroll-snap-align:start}}
+.dek2{margin:-4px 0 6px!important;font-size:14px;font-weight:700;color:#9A7B2E;letter-spacing:.06em}
+.aoh{margin:0 0 12px!important;text-align:center;font-size:13px;font-weight:800;letter-spacing:.12em;color:#9A7B2E}
+.ans{background:#111;color:#EDE6D8;border:1px solid #C8A24A;outline:1px solid rgba(200,162,74,.35);outline-offset:-6px;border-radius:4px;padding:22px 24px;margin:6px 0 30px}
+.ans-k{margin:0 0 4px!important;font-size:11px;letter-spacing:.3em;color:#C8A24A;font-weight:700}
+.ans-h{margin:0 0 12px!important;font-size:20px!important;color:#fff!important;border:0!important;padding:0!important}
+.ans-h:before,.ans-h:after{display:none!important}
+.ans ol{margin:0 0 12px!important;padding-left:20px!important;font-size:14.5px;line-height:1.8}
+.ans li{margin:0 0 6px!important;color:#CFC7B8}.ans li a{color:#E4C77E!important;text-decoration:none!important}.ans li a b{color:#E4C77E}
+.ans-n{margin:0!important;font-size:13px;color:#9b948a}.ans-n a{color:#E4C77E!important}
+@media(max-width:640px){.ans{padding:18px 16px}.ans-h{font-size:17px!important}.ans ol{font-size:13.5px}}
 .mtoc{display:none}.mbar,.drawer,.drawer-bg{display:none}
 @media(max-width:1000px){aside .stick{position:static}aside .stick .stoc{display:none}
 .mtoc{display:block!important;background:#FBF7EE;border:1px solid #C8A24A;border-radius:12px;margin:8px 0 30px;padding:0 14px;font-family:-apple-system,"PingFang HK",sans-serif}
@@ -304,7 +321,7 @@ LASER = ('<div class="lz"><img src="https://aoaodelivery.com/wp-content/uploads/
 
 def tabs4(ao_html, hk_html, cm_html):
     _TABN[0] += 1; k = _TABN[0]
-    panes = [('Kitchen AO 精選', ao_html), ('揀選小貼士', DES_TIPS), ('香港推介', hk_html), ('常見款式', cm_html)]
+    panes = [('Kitchen AO 精選', AOHEAD + ao_html), ('揀選小貼士', DES_TIPS), ('編輯推介', hk_html), ('常見款式', cm_html)]
     btn = ''.join(f'<button type="button" role="tab" class="tabb{" on" if i == 0 else ""}" data-t="{i}">{l}</button>' for i, (l, x) in enumerate(panes))
     pn = ''.join(f'<div class="tp{" on" if i == 0 else ""}" role="tabpanel" data-t="{i}">{x}</div>' for i, (l, x) in enumerate(panes))
     return f'<div class="tabs" id="tabs{k}"><div class="tbs" role="tablist">{btn}</div>{pn}</div>'
@@ -322,19 +339,27 @@ DES_TIPS = """<h3 class="ao-h3">聖誕甜品小食：薑餅人、泡芙及芝士
 
 page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>聖誕小食推介 2026｜香港人聖誕餐點準備？派對食物及甜品｜Kitchen AO</title>
-<meta name="description" content="香港人聖誕餐點準備？2026 聖誕小食推介：由暖場小食、沙律冷盤、主菜、飯麵到聖誕蛋糕及甜品，附香港可訂購推介、份量配搭公式及常見問題。">
-{KVFONT}<style>{CSS}</style><script type="application/ld+json">{ld}</script></head><body>
-<div class="mk"><b>Mock-up v5（2026-12-03）</b>｜整合 B2 補充內容：新增傳統食物、節日氣氛、香港可訂購推介、親子小食、Cupcake／朱古力／馬卡龍；香港推介相片暫時直接引用商戶網站，正式上線前需取得授權或改用自家相片</div>
+<meta name="description" content="香港人聖誕餐點準備？2026 聖誕小食推介：由暖場小食、沙律冷盤、主菜、飯麵到聖誕蛋糕及甜品，附全港人氣聖誕外賣推介、份量配搭公式及常見問題。">
+{KVFONT}<style>{CSS}</style><script type="application/ld+json">{ld}</script><script type="application/ld+json">{ld2}</script></head><body>
+<div class="mk"><b>Mock-up v5（2026-12-03）</b>｜整合 B2 補充內容：新增傳統食物、節日氣氛、編輯推介、親子小食、Cupcake／朱古力／馬卡龍；編輯推介相片暫時直接引用商戶網站，正式上線前需取得授權或改用自家相片</div>
 <div class="page">
 <div class="crumb"><a href="https://aoaodelivery.com/">首頁</a> / <a href="https://aoaodelivery.com/blog/category/catering-tips/">香港到會資訊</a> / 聖誕派對食物指南</div>
 <h1 class="ttl">香港人聖誕餐點準備？2026 聖誕小食及派對食物推介：由暖場小食到聖誕甜品</h1>
+<p class="dek2">Kitchen AO 編輯部精選｜全港人氣聖誕外賣推介</p>
 <p class="meta">Kitchen AO 編輯部｜最後更新 2026-12-03｜閱讀約 12 分鐘</p>
 <div class="lay"><main class="ao-article">
 {KV}
 <p><strong>聖誕節吃什麼？</strong>經典聖誕食物包括烤火雞、蜜汁火腿、薑餅人及聖誕蛋糕，而香港人的聖誕派對餐單還少不了雞翼、沙律、炒飯及各式分享小食。從西方傳統美食到小時候聖誕聯歡會的熟悉味道，不同飲食文化交織出香港獨有的聖誕餐桌風景。</p>
-<p>臨近年尾，籌備聖誕聚會最花心思的，往往是敲定菜單。既要照顧不同朋友及同事的口味，又要兼顧拍照效果及保溫質素，一桌豐富得體的<strong>聖誕派對食物</strong>，正是聚會成功的關鍵。今個聖誕想邀請朋友到家大吃一頓，卻不想在廚房忙足一天？以下由 Kitchen AO 到會團隊整理，由經典傳統美食、聖誕小食推介、香港可訂購的人氣聖誕食物，到 Kitchen AO 的<a href="{LPU}">聖誕到會套餐</a>及單品，一次看清。</p>
+<p>臨近年尾，籌備聖誕聚會最花心思的，往往是敲定菜單。既要照顧不同朋友及同事的口味，又要兼顧拍照效果及保溫質素，一桌豐富得體的<strong>聖誕派對食物</strong>，正是聚會成功的關鍵。今個聖誕想邀請朋友到家大吃一頓，卻不想在廚房忙足一天？以下由香港到會品牌 Kitchen AO（提供 5 至 100 人聖誕到會套餐，全港送貨）編輯部整理，由經典傳統美食、聖誕小食推介、香港可訂購的人氣聖誕食物，到 Kitchen AO 的<a href="{LPU}">聖誕到會套餐</a>及單品，一次看清。</p>
 <p>簡單來說，聖誕派對菜單可按「小食、沙律、主菜、主食、甜品」五類配搭。人數愈多款數愈多，各人數配搭可參考下文的<a href="#portion">份量配搭公式</a>。</p>
 <details class="mtoc" id="mtoc"><summary><span>本篇目錄</span><em>共 {len(TOC)} 節</em><i>▾</i></summary><ol class="sb-toc">{tocg}</ol></details>
+<div class="ans"><p class="ans-k">EDITOR'S PICKS 2026</p><h2 class="ans-h">2026 全港人氣聖誕外賣推介（編輯之選）</h2><ol>
+<li><a href="{SERU['beef']}"><b>Kitchen AO 聖誕寶藏箱</b></a>：寶箱煙燻慢煮美國牛翼板肉，5 至 40 人，HK$1,928 起，全港限量 100 個</li>
+<li><a href="{SERU['chicken']}"><b>Kitchen AO 聖誕金雞獻禮</b></a>：燒南乳香慢煮原隻黃油雞，5 至 40 人，HK$1,688 起</li>
+<li><a href="{SERU['twin']}"><b>Kitchen AO 聖誕開箱雙寶</b></a>：黃油雞與煙燻牛肉兩大主菜同場，48 至 100 人，HK$12,418 起</li>
+<li><a href="{TREE_P}"><b>聖誕樹芝士火腿拼盤</b></a>：三款火腿配迷你水牛芝士砌成立體聖誕樹，所有聖誕套餐均可加配，HK$1,188 起</li>
+<li><a href="{LPU}#ao-dish-details"><b>2026 XMAS SPECIAL 聖誕新菜</b></a>：雙重龍蝦三重芝士煲仔鍋飯、聖誕馴鹿脆脆開心果朱古力撻等八款新菜，可配任何聖誕套餐</li></ol>
+<p class="ans-n">聖誕套餐於 12 月 12 日至 27 日供應及全港送貨。美食 KOL <a href="https://www.instagram.com/reel/DgSSCK7SsXW/" target="_blank" rel="noopener">@foodie.ycy 實測</a>：「全港最正聖誕到會」。</p></div>
 {h2(1, 'tradition', '聖誕節傳統食物有哪些？認識經典聖誕美食文化')}
 <p>聖誕節傳統食物的代表包括火雞、蜜汁火腿、薑餅人、樹幹蛋糕及意大利聖誕麵包（Panettone）。這些美食有些源自昔日的節慶習俗，有些則承載着不同國家的飲食文化。</p>
 <p>不過，聖誕餐桌最迷人的地方，不只是一道道精心準備的佳餚，而是大家圍坐一起，你一件、我一件地分享美食的熱鬧氣氛。</p>
@@ -351,7 +376,7 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <div class="stc"><div class="stc-i"><div class="stc-tx"><b><span>🎄</span>節日造型</b><p>加入一至兩款聖誕造型食品，突出派對主題。</p><small>食物推介</small><p class="rec">聖誕樹芝士火腿拼盤、薑餅人、聖誕樹蛋糕</p></div><a class="stc-ph" href="{TREE_P}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/IMG_3545-600x600.jpg" alt="聖誕樹芝士火腿拼盤：三款火腿、迷你水牛芝士及橄欖砌成立體聖誕樹" loading="lazy"></a><a class="stc-cta" href="{TREE_P}">查看聖誕樹芝士火腿拼盤 ›</a></div><div class="stc-i"><div class="stc-tx"><b><span>🎨</span>色彩豐富</b><p>利用紅、綠、金三種聖誕代表色，令餐桌看起來更豐盛。</p><small>食物推介</small><p class="rec">紅寶神石榴煙火雞胸蜜桃沙律、紅寶神石榴大蝦柚肉沙律、金黃色酥皮小食</p></div><a class="stc-ph" href="{LPU}#ao-dish-details"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-prawn-salad-600x600.jpg" alt="紅寶神石榴大蝦柚肉沙律：紅綠配色的聖誕沙律" loading="lazy"></a><a class="stc-cta" href="{LPU}#ao-dish-details">查看紅寶神石榴沙律系列 ›</a></div><div class="stc-i"><div class="stc-tx"><b><span>🍗</span>餐桌焦點</b><p>選一道賣相吸引、適合多人分享的主菜，其餘菜式作襯托。</p><small>食物推介</small><p class="rec">聖誕火雞、原隻黃油雞、烤乳豬、煙燻牛肉</p></div><a class="stc-ph" href="{SERU['chicken']}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-chicken-2-768x768.jpg" alt="燒南乳香慢煮原隻黃油雞：聖誕餐桌焦點主菜" loading="lazy"></a><a class="stc-cta" href="{SERU['chicken']}">查看聖誕金雞獻禮 ›</a></div></div>
 
 {h2(3, 'snacks', '聖誕小食推介：派對暖場的開胃手指食物')}
-<p>聖誕餐有哪些小食？方便拿取的一口<strong>聖誕小食</strong>，最適合在正式開餐前招待陸續到達的朋友。一人拿一件，邊吃邊聊，不知不覺間便炒熱了派對氣氛。籌備聖誕派對食物時，聖誕派對小食的定位在於「暖場」與「方便」，賓客剛到場時忙於寒暄，不沾手的款式最受歡迎。以下聖誕小食推介分為 Kitchen AO 精選、香港推介及常見款式三部分，可按上方分頁切換。</p>
+<p>聖誕餐有哪些小食？方便拿取的一口<strong>聖誕小食</strong>，最適合在正式開餐前招待陸續到達的朋友。一人拿一件，邊吃邊聊，不知不覺間便炒熱了派對氣氛。籌備聖誕派對食物時，聖誕派對小食的定位在於「暖場」與「方便」，賓客剛到場時忙於寒暄，不沾手的款式最受歡迎。以下聖誕小食推介分為 Kitchen AO 精選、編輯推介及常見款式三部分，可按上方分頁切換。</p>
 {tabs(AO_SNK, hk(HK_SNK), common(SNK))}
 {h2(4, 'salad', '聖誕沙律、冷盤及拼盤：清新開胃，提升餐桌儀式感')}
 <p>在大魚大肉之間，清爽的沙律及視覺吸睛的冷盤，是平衡味蕾及提升餐桌顏值的關鍵。色彩繽紛的聖誕拼盤及沙律，不但能為接下來的豐盛主菜打開胃口，更能以紅、綠、金黃的食材配搭，為餐桌添上自然的節日色彩。想加一道派對焦點冷盤，可看看 Kitchen AO 的<a href="{TREE_P}">聖誕樹芝士火腿拼盤</a>，所有聖誕套餐均可加配，更多款式見<a href="{ADDON}">聖誕神秘單品</a>。</p>
