@@ -234,16 +234,17 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .stc-cta{display:block;text-align:center;font-size:13px;font-weight:700;color:#9A7B2E!important;border:1px solid #C8A24A;border-radius:20px;padding:7px 10px;text-decoration:none!important}
 .stc-cta:hover{background:#C8A24A;color:#111!important}
 @media(max-width:640px){.stc{grid-template-columns:1fr;gap:10px}.stc-i{padding:12px}.stc-tx b{font-size:15.5px}.stc-tx p{font-size:13.5px;margin-bottom:6px!important}.stc-ph{max-width:140px}}
-.tabs{margin:8px 0 34px;border-bottom:2px solid #1A1A1A;padding-bottom:20px}
-.tp>*:last-child{margin-bottom:0!important}
-.tbs{display:flex;gap:6px;border-bottom:2px solid #1A1A1A;margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+.tabs{margin:10px 0 34px}
+.tbs{display:flex;gap:4px;background:#EDE6D6;border-radius:30px;padding:4px;width:max-content;max-width:100%;margin:0 auto 14px;overflow-x:auto;scrollbar-width:none}
 .tbs::-webkit-scrollbar{display:none}
-.tabb{flex:0 0 auto;border:1px solid #E2D6BC;border-bottom:0;background:#FBF7EE;color:#7A7268;font:700 14px/1 -apple-system,"PingFang HK",sans-serif;padding:11px 16px;border-radius:8px 8px 0 0;cursor:pointer;letter-spacing:.04em}
-.tabb.on{background:#1A1A1A;color:#E4C77E;border-color:#1A1A1A}
+.tabb{flex:0 0 auto;border:0;background:transparent;color:#6b6258;font:700 14px/1 -apple-system,"PingFang HK",sans-serif;padding:10px 18px;border-radius:24px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.tabb.on{background:#C8A24A;color:#111}
+.tabs .tp{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(60,40,15,.07)}
 .tabs.js .tp{display:none}.tabs.js .tp.on{display:block}
+.tp>*:last-child{margin-bottom:0!important}.tp>*:first-child{margin-top:0!important}
 .cm-list{margin:0 0 10px!important;padding:0 0 0 18px!important;font-size:14.5px;line-height:1.8;color:#3f3a33}
 .cm-list li{margin:0 0 6px!important}.cm-list b{color:#1A1A1A;margin-right:6px}
-@media(max-width:640px){.tabb{font-size:13px;padding:10px 12px}}
+@media(max-width:640px){.tabb{font-size:13px;padding:9px 13px}.tbs{margin-left:0;margin-right:0}.tabs .tp{padding:14px}}
 .lz{display:flex;gap:18px;align-items:center;background:#FBF7EE;border:1px solid #C8A24A;border-radius:12px;padding:16px;margin:0 0 18px}
 .lz img{flex:0 0 190px;width:190px;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
 .lz small{display:block;font-size:11px;letter-spacing:.2em;color:#9A7B2E;font-weight:700;margin:0 0 4px}
