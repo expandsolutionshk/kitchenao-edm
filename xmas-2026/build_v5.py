@@ -489,6 +489,8 @@ L.forEach(function(a){{a.addEventListener('click',function(){{document.body.clas
 [].forEach.call(document.querySelectorAll('.mtoc a'),function(a){{a.addEventListener('click',function(){{document.getElementById('mtoc').open=false}})}})}})();</script>
 </body></html>'''
 page = page.replace('→', '›')
+for _o, _n in json.load(open(os.path.join(HERE, 'wp_img_map.json'), encoding='utf-8')):
+    page = page.replace('src="' + _o + '"', 'src="' + _n + '"')
 import re as _re2
 page = _re2.sub(r'<a ((?:(?!target=)[^>])*?)href="(https://aoaodelivery\.com/[^"]*)"((?:(?!target=)[^>])*)>', lambda m: m.group(0) if 'target=' in m.group(0) else f'<a {m.group(1)}href="{m.group(2)}"{m.group(3)} target="_blank" rel="noopener">', page)
 open(OUT, 'w', encoding='utf-8').write(page)
