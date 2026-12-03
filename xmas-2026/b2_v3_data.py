@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """B2 v3：香港可訂購聖誕美食推介（整合自 B2-聖誕食物outline.docx，已移除指定商戶）"""
 import html
-def M(n, shop, price, desc, url, im, sale=''):
-    return dict(n=n, shop=shop, price=price, sale=sale, desc=desc, url=url, im=im)
-HK_SNK = [M('百花釀蟹鉗', '權發小廚', '$30／隻', '兩餸飯店也走進聖誕餐單！將中式飲宴主角金黃百花蟹鉗納入聖誕餐單，拎起就食得。', 'https://wa.me/85296309663', '')]
+def M(n, shop, price, desc, url, im, sale='', src=''):
+    return dict(n=n, shop=shop, price=price, sale=sale, desc=desc, url=url, im=im, src=src)
+HK_SNK = [M('百花釀蟹鉗', '權發小廚', '$30／隻', '兩餸飯店也走進聖誕餐單！將中式飲宴主角金黃百花蟹鉗納入聖誕餐單，拎起就食得。', 'https://www.facebook.com/kuenfat.restaurant/', 'https://expandsolutionshk.github.io/kitchenao-edm/xmas-2026/img/kuenfat-crab-claw.jpg', src='權發小廚 Facebook')]
 HK_SAL = [M('RF1 日式炙燒美國頂級牛肉沙律', 'RF1 SOZAI（city’super neighbourhood）', '$528／約 1 公斤', '炙燒牛肉配薯仔及翠綠沙律菜，再淋上蒜蓉沙律汁，讓肉食控也忍不住向前菜伸筷子。', 'https://southside.citysuper.com.hk/zh/collections/rf1/products/a05-rf1-japanese-seared-prime-us-beef-salad', 'https://southside.citysuper.com.hk/cdn/shop/files/ALaCarte_A05_1800x1800.jpg?v=1793981380'),
           M('The Gatsby 烤雞牛油果南瓜沙律', 'SaladStop!', '$90', '牛油果、烤南瓜與紅蘋果把聖誕色彩拌進沙律，刁草味噌醬搭配烤雞，清爽之中也有飽足感。', 'https://harvestkitchen.hk/zh/collections/salad-wraps/products/the-gatsby', 'https://saladstop.com.hk/wp-content/uploads/2026/09/The-Gatsby.png'),
           M('青木瓜絲沙律（Som Tum）', '泰誇張 Thai Zab Verr', '$88 起', '爽脆青木瓜絲帶來泰式酸辣滋味，清新開胃；配搭聖誕烤肉與炸物，讓美食更有層次。', 'https://thaizabverr.oddle.me/zh_HK?productId=8a818e4782ebf2b00182ecd55a8b6302', 'https://s3-ap-southeast-1.amazonaws.com/v3-live.image.oddle.me/product/201SomTumgreenPapayasaladfb0f02.jpg')]
@@ -35,13 +35,13 @@ def hk(items, label='香港可訂購推介'):
     for i in items:
         if i['im']:
             ph = (f'<figure class="hk-fig"><img src="{html.escape(i["im"])}" alt="{html.escape(i["n"])}｜{html.escape(i["shop"])}" loading="lazy" referrerpolicy="no-referrer">'
-                  f'<figcaption>（圖片來源：{i["shop"]}）</figcaption></figure>')
+                  f'<figcaption>（圖片來源：{i.get("src") or i["shop"]}）</figcaption></figure>')
         else:
             ph = '<figure class="hk-fig"><span class="hk-noimg">相片待補（需商戶授權）</span><figcaption>（圖片來源：待補）</figcaption></figure>'
         pr = (f'原價 {i["price"]}｜優惠價 <b>{i["sale"]}</b>' if i['sale'] else f'<b>{i["price"]}</b>')
         out += (f'<article class="hk"><h4>{i["n"]}</h4><p class="hk-d">{i["desc"]}</p>{ph}'
                 f'<ul class="hk-info"><li><span>商戶：</span>{i["shop"]}</li><li><span>價錢：</span>{pr}</li>'
-                f'<li><span>訂購：</span><a href="{html.escape(i["url"])}" target="_blank" rel="nofollow noopener">按此前往商戶網站</a></li></ul></article>')
+                f'<li><span>訂購：</span><a href="{html.escape(i["url"])}" target="_blank" rel="nofollow noopener">{"前往商戶 Facebook 專頁" if "facebook.com" in i["url"] else "按此前往商戶網站"}</a></li></ul></article>')
     return out + '</div>'
 
 def aocta(k, t, d, btn, href='#', im=''):
