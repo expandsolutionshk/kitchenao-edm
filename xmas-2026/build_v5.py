@@ -60,8 +60,9 @@ def vs_merge(ao_html):
 def tabs(ao_html, hk_html, cm_html, labels=('常見款式', '到會精選', '編輯單點推介')):
     _TABN[0] += 1; k = _TABN[0]
     panes = (cm_html, AOHEAD + vs_merge(ao_html), hk_html)
-    btn = ''.join(f'<button type="button" role="tab" class="tabb{" on" if i == 0 else ""}" data-t="{i}">{l}</button>' for i, (l, x) in enumerate(zip(labels, panes)) if x)
-    pn = ''.join(f'<div class="tp{" on" if i == 0 else ""}" role="tabpanel" data-t="{i}">{x}</div>' for i, x in enumerate(panes) if x)
+    f0 = next(i for i, x in enumerate(panes) if x)  # 第一個有內容的分頁預設打開
+    btn = ''.join(f'<button type="button" role="tab" class="tabb{" on" if i == f0 else ""}" data-t="{i}">{l}</button>' for i, (l, x) in enumerate(zip(labels, panes)) if x)
+    pn = ''.join(f'<div class="tp{" on" if i == f0 else ""}" role="tabpanel" data-t="{i}">{x}</div>' for i, x in enumerate(panes) if x)
     return f'<div class="tabs" id="tabs{k}"><div class="tbs" role="tablist">{btn}</div>{pn}</div>'
 def dishes(items):
     return '<p class="swipe">左右滑動查看更多 ›</p><div class="xd-grid">' + ''.join(
@@ -195,6 +196,7 @@ def row(pax, a, b, c, d, e, link, url):
 import re as _re
 _src = open(os.path.join(HERE, 'kv_xmas.py'), encoding='utf-8').read().split('def pair(')[0].replace("OUT = sys.argv[1]", "")
 _src = _src.replace("薑餅人2026'", "薑餅人2026編輯精選香港人聖誕餐點準備聖誕小食及派對食物推介聖誕派對小食聖誕甜品聖誕蛋糕由暖場小食到推介'", 1)
+_src = _src.replace('文：Kitchen AO 編輯部', '文：Kitchen AO 小編 Amy')
 _src = _src.replace('>聖誕派對食物指南</b>', '>聖誕小食推介</b>', 1).replace('香港人聖誕派對<br><span class="rib"><em>吃甚麼？</em>', '香港人聖誕餐<br><span class="rib"><em>點準備？</em>', 1).replace('<p class="dek"><b>小食・主菜・甜品・蛋糕</b><br>附份量公式及預算參考</p>', '<p class="dek"><b>聖誕小食及派對食物推介</b><br>由暖場小食到聖誕甜品</p>', 1)
 _kv = {}; exec(_src, _kv)
 _mob = '\n'.join(l.replace('.m .k', '.k') for l in _kv['CSS'].splitlines() if l.startswith('.m '))
@@ -229,10 +231,25 @@ aside .stk{position:static}
 .lay>main,.lay>aside{min-width:0}
 @media(max-width:1000px){.lay{grid-template-columns:minmax(0,1fr)!important}}
 aside>.sb{margin:0 0 14px}
+#stoc{max-height:calc(100vh - var(--hdr,0px) - 400px);min-height:220px;overflow-y:auto;overscroll-behavior:contain}
 .sb-meta{display:block!important;padding:2px 2px 4px}.sb-meta div{display:flex;gap:14px;align-items:baseline;font-size:13.5px;margin:0 0 7px;color:#1A1A1A}.sb-meta div:last-child{margin:0}.sb-meta div b{display:inline!important;flex:0 0 auto;font-size:13px!important;color:#9A8f7e!important;font-weight:400!important}.sb-meta div span{font-weight:700}
 .meta-m{display:none}
+.sb-au .au{display:flex;align-items:center;gap:12px;text-decoration:none!important;color:#1A1A1A!important;margin:0 0 8px}
+.sb-au .au img{box-sizing:border-box;flex:0 0 56px;width:56px!important;height:56px!important;border-radius:50%;object-fit:contain;background:#FBF7EE;border:1px solid #E6DCC8;padding:9px!important;margin:0!important}
+.sb-au .au small{display:block;font-size:11.5px;color:#9A8f7e}
+.sb-au .au b{display:block;font-size:15px;font-weight:800}
+.sb-au .au-bio{font-size:13px!important;line-height:1.65!important;color:#4A4238;margin:0 0 6px!important}
+.au-rv{font-size:12.5px!important;color:#9A8f7e;margin:0 0 10px!important}
+.sb-au .sb-meta{border-top:1px dashed #E2D6BC;padding-top:8px!important}
+.aubox{display:flex;gap:16px;align-items:flex-start;border:1px solid #E6DCC8;border-radius:14px;background:#FFFCF5;padding:18px 20px;margin:28px 0 0}
+.aubox img{box-sizing:border-box;flex:0 0 68px;width:68px!important;height:68px!important;border-radius:50%;object-fit:contain;background:#FBF7EE;border:1px solid #E6DCC8;padding:11px;margin:0!important}
+.aubox small{display:block;font-size:11.5px;letter-spacing:.14em;color:#9A7B2E;font-weight:800}
+.aubox a{text-decoration:none!important;color:#1A1A1A!important}.aubox a b{font-size:17px}
+.aubox p{font-size:14px!important;line-height:1.75!important;color:#4A4238;margin:6px 0 0!important}
+.aubox .au-rv{margin:8px 0 0!important;color:#9A8f7e!important;font-size:13px!important}
+.meta-m a{color:#9A7B2E!important;text-decoration:none!important;font-weight:700}
 @media(max-width:1000px){.meta-m{display:block}aside .sb-au{display:none!important}}
-aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+aside .stick{position:sticky;top:calc(var(--hdr,0px) + 16px);transition:top .2s;display:flex;flex-direction:column;gap:14px}
 .stoc{max-height:calc(100vh - 330px);min-height:220px;overflow:auto}
 .prog{height:4px;background:#EBE3D2;border-radius:2px;margin:0 0 10px;overflow:hidden}.prog span{display:block;height:100%;width:0;background:#C8A24A}
 .sb-toc li.pt{margin:12px 0 2px!important;padding:6px 0 4px;border-top:1px solid #EBE3D2;font-size:12.5px;font-weight:800;color:#1A1A1A}
@@ -287,6 +304,16 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .stc-ph img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
 .stc-cta{display:block;text-align:center;font-size:13px;font-weight:700;color:#9A7B2E!important;border:1px solid #C8A24A;border-radius:20px;padding:7px 10px;text-decoration:none!important}
 .stc-cta:hover{background:#C8A24A;color:#111!important}
+.stc-i{padding-top:0!important}
+.stc-hd{margin:0 -14px 12px;padding:14px 14px 12px;border-radius:11px 11px 0 0;color:#fff}
+.stc-hd b{color:#fff!important;margin:0 0 4px!important}
+.stc-hd p{color:rgba(255,255,255,.88)!important;margin:0!important;font-size:13.5px!important;line-height:1.7!important}
+@media(max-width:640px){.stc-hd p{min-height:3.4em}}
+.c1 .stc-hd{background:linear-gradient(135deg,#2F5D3A,#24482D)}
+.c2 .stc-hd{background:linear-gradient(135deg,#A8352A,#7E241C)}
+.c3 .stc-hd{background:linear-gradient(135deg,#2A2622,#141414)}.c3 .stc-hd b{color:#E4C77E!important}
+.stc-hd + small{border-top:0!important;padding-top:0!important}
+@media(max-width:640px){.stc-hd{margin:0 -12px 10px;padding:12px}}
 @media(max-width:640px){.stc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 0 8px;margin-right:-4px;scrollbar-width:none}.stc::-webkit-scrollbar{display:none}.stc-i{flex:0 0 78%;scroll-snap-align:start;padding:12px}.stc-tx b{font-size:15.5px}.stc-tx p{font-size:13.5px;margin-bottom:6px!important}.stc-ph{max-width:140px}}
 .tabs{margin:10px 0 34px}
 .tbs{display:flex;gap:4px;margin-left:auto!important;margin-right:auto!important;background:#EDE6D6;border-radius:30px;padding:4px;width:max-content;max-width:100%;margin:0 auto 14px;overflow-x:auto;scrollbar-width:none}
@@ -354,7 +381,7 @@ aside .stick{position:sticky;top:16px;display:flex;flex-direction:column;gap:14p
 .mtoc summary i{margin-left:auto;font-style:normal;color:#9A7B2E;transition:transform .2s}
 .mtoc[open] summary i{transform:rotate(180deg)}
 .mtoc ol{margin:0 0 12px!important}
-.mbar{display:flex;position:fixed;left:0;right:0;top:0;z-index:55;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E2D6BC;padding:11px 16px 13px;font:13.5px/1.4 -apple-system,"PingFang HK",sans-serif;transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.mbar{display:flex;position:fixed;left:0;right:0;top:var(--hdr,0px);z-index:55;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #E2D6BC;padding:11px 16px 13px;font:13.5px/1.4 -apple-system,"PingFang HK",sans-serif;transform:translateY(-120%);visibility:hidden;transition:transform .25s,visibility .25s;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .mbar.show{transform:none;visibility:visible}
 .mbar .lb{flex:0 0 auto;font-weight:800;color:#9A7B2E;letter-spacing:.1em}
 .mbar .cur{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1A1A1A}
@@ -447,11 +474,11 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <div class="page">
 <div class="crumb"><a href="https://aoaodelivery.com/">首頁</a> / <a href="https://aoaodelivery.com/blog/category/catering-tips/">香港到會資訊</a> / 聖誕派對食物指南</div>
 <h1 class="ttl">香港人聖誕餐點準備？2026 聖誕小食及派對食物推介：由暖場小食到聖誕甜品</h1>
-<p class="meta meta-m">Kitchen AO 編輯部｜2026-12-03 更新｜約 12 分鐘</p>
+<p class="meta meta-m">文：<a href="https://aoaodelivery.com/blog/author/ao-editor-amy/">Kitchen AO 小編 Amy</a>｜2026-12-03 更新｜約 12 分鐘</p>
 <div class="lay"><main class="ao-article">
 {KV}
 <p><strong>聖誕節吃什麼？</strong>經典聖誕食物包括烤火雞、蜜汁火腿、薑餅人及聖誕蛋糕，而香港人的聖誕派對餐單還少不了雞翼、沙律、炒飯及各式分享小食。從西方傳統美食到小時候聖誕聯歡會的熟悉味道，不同飲食文化交織出香港獨有的聖誕餐桌風景。</p>
-<p>臨近年尾，籌備聖誕聚會最花心思的，往往是敲定菜單。既要照顧不同朋友及同事的口味，又要兼顧拍照效果及保溫質素，一桌豐富得體的<strong>聖誕派對食物</strong>，正是聚會成功的關鍵。今個聖誕想邀請朋友到家大吃一頓，卻不想在廚房忙足一天？以下由香港到會品牌 Kitchen AO（提供 5 至 100 人聖誕到會套餐，全港送貨，2025 年聖誕套餐售出超過 600 套）編輯部整理，由經典傳統美食、聖誕小食推介、香港可訂購的人氣聖誕食物，到 Kitchen AO 的<a href="{LPU}">聖誕到會套餐</a>及單品，一次看清。</p>
+<p>臨近年尾，籌備聖誕聚會最花心思的，往往是敲定菜單。既要照顧不同朋友及同事的口味，又要兼顧拍照效果及保溫質素，一桌豐富得體的<strong>聖誕派對食物</strong>，正是聚會成功的關鍵。今個聖誕想邀請朋友到家大吃一頓，卻不想在廚房忙足一天？以下由香港到會品牌 Kitchen AO（提供 5 至 100 人聖誕到會套餐，全港送貨，2025 年聖誕套餐售出超過 600 套）小編整理，由經典傳統美食、聖誕小食推介、香港可訂購的人氣聖誕食物，到 Kitchen AO 的<a href="{LPU}">聖誕到會套餐</a>及單品，一次看清。</p>
 <p>簡單來說，聖誕派對菜單可按「小食、沙律、主菜、主食、甜品」五類配搭。人數愈多款數愈多，各人數配搭可參考下文的<a href="#portion">份量配搭公式</a>。</p>
 <details class="mtoc" id="mtoc"><summary><span>本篇目錄</span><em>共 {len(TOC)} 節</em><i>▾</i></summary><ol class="sb-toc">{tocg}</ol></details>
 <div class="ans"><h2 class="ans-h">2026 全港人氣聖誕外賣推介（編輯之選）</h2><ol>
@@ -474,7 +501,7 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p>想讓聖誕派對食物更有節日氣氛，可以從<strong>節日造型、食物色彩及餐桌焦點</strong>三方面入手。即使不打算大肆布置，只要在食物的選擇及賣相上多花一點心思，也能讓平日熟悉的菜式換上聖誕新裝。</p>
 <p>日常食物只要換個造型，也能成為創意聖誕美食。例如將芝士火腿拼盤砌成<a href="{TREE_P}">立體聖誕樹</a>，或者為開心果撻加上一對可愛鹿角，不用額外布置，食物本身已經是派對上的打卡焦點。</p>
 <p class="ao-tcap">聖誕餐桌配搭概念</p>
-<p class="swipe">左右滑動查看更多 ›</p><div class="stc"><div class="stc-i"><div class="stc-tx"><b><span>🎄</span>節日造型</b><p>加入一至兩款聖誕造型食品，突出派對主題。</p><small>食物推介</small><p class="rec">聖誕樹芝士火腿拼盤、薑餅人、聖誕樹蛋糕</p></div><a class="stc-ph" href="{TREE_P}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/IMG_3545-600x600.jpg" alt="聖誕樹芝士火腿拼盤：三款火腿、迷你水牛芝士及橄欖砌成立體聖誕樹" loading="lazy"></a><a class="stc-cta" href="{TREE_P}">查看聖誕樹芝士火腿拼盤 ›</a></div><div class="stc-i"><div class="stc-tx"><b><span>🎨</span>色彩豐富</b><p>利用紅、綠、金三種聖誕代表色，令餐桌看起來更豐盛。</p><small>食物推介</small><p class="rec">紅寶神石榴煙火雞胸蜜桃沙律、紅寶神石榴大蝦柚肉沙律、金黃色酥皮小食</p></div><a class="stc-ph" href="{LPU}#ao-dish-details"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-prawn-salad-600x600.jpg" alt="紅寶神石榴大蝦柚肉沙律：紅綠配色的聖誕沙律" loading="lazy"></a><a class="stc-cta" href="{LPU}#ao-dish-details">查看紅寶神石榴沙律系列 ›</a></div><div class="stc-i"><div class="stc-tx"><b><span>🍗</span>餐桌焦點</b><p>選一道賣相吸引、適合多人分享的主菜，其餘菜式作襯托。</p><small>食物推介</small><p class="rec">聖誕火雞、原隻黃油雞、烤乳豬、煙燻牛肉</p></div><a class="stc-ph" href="{SERU['chicken']}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-chicken-2-768x768.jpg" alt="燒南乳香慢煮原隻黃油雞：聖誕餐桌焦點主菜" loading="lazy"></a><a class="stc-cta" href="{SERU['chicken']}">查看聖誕金雞獻禮 ›</a></div></div>
+<p class="swipe">左右滑動查看更多 ›</p><div class="stc"><div class="stc-i c1"><div class="stc-tx"><div class="stc-hd"><b><span>🎄</span>節日造型</b><p>只需一兩款應節造型小點，整張餐桌已滿載聖誕氣氛。</p></div><small>食物推介</small><p class="rec">聖誕樹芝士火腿拼盤、薑餅人、聖誕樹蛋糕</p></div><a class="stc-ph" href="{TREE_P}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/IMG_3545-600x600.jpg" alt="聖誕樹芝士火腿拼盤：三款火腿、迷你水牛芝士及橄欖砌成立體聖誕樹" loading="lazy"></a><a class="stc-cta" href="{TREE_P}">查看聖誕樹芝士火腿拼盤 ›</a></div><div class="stc-i c2"><div class="stc-tx"><div class="stc-hd"><b><span>🎨</span>色彩豐富</b><p>紅、綠、金三色交織成桌，未起筷已感受到節日的豐盛。</p></div><small>食物推介</small><p class="rec">紅寶神石榴煙火雞胸蜜桃沙律、紅寶神石榴大蝦柚肉沙律、金黃色酥皮小食</p></div><a class="stc-ph" href="{LPU}#ao-dish-details"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-prawn-salad-600x600.jpg" alt="紅寶神石榴大蝦柚肉沙律：紅綠配色的聖誕沙律" loading="lazy"></a><a class="stc-cta" href="{LPU}#ao-dish-details">查看紅寶神石榴沙律系列 ›</a></div><div class="stc-i c3"><div class="stc-tx"><div class="stc-hd"><b><span>🍗</span>餐桌焦點</b><p>預留一道原隻上桌的主菜，切開分享的一刻最有派對感。</p></div><small>食物推介</small><p class="rec">聖誕火雞、原隻黃油雞、烤乳豬、煙燻牛肉</p></div><a class="stc-ph" href="{SERU['chicken']}"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-chicken-2-768x768.jpg" alt="燒南乳香慢煮原隻黃油雞：聖誕餐桌焦點主菜" loading="lazy"></a><a class="stc-cta" href="{SERU['chicken']}">查看聖誕金雞獻禮 ›</a></div></div>
 
 {h2(3, 'snacks', '聖誕小食推介：派對暖場的開胃手指食物')}
 <p>聖誕餐有哪些小食？方便拿取的一口<strong>聖誕小食</strong>，最適合在正式開餐前招待陸續到達的朋友。一人拿一件，邊吃邊聊，不知不覺間便炒熱了派對氣氛。籌備聖誕派對食物時，聖誕派對小食的定位在於「暖場」與「方便」，賓客剛到場時忙於寒暄，不沾手的款式最受歡迎。以下聖誕派對小食推介分為常見款式、到會精選及編輯單點推介三部分，可按分頁切換。</p>
@@ -490,7 +517,7 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 {tabs(aocta('不只是配角的飯麵', '多國風味聖誕主食', '龍蝦煲仔鍋飯碰上韓式玫瑰醬海蝦意大利飯，看看如何讓飯麵也成為聖誕主角。', '探索多國風味聖誕主食', 'https://aoaodelivery.com/catering/christmas/', IB + '20_26xmas-bowl-jai-600x600.jpg') + AO_PAS, hk(HK_PAS), common(PAS))}
 {h2(7, 'kids', '聖誕親子小食：好拿、好吃、吃得飽')}
 <p>如果問小朋友適合食哪些聖誕簡單小食，軟身三文治、迷你漢堡、肉醬意粉，配上切成合適大小的熟蔬菜及水果，都是不錯的選擇。為小朋友準備聖誕小食時，要留意食物有否含致敏原，體積要細小，並避免牙籤及難咬的食物。</p>
-{tabs(LASER + aocta('小手也能享受的大餐', '適合親子聚會的聖誕餐單', '迷你芝士手打漢堡、蜜蜜燒雞翼配脆薯角與芝士焗特調肉醬蝴蝶粉，讓一家大小各有心水美食。', '探索親子聖誕餐單', 'https://aoaodelivery.com/product-category/a-la-carte/snacks/'), hk(HK_KID), '')}
+{tabs(LASER + aocta('小手也能享受的大餐', '派對大快樂兒童餐', '5 人起訂，每位 HK$120：由 15 款歡樂小食任揀 7 款，再配 1 款特色甜品。蜜蜜燒雞翼配脆薯角、甜甜鮮茄醬焗小肉丸、芝士腸等，都是小朋友派對至愛。', '查看派對大快樂兒童餐', 'https://aoaodelivery.com/product/party-big-happy-kids-meal-select-the-number-of-people-5-people-or-more/', 'https://aoaodelivery.com/wp-content/uploads/2023/10/202308-KIDS-thumbnail_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F-1.jpg'), hk(HK_KID), '')}
 {h2(8, 'dessert', '聖誕甜品、蛋糕及薑餅人：延續遊戲後的派對氣氛')}
 <p>適合聖誕派對的甜品包括聖誕蛋糕、薑餅人、泡芙、芝士撻、Cupcake、朱古力及馬卡龍。派對尾聲，熄燈端出點起蠟燭的蛋糕，是節日氣氛最濃的一刻；除了一個用來打卡及分享的聖誕蛋糕，還可以多準備幾款一口大小的甜點，讓大家玩過遊戲、交換禮物後，仍有胃口多試幾款。</p>
 <h3 class="ao-h3">聖誕蛋糕怎樣選？意大利聖誕麵包 vs 鮮忌廉蛋糕</h3>
@@ -549,9 +576,10 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p><strong>少一點籌備，多一點相聚。</strong>不必為每道菜忙碌一整天，由精緻聖誕派對小食到豐盛主菜，可直接選擇已配搭好的聖誕到會套餐，讓 Kitchen AO 為你的派對準備一桌充滿節日氣氛的美食。</p>{EB}
 <p class="ao-tcap">資料來源</p><ol class="src"><li>USDA Food Safety and Inspection Service〈Let's Talk Turkey: A Consumer Guide to Safely Roasting a Turkey〉（火雞份量估算）</li><li><a href="https://www.historytoday.com/archive/feature/rise-turkey" rel="noopener">History Today〈The Rise of the Turkey〉</a>（火雞傳入英國歷史）</li><li><a href="https://merl.reading.ac.uk/blog/2022/12/why-do-we-eat-turkey-at-christmas/" rel="noopener">University of Reading, Museum of English Rural Life〈Why do we eat turkey at Christmas?〉</a></li><li><a href="https://www.pbs.org/food/the-history-kitchen/history-gingerbread/" rel="noopener">PBS〈The History of Gingerbread〉</a>（薑餅人歷史）</li><li>Kitchen AO 單點食物及聖誕套餐產品頁</li></ol>
 <p class="src">資料於 2026 年 11 月查閱。市面常見推介相片來自 Unsplash。</p>
+<div class="aubox"><img src="https://aoaodelivery.com/wp-content/uploads/2023/08/kitchenAO_logo-1.png" alt="Kitchen AO 小編 Amy" width="64" height="64"><div><small>關於作者</small><a href="https://aoaodelivery.com/blog/author/ao-editor-amy/"><b>Kitchen AO 小編 Amy</b></a><p>每日在廚房試食新菜的 Kitchen AO 小編，最愛發掘香港派對新玩法。由生日會、公司活動、節日聚會到船河派對，都會把親身試過覺得好的派對美食、份量及配搭心得，第一時間分享給大家。</p><p class="au-rv">部分資料由 Kitchen AO 廚房團隊提供</p></div></div>
 </main>
 <aside>
-<div class="sb sb-au"><div class="sb-meta"><div><b>作者</b><span>Kitchen AO 編輯部</span></div><div><b>更新</b><span>2026-12-03</span></div><div><b>閱讀</b><span>約 12 分鐘</span></div></div></div>
+<div class="sb sb-au"><a class="au" href="https://aoaodelivery.com/blog/author/ao-editor-amy/"><img src="https://aoaodelivery.com/wp-content/uploads/2023/08/kitchenAO_logo-1.png" alt="Kitchen AO 小編 Amy" width="52" height="52"><span><small>作者</small><b>Kitchen AO 小編 Amy</b></span></a><p class="au-bio">每日在廚房試食新菜的 Kitchen AO 小編，最愛發掘香港派對新玩法，把試過覺得好的派對美食和配搭心得，第一時間分享給大家。</p><p class="au-rv">部分資料由 Kitchen AO 廚房團隊提供</p><div class="sb-meta"><div><b>更新</b><span>2026-12-03</span></div><div><b>閱讀</b><span>約 12 分鐘</span></div></div></div>
 <div class="sb sbx">{SB_SETS}</div>
 <div class="sb sb-b2b">{SB_B2B}</div>
 <div class="stick">
@@ -568,6 +596,7 @@ var on=L[i];if(on&&box&&box.scrollHeight>box.clientHeight){{var t=on.offsetTop-b
 var h=document.documentElement;if(pb)pb.style.width=Math.min(100,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)*100))+'%'}}
 addEventListener('scroll',f,{{passive:true}});f();[].forEach.call(document.querySelectorAll('.drawer a'),function(a){{a.addEventListener('click',function(){{document.body.classList.remove('drawer')}})}});
 [].forEach.call(document.querySelectorAll('a.todo'),function(a){{a.addEventListener('click',function(e){{e.preventDefault()}})}})}})();</script>
+<script>(function(){{var H=document.getElementById('header');function f(){{var h=0;if(H){{var c=getComputedStyle(H),r=H.getBoundingClientRect();if((c.position==='fixed'||c.position==='sticky')&&r.bottom>0)h=Math.round(r.bottom)}}document.documentElement.style.setProperty('--hdr',h+'px')}}f();addEventListener('scroll',f,{{passive:true}});addEventListener('resize',f)}})();</script>
 <script>(function(){{[].forEach.call(document.querySelectorAll('.tabs'),function(t){{t.classList.add('js');var B=t.querySelectorAll('.tabb'),P=t.querySelectorAll('.tp');[].forEach.call(t.querySelectorAll('.go'),function(g){{g.addEventListener('click',function(){{var b=t.querySelector('.tabb[data-t="'+g.getAttribute('data-go')+'"]');if(b){{b.click();var y=t.getBoundingClientRect().top+window.pageYOffset-80;window.scrollTo({{top:y,behavior:'smooth'}})}}}})}});[].forEach.call(B,function(b){{b.addEventListener('click',function(){{var k=b.getAttribute('data-t');[].forEach.call(B,function(x){{x.classList.toggle('on',x===b)}});[].forEach.call(P,function(p){{p.classList.toggle('on',p.getAttribute('data-t')===k)}})}})}})}})}})();</script>
 <script>(function(){{var bar=document.getElementById('mbar');if(!bar)return;var mt=document.getElementById('mtoc'),cur=document.getElementById('mcur'),pb=document.getElementById('mpbar');
 var L=[].slice.call(document.querySelectorAll('.drawer a')),S=L.map(function(a){{return document.querySelector(a.getAttribute('href'))}}),mq=matchMedia('(max-width:1000px)'),last=scrollY,ci=0;

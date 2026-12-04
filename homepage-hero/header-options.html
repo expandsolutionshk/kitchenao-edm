@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kitchen AO｜官網 Header 設計 3 個方案</title>
+<style>
+:root{--g:#C8A24A;--gd:#9A7B2E;--ink:#1A1A1A;--mut:#7A7268;--iv:#FBF7EE;--ln:#E8DFCC}
+*{box-sizing:border-box}
+body{margin:0;background:#EFEBE3;font-family:-apple-system,"PingFang HK","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:22px;margin:0 0 6px}
+.lead{color:var(--mut);font-size:13.5px;line-height:1.7;margin:0 0 26px}
+.opt{background:#fff;border-radius:14px;box-shadow:0 2px 14px rgba(0,0,0,.05);margin:0 0 34px;overflow:hidden}
+.oh{display:flex;align-items:baseline;gap:12px;padding:16px 22px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.oh b{font-size:17px}.oh span{color:var(--mut);font-size:13px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gd);background:#F6EEDC;border-radius:20px;padding:3px 10px}
+.stage{background:#F4F1EA;padding:0 0 70px;position:relative;overflow-x:auto}
+.stage>*{min-width:1180px}.stage>.stk{min-width:0}.stage a,.stage nav a,.stage span{white-space:nowrap}
+.stage .pg{max-width:1180px;margin:28px auto 0;height:90px;border-radius:10px;background:repeating-linear-gradient(90deg,#E9E3D6 0 1px,transparent 1px 120px),#F1ECE2;opacity:.6}
+.notes{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;padding:18px 22px 22px;font-size:13.5px;line-height:1.75}
+.notes h4{margin:0 0 6px;font-size:12px;letter-spacing:.14em;color:var(--gd)}
+.notes ul{margin:0;padding-left:18px}
+.mob{display:flex;gap:18px;align-items:flex-start;padding:0 22px 22px;flex-wrap:wrap}
+.phone{width:375px;border:1px solid var(--ln);border-radius:18px;overflow:hidden;background:#F4F1EA}
+.phone .pg2{height:120px}
+.cap{font-size:12px;color:var(--mut);margin:0 0 6px}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic{display:flex;gap:16px;align-items:center}
+.badge{position:relative}.badge em{position:absolute;top:-6px;right:-8px;font-style:normal;font-size:9.5px;font-weight:800;background:var(--ink);color:#fff;border-radius:10px;min-width:15px;height:15px;line-height:15px;text-align:center;padding:0 3px}
+
+/* ===== 方案 A：Four Seasons 式極簡白 ===== */
+.A .ann{background:#1A1A1A;color:#E9DDC2;text-align:center;font-size:12.5px;letter-spacing:.06em;padding:8px 12px}
+.A .ann b{color:var(--g);letter-spacing:.12em}
+.A .bar{background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 40px;height:84px;border-bottom:1px solid var(--ln)}
+.A .l{display:flex;gap:26px;font-size:13.5px;font-weight:600;letter-spacing:.04em}
+.A .l a:hover{color:var(--gd)}
+.A .logo img{height:44px;display:block}
+.A .r{display:flex;justify-content:flex-end;align-items:center;gap:22px;font-size:13px}
+.A .wa{display:flex;align-items:center;gap:6px;color:var(--gd);font-weight:700}
+.A .lang{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mut)}
+.A .cat{background:#fff;display:flex;justify-content:center;gap:34px;height:50px;align-items:center;font-size:14px;font-weight:600;border-bottom:1px solid var(--ln)}
+.A .cat a{position:relative;padding:15px 0}
+.A .cat a.on:after,.A .cat a:hover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--g)}
+.A .cat a.x{color:#7A2A1F}
+.A .stk{margin:22px 40px 0;font-size:12px;color:var(--mut)}
+.A .stbar{margin:6px 40px 0;background:#fff;height:60px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;padding:0 24px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.A .stbar img{height:30px}.A .stbar .c{display:flex;gap:26px;font-size:13.5px;font-weight:600;justify-content:center}
+.A .btn{background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.08em;padding:10px 16px;border-radius:2px}
+/* mobile A */
+.mA .ann{background:#1A1A1A;color:#E9DDC2;text-align:center;font-size:11.5px;padding:7px}
+.mA .ann b{color:var(--g)}
+.mA .bar{background:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:60px;padding:0 16px;border-bottom:1px solid var(--ln)}
+.mA .bar img{height:28px;display:block}
+.mA .chips{background:#fff;display:flex;gap:8px;overflow:hidden;padding:10px 16px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.mA .chips span{font-size:12.5px;font-weight:600;border:1px solid var(--ln);border-radius:20px;padding:6px 12px}
+.mA .chips span.x{border-color:var(--g);background:#FBF4E4;color:#7A2A1F}
+
+/* ===== 方案 B：黑金單行（節日／促銷） ===== */
+.B .util{background:#111;color:#CFC4AE;display:flex;justify-content:space-between;align-items:center;padding:0 40px;height:36px;font-size:12px}
+.B .util .m b{color:var(--g)}
+.B .util .u{display:flex;gap:20px;align-items:center}
+.B .util a:hover{color:#fff}
+.B .bar{background:#fff;display:flex;align-items:center;gap:30px;padding:0 40px;height:74px;border-bottom:1px solid var(--ln)}
+.B .bar .logo img{height:36px;display:block}
+.B .nav{flex:1;display:flex;justify-content:center;gap:24px;font-size:14px;font-weight:600}
+.B .nav a{display:flex;align-items:center;gap:4px}
+.B .nav a i{font-style:normal;font-size:10px;color:var(--mut)}
+.B .nav a.x{color:#7A2A1F}
+.B .cta{background:var(--g);color:#111;font-weight:800;font-size:13px;padding:11px 18px;border-radius:3px;white-space:nowrap}
+.B .mega{margin:0 40px;background:#fff;border:1px solid var(--ln);border-top:2px solid var(--g);display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:24px;padding:20px 26px;font-size:13px;line-height:2;box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.B .mega h5{margin:0 0 4px;font-size:11px;letter-spacing:.16em;color:var(--gd)}
+.B .mega .pr{background:#141414;color:#EDE3CF;border-radius:6px;padding:14px 16px;line-height:1.6}
+.B .mega .pr small{color:var(--g);letter-spacing:.14em;font-weight:800;font-size:10.5px}
+.B .mega .pr b{display:block;font-size:16px;margin:4px 0}
+/* mobile B */
+.mB .util{background:#111;color:#CFC4AE;font-size:11px;text-align:center;padding:7px}
+.mB .util b{color:var(--g)}
+.mB .bar{background:#fff;display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 14px;border-bottom:1px solid var(--ln)}
+.mB .bar img{height:24px;display:block}
+.mB .cta{background:var(--g);color:#111;font-weight:800;font-size:12px;padding:8px 12px;border-radius:3px}
+
+/* ===== 方案 C：保留徽章 Logo，精簡兩行 ===== */
+.C .top{background:#F7F2E7;display:flex;justify-content:space-between;align-items:center;height:34px;padding:0 40px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--ln)}
+.C .top .u{display:flex;gap:18px}
+.C .top b{color:var(--gd)}
+.C .bar{background:#fff;position:relative;display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;height:78px;padding:0 40px}
+.C .bar .l,.C .bar .r{display:flex;gap:26px;font-size:14px;font-weight:600}
+.C .bar .r{justify-content:flex-end;align-items:center}
+.C .bar .logo{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:118px;height:118px;background:var(--iv);border-radius:0 0 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;z-index:2}
+.C .bar .logo img{width:92px;display:block}
+.C .cat{background:#fff;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);display:flex;justify-content:center;align-items:center;height:48px;font-size:13.5px;font-weight:600}
+.C .cat a{padding:0 18px;border-left:1px solid var(--ln)}
+.C .cat a:first-child{border-left:0}
+.C .cat a.x{color:#7A2A1F}
+.C .cat a:hover{color:var(--gd)}
+.C .stk{margin:52px 40px 0;font-size:12px;color:var(--mut)}
+.C .stbar{margin:6px 40px 0;background:#fff;height:58px;display:flex;align-items:center;gap:30px;padding:0 24px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.06);font-size:13.5px;font-weight:600}
+.C .stbar img{height:28px}.C .stbar .c{flex:1;display:flex;gap:24px;justify-content:center}
+/* mobile C */
+.mC .bar{background:#fff;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 14px;border-bottom:1px solid var(--ln);position:relative}
+.mC .logo{position:absolute;left:50%;top:0;transform:translateX(-50%);width:76px;height:76px;background:var(--iv);border-radius:0 0 8px 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.mC .logo img{width:60px}
+.mC .wa{font-size:11.5px;color:var(--gd);font-weight:700}
+
+.sum{background:#fff;border-radius:14px;padding:18px 22px;font-size:13.5px;line-height:1.8}
+.sum table{width:100%;border-collapse:collapse;font-size:13px}
+.sum th,.sum td{border-bottom:1px solid var(--ln);padding:9px 8px;text-align:left;vertical-align:top}
+.sum th{color:var(--gd);font-size:12px;letter-spacing:.08em}
+@media(max-width:900px){.notes{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+
+<h1>Kitchen AO 官網 Header｜3 個優化方案</h1>
+<p class="lead">現時 Header 有三層（金色選單條、白色 WhatsApp／圖示列、金色分類條），兩種金色深淺不一，固定在頂部時約 195px，佔去手提電腦畫面約兩成。以下三個方案都以「減高度、統一金色、分類更易找」為目標。設計方向參考 Four Seasons Sydney 的留白及細線條風格。<br>Logo 使用官網現有圖片，未作任何修改。</p>
+
+<!-- ===================== A ===================== -->
+<section class="opt A">
+<div class="oh"><span class="tag">方案 A</span><b>Four Seasons 式極簡白</b><span>白底、細金線、Logo 置中｜固定時約 60px</span></div>
+<div class="stage">
+<div class="ann">聖誕早鳥優惠：輸入 <b>EARLY88</b> 享八八折，至 12 月 13 日 23:59</div>
+<div class="bar">
+ <nav class="l"><a href="#">首頁</a><a href="#">到會推介</a><a href="#">Blog</a><a href="#">關於我們</a></nav>
+ <a class="logo" href="#"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/kitchen-ao-logo-h50@2x-600x71.png" alt="Kitchen AO"></a>
+ <div class="r"><a class="wa" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/></svg>6901 1987</a><span class="lang">EN</span>
+  <span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span></span></div>
+</div>
+<nav class="cat"><a class="x on" href="#">聖誕到會套餐</a><a href="#">快速查看餐單</a><a href="#">人數選餐</a><a href="#">派對套餐及分享盒</a><a href="#">單點食物</a><a href="#">派對用品</a><a href="#">商務活動</a></nav>
+<p class="stk">向下捲動後（固定 Header）：兩行合併成一行</p>
+<div class="stbar"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/kitchen-ao-logo-h50@2x-600x71.png" alt=""><div class="c"><a href="#">聖誕到會套餐</a><a href="#">人數選餐</a><a href="#">派對套餐</a><a href="#">單點食物</a><a href="#">商務活動</a></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span><a class="btn" href="#">立即訂購</a></span></div>
+</div>
+<div class="mob"><div><p class="cap">手機版</p><div class="phone mA">
+<div class="ann">早鳥 <b>EARLY88</b> 八八折｜至 12/13</div>
+<div class="bar"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/kitchen-ao-logo-h50@2x-600x71.png" alt=""><span class="ic" style="justify-content:flex-end"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span></span></div>
+<div class="chips"><span class="x">聖誕套餐</span><span>人數選餐</span><span>派對套餐</span><span>單點食物</span></div>
+<div class="pg2"></div></div></div></div>
+<div class="notes"><div><h4>改動重點</h4><ul>
+<li>三層變兩層：頂部只留一條黑色優惠條，白色主列左邊放資訊頁、中間 Logo、右邊 WhatsApp／語言／圖示。</li>
+<li>分類條改白底黑字，現選分類以 2px 金線標示，不再用整條金色底。</li>
+<li>向下捲動後合併成一行（約 60px），右邊保留「立即訂購」。</li>
+<li>手機版分類變成可左右滑動的膠囊，聖誕套餐排第一。</li></ul></div>
+<div><h4>適合</h4><ul><li>想走高級、雜誌感品牌形象</li><li>最接近 Four Seasons Sydney 的留白風格</li><li>改動量：中（要調 Lafka header 設定＋附加 CSS）</li></ul></div></div>
+</section>
+
+<!-- ===================== B ===================== -->
+<section class="opt B">
+<div class="oh"><span class="tag">方案 B</span><b>黑金單行＋大型選單</b><span>Logo 左、分類同一行、金色 CTA｜固定時約 74px</span></div>
+<div class="stage">
+<div class="util"><span class="m">聖誕早鳥優惠碼 <b>EARLY88</b>｜12 月 12 至 27 日全港送貨</span><span class="u"><a href="#">會員優惠</a><a href="#">常見問題</a><a href="#">送貨需知</a><a href="#">Blog</a><a href="#">WhatsApp 6901 1987</a><a href="#">EN</a></span></div>
+<div class="bar">
+ <a class="logo" href="#"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/kitchen-ao-logo-h50@2x-600x71.png" alt="Kitchen AO"></a>
+ <nav class="nav"><a class="x" href="#">聖誕到會<i>▾</i></a><a href="#">人數選餐<i>▾</i></a><a href="#">派對套餐<i>▾</i></a><a href="#">單點食物<i>▾</i></a><a href="#">派對用品<i>▾</i></a><a href="#">商務活動<i>▾</i></a></nav>
+ <span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span></span>
+ <a class="cta" href="#">立即訂購聖誕套餐</a>
+</div>
+<div class="mega"><div><h5>聖誕到會</h5>聖誕套餐系列<br>聖誕開箱雙寶<br>聖誕寶藏箱<br>聖誕金雞獻禮<br>聖誕神秘單品</div>
+<div><h5>按人數</h5>2–6 人<br>7–11 人<br>12–16 人<br>18–25 人<br>30 人以上</div>
+<div><h5>熱門</h5>快速查看餐單<br>派對到會套餐<br>單點小食<br>甜品</div>
+<div class="pr"><small>EARLY BIRD</small><b>聖誕套餐八八折</b>優惠碼 EARLY88，至 12 月 13 日 23:59</div></div>
+</div>
+<div class="mob"><div><p class="cap">手機版</p><div class="phone mB">
+<div class="util">早鳥 <b>EARLY88</b> 八八折｜至 12/13</div>
+<div class="bar"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/kitchen-ao-logo-h50@2x-600x71.png" alt=""><span class="ic"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span><a class="cta" href="#">訂購</a></span></div>
+<div class="pg2"></div></div></div></div>
+<div class="notes"><div><h4>改動重點</h4><ul>
+<li>Header 只有一行主列，分類直接放在 Logo 旁邊，最省位。</li>
+<li>次要連結（會員優惠、FAQ、送貨、Blog、WhatsApp、EN）移到黑色細條。</li>
+<li>分類用大型下拉選單（mega menu），右邊放當期優惠卡，可隨節日更換。</li>
+<li>金色「立即訂購」按鈕常駐，轉換最直接。</li></ul></div>
+<div><h4>適合</h4><ul><li>重點是銷售及推廣（聖誕、雙 11 等檔期）</li><li>電商網站常見做法，用戶最熟悉</li><li>改動量：大（要用 mega menu 功能或外掛）</li></ul></div></div>
+</section>
+
+<!-- ===================== C ===================== -->
+<section class="opt C">
+<div class="oh"><span class="tag">方案 C</span><b>保留徽章 Logo，精簡兩行</b><span>保留現有品牌感，改動最少｜固定時約 58px</span></div>
+<div class="stage">
+<div class="top"><span><b>EARLY88</b> 聖誕套餐八八折，至 12 月 13 日</span><span class="u"><a href="#">WhatsApp 6901 1987</a><a href="#">會員優惠</a><a href="#">EN</a></span></div>
+<div class="bar">
+ <nav class="l"><a href="#">首頁</a><a href="#">Blog</a><a href="#">關於我們</a><a href="#">聯絡我們</a></nav>
+ <a class="logo" href="#"><img src="https://aoaodelivery.com/wp-content/uploads/2023/08/kitchenAO_logo-1.png" alt="Kitchen AO"></a>
+ <div class="r"><a href="#">常見問題</a><a href="#">送貨需知</a><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span></span></div>
+</div>
+<nav class="cat"><a class="x" href="#">聖誕到會套餐</a><a href="#">快速查看餐單</a><a href="#">人數選餐</a><a href="#">派對套餐及分享盒</a><a href="#">單點食物</a><a href="#">派對用品</a><a href="#">商務活動</a></nav>
+<p class="stk">向下捲動後（固定 Header）：徽章縮成橫向 Logo，只留分類</p>
+<div class="stbar"><img src="https://aoaodelivery.com/wp-content/uploads/2026/11/kitchen-ao-logo-h50@2x-600x71.png" alt=""><div class="c"><a href="#">聖誕到會套餐</a><a href="#">人數選餐</a><a href="#">派對套餐</a><a href="#">單點食物</a><a href="#">商務活動</a></div><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span></span></div>
+</div>
+<div class="mob"><div><p class="cap">手機版</p><div class="phone mC">
+<div class="bar"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><a class="logo" href="#"><img src="https://aoaodelivery.com/wp-content/uploads/2023/08/kitchenAO_logo-1.png" alt=""></a><span class="ic"><span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><em>0</em></span></span></div>
+<div class="pg2"></div></div></div></div>
+<div class="notes"><div><h4>改動重點</h4><ul>
+<li>保留現有置中徽章 Logo，但縮細約三成，左右放資訊頁連結。</li>
+<li>WhatsApp 白色膠囊及圖示膠囊取消，WhatsApp 移到頂部米色細條，圖示直接放右邊。</li>
+<li>金色分類條改白底細線分隔，全站只用一種金色 #C8A24A。</li>
+<li>向下捲動後，徽章縮成橫向 Logo，只留分類及購物車。</li></ul></div>
+<div><h4>適合</h4><ul><li>想保留現有品牌辨識度，客人不會覺得網站大改</li><li>改動量：小至中（主要靠附加 CSS）</li></ul></div></div>
+</section>
+
+<div class="sum"><b>比較</b>
+<table><tr><th></th><th>方案 A 極簡白</th><th>方案 B 黑金單行</th><th>方案 C 保留徽章</th></tr>
+<tr><td>固定時高度</td><td>約 60px</td><td>約 74px（連黑條約 110px，可設定捲動時隱藏黑條）</td><td>約 58px</td></tr>
+<tr><td>品牌感</td><td>最高級、雜誌感</td><td>商業、促銷感</td><td>延續現有品牌</td></tr>
+<tr><td>找分類</td><td>好（獨立分類列）</td><td>最好（mega menu）</td><td>好（獨立分類列）</td></tr>
+<tr><td>改動量</td><td>中</td><td>大</td><td>小至中</td></tr>
+<tr><td>我的建議</td><td colspan="3">先做 <b>方案 C</b>，改動最少又解決高度及金色不統一問題；如想配合品牌升級，再考慮方案 A。</td></tr></table></div>
+
+</div></body></html>
