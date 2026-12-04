@@ -41,14 +41,15 @@ h1{font-size:20px;margin:0 0 4px}.lead{font-size:13px;color:#6d6760;margin:0 0 2
 /* ---- 圖 2：詳細介紹 ---- */
 .s2{background:linear-gradient(135deg,#F7EFD9 0 70%,#EADBB6 70% 100%)}
 .bar{position:absolute;left:0;right:0;height:56px;display:flex;align-items:center;gap:12px;padding-left:22px}
-.bar:before{content:"";position:absolute;left:0;right:70px;top:4px;bottom:4px;background:#7B5AA6;clip-path:polygon(0 8%,98% 0,100% 50%,97% 100%,1% 92%)}
+.bar:before{content:"";position:absolute;left:0;right:40px;top:4px;bottom:4px;background:#7B5AA6;clip-path:polygon(0 8%,98% 0,100% 50%,97% 100%,1% 92%)}
 .bar .n{position:relative;width:40px;height:40px;background:#5E4489;color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font:900 26px Georgia,serif}
 .bar .t{position:relative;color:#fff;font-size:29px;font-weight:900;letter-spacing:1px}
-.bar .lg{position:absolute;right:18px;width:66px;height:66px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.15);object-fit:contain;padding:8px}
+.bar .lg{position:relative;flex:0 0 88px;margin-left:16px;width:88px;height:88px;border-radius:50%;background:#fff;border:4px solid #fff;outline:2px solid #E3D6BE;box-shadow:0 3px 10px rgba(0,0,0,.18);object-fit:contain;padding:17px;z-index:2;box-sizing:border-box}
+.bar .lgph{position:relative;flex:0 0 88px;margin-left:16px;width:88px;height:88px;border-radius:50%;border:2px dashed #C9BEDA;background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:11px;color:#B7B0A6;z-index:2}
 .b1{top:66px}.b2{top:345px}
 .blk1{position:absolute;left:18px;right:18px;top:132px;height:200px;border:2px dashed #C9BEDA;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#B7B0A6;font-size:14px;background:rgba(255,255,255,.35)}
 .txt{position:absolute;font-size:12.6px;line-height:1.62;color:#222;text-align:justify}
-.t2{left:22px;top:408px;width:268px;font-size:12.2px!important;line-height:1.58}
+.t2{left:22px;top:414px;width:268px;font-size:12.2px!important;line-height:1.58}
 .t3{left:280px;top:412px;width:240px;display:none}
 .food{position:absolute;object-fit:cover;border-radius:50%;box-shadow:0 6px 16px rgba(0,0,0,.18);border:4px solid #fff}
 .f1{right:70px;top:410px;width:178px;height:178px}
@@ -68,13 +69,29 @@ h1{font-size:20px;margin:0 0 4px}.lead{font-size:13px;color:#6d6760;margin:0 0 2
 .note h3{margin:0 0 8px;font-size:15px}
 .note pre{white-space:pre-wrap;font-family:inherit;background:#FAF7F1;border:1px solid #E6DCC8;border-radius:8px;padding:14px;margin:8px 0 0;font-size:13.5px;line-height:1.85}
 .warn{color:#9A4B12}
+.car{position:relative;width:540px;margin:0 auto;overflow:hidden;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.trk{display:flex;transition:transform .35s ease}.cell{flex:0 0 540px}.cell .slide{box-shadow:none;border-radius:0}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:22px;line-height:30px;cursor:pointer;color:#333}
+.pv{left:10px}.nx{right:10px}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.25);cursor:pointer}.dots i.on{background:#0095F6}
+@media(max-width:560px){.car{transform:scale(.68);transform-origin:top left;margin-bottom:-215px}}
+.car{width:auto!important;overflow:visible!important;box-shadow:none!important;transform:none!important;margin:0!important}
+.trk{transform:none!important;flex-wrap:wrap;gap:26px;justify-content:center}
+.cell .slide{box-shadow:0 6px 24px rgba(0,0,0,.12)!important;border-radius:6px!important}
+.nav,.dots,#cap{display:none!important}
+.igwrap{margin:26px 0 0;text-align:center}
+.igc{width:380px;margin:0 auto;background:#fff;border:1px solid #dbdbdb;border-radius:8px;text-align:left;font-size:14px;line-height:1.5;color:#000}
+.igh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #efefef}
+.igh .av{width:32px;height:32px;border-radius:50%;background:#F3E3C6;border:2px solid #E1306C;font-size:9px;display:flex;align-items:center;justify-content:center;color:#8C7650}
+.igh b{font-size:14px}.igh .vf{display:inline-flex;width:13px;height:13px;border-radius:50%;background:#0095F6;color:#fff;font-size:9px;align-items:center;justify-content:center}
+.igh .fl{margin-left:auto;color:#0095F6;font-weight:700;font-size:13.5px}
+.igb{padding:12px 14px;max-height:none}.igb p{margin:0 0 14px;white-space:pre-line}.igb a{color:#00376B}.igb .mut{color:#8e8e8e}
+.igf{border-top:1px solid #efefef;padding:10px 14px;font-size:18px;color:#262626}
 </style></head><body><div class="wrap">
 <h1>媒體 IG 合作 Preview｜聖誕到會推介 第 2 位：Kitchen AO</h1>
 <p class="lead">按媒體現有 carousel 版面模擬（圖 1 排名表、圖 2 逐間介紹）。第 1、3、4 位留空。媒體標誌位置以虛線框示意，正式版由媒體放上。實際字款及排版以媒體設計師為準。</p>
 
-<div class="row">
-<div><p class="cap">圖 1｜排名表（第 2 位）</p>
-<div class="slide s1">
+<div class="car"><div class="trk" id="trk"><div class="cell"><p class="cap">圖 1｜排名表（第 2 位）</p><div class="slide s1">
  <div class="ph-logo">媒體標誌<br>位置</div>
  <div class="tag">節日人氣之選！</div>
  <div class="ttl">全港 8 間必食聖誕到會推介</div>
@@ -89,23 +106,36 @@ h1{font-size:20px;margin:0 0 4px}.lead{font-size:13px;color:#6d6760;margin:0 0 2
   <div class="tr blank"><div class="rk"><span class="num">4</span><span class="nm">（待定）</span></div><div class="pics"></div><div class="sp">（媒體填寫）</div></div>
  </div>
  <div class="foot"><span>ⓘ 價格及供應情況以店舖最新公布為準<br>資料及圖片來源：官方圖片</span><b>下一頁睇埋第 5-8 間</b></div>
-</div></div>
-
-<div><p class="cap">圖 2｜逐間介紹（上半第 1 位留空，下半第 2 位 Kitchen AO）</p>
-<div class="slide s2">
+</div></div><div class="cell"><p class="cap">圖 2｜逐間介紹（上半第 1 位留空，下半第 2 位 Kitchen AO）</p><div class="slide s2">
  <div class="ph-logo">媒體標誌<br>位置</div>
- <div class="bar b1"><span class="n">1</span><span class="t">（第 1 位）</span></div>
+ <div class="bar b1"><span class="n">1</span><span class="t">（第 1 位）</span><span class="lgph">店舖圖</span></div>
  <div class="blk1">第 1 位內容由媒體填寫</div>
  <div class="bar b2"><span class="n">2</span><span class="t">Kitchen AO</span><img class="lg" src="https://aoaodelivery.com/wp-content/uploads/2023/08/kitchenAO_logo-1.png" alt=""></div>
  <p class="txt t2">Kitchen AO 自開業以來深受大公司及明星捧場，靠的是穩定又高質的出品。西式煲仔飯一向是王牌，今年的雙重龍蝦三重芝士煲仔鍋飯，原個布袋芝士流心，未到 12 月已賣出 300 個，鍾意喺屋企嘆高級西餐一定要試！<br>今年仲有以復古寶箱送上的煙燻慢煮美國牛翼板肉，切開滿滿粉紅色，成個寶箱放上枱，儀式感爆燈！</p>
  <img class="food f1" src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-bowl-jai.jpg" alt="">
  <img class="food f2" src="https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-beef-box.jpg" alt="">
  <span class="lbl l1">布袋芝士龍蝦煲仔飯＋寶箱牛肉！</span>
-</div></div>
-</div>
+</div></div></div><button class="nav pv" onclick="go(-1)" aria-label="上一張">‹</button><button class="nav nx" onclick="go(1)" aria-label="下一張">›</button><div class="dots" id="dots"><i data-i="0"></i><i data-i="1"></i></div></div><p class="cap" id="cap" style="text-align:center;margin-top:10px"></p>
+<div class="igwrap"><p class="cap">IG Post 文字（第 2 位）｜按 IG 留言欄闊度顯示</p>
+<div class="igc"><div class="igh"><span class="av">媒體</span><b>weekendweekly</b><span class="vf">✓</span><span class="fl">追蹤</span></div>
+<div class="igb"><p><span class="mut">⋯（第 1 位內容）</span></p>
+<p>2.Kitchen AO <a>@kitchen.ao</a><br>Kitchen AO 自開業以來，一直深受大公司及明星捧場，靠的就是穩定又高質的出品。西式煲仔飯一向是店家王牌，今年全新推出的雙重龍蝦三重芝士煲仔鍋飯，原個布袋芝士流心，飯底吸滿龍蝦汁，未到12月已賣出300個，鍾意喺屋企嘆高級西餐嘅讀者一定要試！今年仲有以復古寶箱原箱送上的煙燻慢煮美國牛翼板肉，最怕牛肉生熟控制得唔好？呢款稀有部位切開滿滿粉紅色，肉質嫩滑，成個寶箱放上枱，儀式感爆燈！</p>
+<p><span class="mut">⋯（第 3 至 8 位內容）</span></p></div>
+<div class="igf">♡　💬　↗　　　　　　　　　🔖</div></div>
+<p class="warn" style="max-width:420px;margin:10px auto 0;font-size:12.5px">提醒：「大公司及明星捧場」及「賣出 300 個」要有實際紀錄支持，以免被網民質疑。原句「受明星追捧」已改為較穩陣的「捧場」。</p></div>
+<div class="note"><h3>Reference（原本資料）</h3>
+<p><b>1. 我方原稿（Kitchen AO 提供）</b></p>
+<pre>最新 title：聖誕到會 8 大推介（第 2 位）
 
-<div class="note"><h3>IG Post 文字（第 2 位）</h3>
-<pre>2.Kitchen AO @kitchen.ao
-Kitchen AO 自開業以來，一直深受大公司及明星捧場，靠的就是穩定又高質的出品。西式煲仔飯一向是店家王牌，今年全新推出的雙重龍蝦三重芝士煲仔鍋飯，原個布袋芝士流心，飯底吸滿龍蝦汁，未到12月已賣出300個，鍾意喺屋企嘆高級西餐嘅讀者一定要試！今年仲有以復古寶箱原箱送上的煙燻慢煮美國牛翼板肉，最怕牛肉生熟控制得唔好？呢款稀有部位切開滿滿粉紅色，肉質嫩滑，成個寶箱放上枱，儀式感爆燈！</pre>
-<p class="warn">提醒：「大公司及明星捧場」及「賣出 300 個」要有實際紀錄支持，以免被網民質疑。原句「受明星追捧」已改為較穩陣的「捧場」。</p></div>
-</div></body></html>
+KitchenAO 自從開業而來，一直受大公司同明星追捧，無他，佢哋就係以穩定而且高品質見稱。西式煲仔飯一直以來係佢哋王牌，今年的布袋芝士龍蝦煲仔飯，未到12月已經賣出300個，喜歡在家高級西餐的讀者一定要試。
+
+今年仲有原個尋寶箱送上的煙燻牛翼板肉，最怕牛肉生熟到控制得唔好，切開滿滿粉紅色的珍稀部位，都一定唔可以錯過。成個寶箱放上枱，真係好有儀式感！</pre>
+<p style="margin-top:14px"><b>2. 媒體參考貼文（新假期 Weekend Weekly）</b></p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DflkroXk8zW/" data-instgrm-version="14" style="max-width:540px;width:100%;margin:8px 0 0"><a href="https://www.instagram.com/p/DflkroXk8zW/" target="_blank" rel="noopener">在 Instagram 查看新假期好物榜（米線版）</a></blockquote>
+<script async src="https://www.instagram.com/embed.js"></script></div>
+</div><script>(function(){var t=document.getElementById('trk'),n=t.children.length,i=0,D=document.querySelectorAll('#dots i'),C=document.getElementById('cap'),caps=["圖 1｜排名表（第 2 位）","圖 2｜逐間介紹（上半第 1 位留空，下半第 2 位 Kitchen AO）"];
+function show(){t.style.transform='translateX('+(-540*i)+'px)';[].forEach.call(D,function(d,k){d.className=k===i?'on':''});C.textContent=caps[i]}
+window.go=function(d){i=Math.max(0,Math.min(n-1,i+d));show()};[].forEach.call(D,function(d){d.onclick=function(){i=+d.getAttribute('data-i');show()}});
+var x0=null;t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});t.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});show()})();</script>
+</body></html>
