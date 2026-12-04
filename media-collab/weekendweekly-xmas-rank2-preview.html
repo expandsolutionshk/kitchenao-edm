@@ -88,6 +88,14 @@ h1{font-size:20px;margin:0 0 4px}.lead{font-size:13px;color:#6d6760;margin:0 0 2
 .igb{padding:12px 14px;max-height:none}.igb p{margin:0 0 14px;white-space:pre-line}.igb a{color:#00376B}.igb .mut{color:#8e8e8e}
 .igf{border-top:1px solid #efefef;padding:10px 14px;font-size:18px;color:#262626}
 .tr{height:84px}.tr.hl{height:114px}
+@media(max-width:600px){
+.wrap{padding:16px 10px 40px}h1{font-size:17px;line-height:1.4}.lead{font-size:12.5px}
+.trk{gap:22px!important}.cell{width:100%;display:flex;flex-direction:column;align-items:center}
+.cell .cap{align-self:flex-start;font-size:13px}
+.igc{width:100%;max-width:380px}.igwrap .cap{text-align:left}
+.note{padding:14px;font-size:13px}.note pre{font-size:13px;padding:10px}
+.instagram-media{min-width:0!important}
+}
 </style></head><body><div class="wrap">
 <h1>媒體 IG 合作 Preview｜聖誕到會推介 第 2 位：Kitchen AO</h1>
 <p class="lead">按媒體現有 carousel 版面模擬（圖 1 排名表、圖 2 逐間介紹）。第 1、3、4 位留空。媒體標誌位置以虛線框示意，正式版由媒體放上。實際字款及排版以媒體設計師為準。</p>
@@ -139,4 +147,5 @@ function show(){t.style.transform='translateX('+(-540*i)+'px)';[].forEach.call(D
 window.go=function(d){i=Math.max(0,Math.min(n-1,i+d));show()};[].forEach.call(D,function(d){d.onclick=function(){i=+d.getAttribute('data-i');show()}});
 var x0=null;t.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});t.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(dx<0?1:-1);x0=null});
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});show()})();</script>
+<script>(function(){function fit(){var w=Math.min(1,(document.documentElement.clientWidth-20)/540);[].forEach.call(document.querySelectorAll('.cell .slide'),function(el){el.style.zoom=w<1?w:''})}fit();addEventListener('resize',fit)})();</script>
 </body></html>
