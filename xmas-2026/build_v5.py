@@ -235,7 +235,7 @@ aside>.sb{margin:0 0 14px}
 .sb-meta{display:block!important;padding:2px 2px 4px}.sb-meta div{display:flex;gap:14px;align-items:baseline;font-size:13.5px;margin:0 0 7px;color:#1A1A1A}.sb-meta div:last-child{margin:0}.sb-meta div b{display:inline!important;flex:0 0 auto;font-size:13px!important;color:#9A8f7e!important;font-weight:400!important}.sb-meta div span{font-weight:700}
 .meta-m{display:none}
 .sb-au .au{display:flex;align-items:center;gap:12px;text-decoration:none!important;color:#1A1A1A!important;margin:0 0 8px}
-.sb-au .au img{box-sizing:border-box;flex:0 0 56px;width:56px!important;height:56px!important;border-radius:50%;object-fit:contain;background:#FBF7EE;border:1px solid #E6DCC8;padding:9px!important;margin:0!important}
+.sb-au .au img{box-sizing:border-box;flex:0 0 56px;width:56px!important;height:56px!important;border-radius:50%;object-fit:cover;background:#fff;border:1px solid #E6DCC8;padding:0!important;margin:0!important}
 .sb-au .au small{display:block;font-size:11.5px;color:#9A8f7e}
 .sb-au .au b{display:block;font-size:15px;font-weight:800}
 .sb-au .au-bio{font-size:13px!important;line-height:1.65!important;color:#4A4238;margin:0 0 6px!important}
@@ -576,10 +576,10 @@ page = f'''<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p><strong>少一點籌備，多一點相聚。</strong>不必為每道菜忙碌一整天，由精緻聖誕派對小食到豐盛主菜，可直接選擇已配搭好的聖誕到會套餐，讓 Kitchen AO 為你的派對準備一桌充滿節日氣氛的美食。</p>{EB}
 <p class="ao-tcap">資料來源</p><ol class="src"><li>USDA Food Safety and Inspection Service〈Let's Talk Turkey: A Consumer Guide to Safely Roasting a Turkey〉（火雞份量估算）</li><li><a href="https://www.historytoday.com/archive/feature/rise-turkey" rel="noopener">History Today〈The Rise of the Turkey〉</a>（火雞傳入英國歷史）</li><li><a href="https://merl.reading.ac.uk/blog/2022/12/why-do-we-eat-turkey-at-christmas/" rel="noopener">University of Reading, Museum of English Rural Life〈Why do we eat turkey at Christmas?〉</a></li><li><a href="https://www.pbs.org/food/the-history-kitchen/history-gingerbread/" rel="noopener">PBS〈The History of Gingerbread〉</a>（薑餅人歷史）</li><li>Kitchen AO 單點食物及聖誕套餐產品頁</li></ol>
 <p class="src">資料於 2026 年 11 月查閱。市面常見推介相片來自 Unsplash。</p>
-<div class="aubox"><img src="https://aoaodelivery.com/wp-content/uploads/2023/08/kitchenAO_logo-1.png" alt="Kitchen AO 小編 Amy" width="64" height="64"><div><small>關於作者</small><a href="https://aoaodelivery.com/blog/author/ao-editor-amy/"><b>Kitchen AO 小編 Amy</b></a><p>每日在廚房試食新菜的 Kitchen AO 小編，最愛發掘香港派對新玩法。由生日會、公司活動、節日聚會到船河派對，都會把親身試過覺得好的派對美食、份量及配搭心得，第一時間分享給大家。</p><p class="au-rv">部分資料由 Kitchen AO 廚房團隊提供</p></div></div>
+<div class="aubox"><img src="https://aoaodelivery.com/wp-content/uploads/2026/04/kitchenAO_logo_square_with-name_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F-1-1-300x300.jpg" alt="Kitchen AO 小編 Amy" width="64" height="64"><div><small>關於作者</small><a href="https://aoaodelivery.com/blog/author/ao-editor-amy/"><b>Kitchen AO 小編 Amy</b></a><p>每日在廚房試食新菜的 Kitchen AO 小編，最愛發掘香港派對新玩法。由生日會、公司活動、節日聚會到船河派對，都會把親身試過覺得好的派對美食、份量及配搭心得，第一時間分享給大家。</p><p class="au-rv">部分資料由 Kitchen AO 廚房團隊提供</p></div></div>
 </main>
 <aside>
-<div class="sb sb-au"><a class="au" href="https://aoaodelivery.com/blog/author/ao-editor-amy/"><img src="https://aoaodelivery.com/wp-content/uploads/2023/08/kitchenAO_logo-1.png" alt="Kitchen AO 小編 Amy" width="52" height="52"><span><small>作者</small><b>Kitchen AO 小編 Amy</b></span></a><p class="au-bio">每日在廚房試食新菜的 Kitchen AO 小編，最愛發掘香港派對新玩法，把試過覺得好的派對美食和配搭心得，第一時間分享給大家。</p><p class="au-rv">部分資料由 Kitchen AO 廚房團隊提供</p><div class="sb-meta"><div><b>更新</b><span>2026-12-03</span></div><div><b>閱讀</b><span>約 12 分鐘</span></div></div></div>
+<div class="sb sb-au"><a class="au" href="https://aoaodelivery.com/blog/author/ao-editor-amy/"><img src="https://aoaodelivery.com/wp-content/uploads/2026/04/kitchenAO_logo_square_with-name_%E5%B7%A5%E4%BD%9C%E5%8D%80%E5%9F%9F-1-1-300x300.jpg" alt="Kitchen AO 小編 Amy" width="52" height="52"><span><small>作者</small><b>Kitchen AO 小編 Amy</b></span></a><p class="au-bio">每日在廚房試食新菜的 Kitchen AO 小編，最愛發掘香港派對新玩法，把試過覺得好的派對美食和配搭心得，第一時間分享給大家。</p><p class="au-rv">部分資料由 Kitchen AO 廚房團隊提供</p><div class="sb-meta"><div><b>更新</b><span>2026-12-03</span></div><div><b>閱讀</b><span>約 12 分鐘</span></div></div></div>
 <div class="sb sbx">{SB_SETS}</div>
 <div class="sb sb-b2b">{SB_B2B}</div>
 <div class="stick">
