@@ -13,6 +13,8 @@ GKP = {n(r['kw']): r for r in X['rows']}
 NEW = json.load(open(os.path.join(HERE, 'xmas-gkp-2026-10-31.json'), encoding='utf-8'))   # Xmas (2).xlsx，GKP 2026-10-31
 for _k, _v in NEW.items():
     GKP[_k] = dict(kw=_v['kw'], vol=_v['vol'], m3=_v['m3'], nov=_v['nov'], dec=_v['dec'], new=False, gsc=_v.get('src') == 'GSC')
+for _k, _v in json.load(open(os.path.join(HERE, 'xmas-gkp-b3-2026-12-05.json'), encoding='utf-8')).items():   # Xmas (5).xlsx GKP row 2608+（B5 酒店到會）
+    GKP[_k] = dict(kw=_v['kw'], vol=_v['vol'], m3=_v['m3'], nov=_v['nov'], dec=_v['dec'], new=False, gsc=False)
 SEM, GSC = C['semrush'], C['gsc']
 P = 'https://aoaodelivery.com'
 E = html.escape
@@ -20,8 +22,9 @@ E = html.escape
 PAGES = {
  'LP':    ('聖誕到會 Landing page（中文）', '/catering/christmas/（11-19 已上線）'),
  'LP-EN': ('聖誕到會 Landing page（英文）', '/en/catering/christmas/（11-19 已上線）'),
- 'OLD':   ('舊 Blog：聖誕到會（⚠ 仍上線，未 301）', '/blog/christmas-catering-hong-kong/（11-29 檢查：仍 200，Title 仍寫 2025）'),
- 'B2':    ('Blog 2｜香港人聖誕餐吃甚麼？聖誕小食及派對食物（新文章＋搵食工具）', '建議新增：/blog/christmas-food-hong-kong/'),
+ 'OLD':   ('舊 Blog：聖誕到會（12-04 已 301 去 LP）', '/blog/christmas-catering-hong-kong/（12-04 中文 Rank Math 301；英文 WPCode 301 去英文 LP）'),
+ 'B2':    ('Blog 2｜香港人聖誕餐點準備？聖誕小食及派對食物推介', '/blog/christmas-food-hong-kong/（12-04 已上線）'),
+ 'B5':    ('Blog 5｜酒店到會 2026：10 間酒店聖誕火雞訂購及派對套餐比較', '建議新增：/blog/hotel-christmas-turkey-hong-kong/'),
  'SER':   ('三個系列子分類（牛翼板肉／原隻黃油雞／開箱雙寶）', '父分類 /product-category/christmas-party-catering-set/ 之下（已上線）'),
  'PRD':   ('16 個聖誕套餐產品頁', '/product/{人數}pax-christmas-set-{系列}/（11-29 檢查：16 頁全部上線、可收錄）'),
  'ADD':   ('聖誕神秘單品分類＋聖誕樹芝士火腿拼盤（11-29 新增）', '建議網址：/product-category/christmas-party-catering-set/christmas-add-ons/ 及 /product/christmas-tree-cold-cut-cheese-platter/'),
@@ -49,13 +52,19 @@ add('PRD', '產品字', ['牛翼板肉', '美國牛翼板肉', '座布團', '羽
 add('SER', '主要', ['牛翼板肉聖誕套餐', '聖誕燒雞套餐', '大型聖誕派對到會'], use='三個子分類各自的 H1／Title（牛翼板肉／原隻黃油雞／開箱雙寶）')
 add('LP', '長尾', ['聖誕到會2人', '聖誕二人餐外賣', '一人聖誕餐'], use='按人數篩選區（4 人、6 人等連去對應產品頁）')
 add('LP', '長尾', ['聖誕外賣到會', '聖誕餐到會', '聖誕到會外賣', '聖誕套餐到會', '聖誕party到會', 'christmas到會', 'christmasparty到會', 'xmas到會', '到會聖誕', '聖誕小食到會', '聖誕美食到會', '聖誕食物到會', '聖誕到會餐盒', '聖誕便當到會', '聖誕外賣下午茶', '聖誕海鮮到會', '聖誕套餐 2026'], use='頁頂內容／產品描述／FAQ 自然出現')
-add('LP', '長尾', ['聖誕火雞到會', '聖誕到會火雞', '聖誕火雞套餐', '火雞到會', '火雞訂購', '訂火雞', '火雞餐', '聖誕大餐外賣', '聖誕大餐外送', '聖誕素食餐'], use='只在有真實產品時使用（例如有火雞套餐才寫火雞字）')
+add('LP', '長尾', ['聖誕大餐外賣', '聖誕大餐外送', '聖誕素食餐'], use='頁頂內容／FAQ')
+# 12-05：火雞訂購字由 LP 移去 B5（Kitchen AO 冇賣火雞，LP 無法真實回應；B5 以酒店火雞清單承接）
 add('LP-EN', '主要', ['christmas catering hong kong'], lang='EN', use='EN H1／Title')
 add('LP-EN', '次要', ['christmas catering', 'xmas catering', 'xmas party catering', 'xmas lunch'], lang='EN', use='EN 頁頂內容／Meta')
 add('LP-EN', '長尾', ['turkey hk', 'roast turkey hong kong', 'turkey catering hong kong', 'order turkey online', 'christmas bbq menu'], lang='EN', use='EN 產品名／FAQ')
 # ---------- 舊 Blog 1 已併入 Landing page（301）----------
 add('LP', '次要', ['聖誕節到會', '聖誕到會推介', '聖誕到會餐單'], use='H2「聖誕到會推介：按場合揀套餐」／套餐餐單（由舊 Blog 1 併入）')
-add('B2', '長尾', ['聖誕到會酒店', '酒店聖誕到會', '聖誕酒店到會', '酒店聖誕外賣', '聖誕酒店外賣', '聖誕外賣酒店', '酒店火雞'], use='H2「香港人聖誕餐的 5 個場景」酒店一節（只寫類別，不寫酒店名）')
+# ---------- B5 酒店到會（12-05 新增；Excel「Blog KW 重整」B5＋GKP row 2608-2633）----------
+add('B5', '主要', ['酒店到會'], use='Title／H1／首段 100 字內（Title 以「酒店到會」開頭，唔好以「到會推介」開頭，避免同 REC 到會推介頁互搶）')
+add('B5', '次要', ['聖誕火雞訂購', '酒店聖誕到會', '聖誕到會酒店', '聖誕酒店到會'], use='H2「聖誕火雞訂購：6 間酒店原隻火雞」／H2「聖誕酒店到會：4 間派對套餐」／Meta')
+add('B5', '長尾', ['酒店到會推介'], use='開場第二段及比較表標題各一次（不放 Title 開頭）')
+add('B5', '長尾', ['聖誕火雞外賣', '聖誕火雞套餐', '酒店火雞', '酒店聖誕套餐', '酒店聖誕外賣', '聖誕酒店外賣', '聖誕外賣酒店', '火雞訂購', '訂火雞', '聖誕火雞到會', '聖誕到會火雞', '火雞到會', '火雞餐'], use='比較表欄名／H3／FAQ（由 LP 及 B2 移入）')
+add('B5', '酒店字', ['港島香格里拉聖誕', '帝苑酒店聖誕', 'hotelicon聖誕', 'rosewood聖誕', '文華東方火雞', '文華東方酒店火雞', '君悅聖誕', '君悅酒店聖誕', '君悅酒店火雞', 'ritzcarlton聖誕', '黃金海岸酒店聖誕', '海洋公園酒店聖誕'], use='各酒店 H3（酒店全名＋聖誕／火雞）；未有介紹的酒店（君悅、Ritz-Carlton、黃金海岸、海洋公園）唔好硬塞')
 # ---------- Blog 2（新文章：資訊型）----------
 add('B2', '次要', ['聖誕前菜', '聖誕派對前菜'], use='H2「聖誕前菜及小食」＋Kitchen AO 餐牌「聖誕前菜」分類（11-17 新增；GKP 未有數字，下次查詢）')
 add('B2', '長尾', ['partyroom聖誕食物', 'party room聖誕到會', 'party room到會', '聖誕派對場地食物', '學校聖誕派對食物', '教會聖誕聯歡食物', '戶外聖誕派對食物', '聖誕船河食物'], use='H2「不同場地的聖誕派對到會安排」（Party Room、辦公室、家中、學校教會機構、會所天台戶外、船河）；GKP 未有數字，下次查詢')
@@ -207,6 +216,27 @@ B2 = card('B2', '資訊型＋搵食工具｜新文章｜11 月中前上線', [
   '「聖誕派對食物」（12 月 1,300，競爭低）及約 70 個派對食物字由 Landing page 及舊 Blog 1 移到這篇，成為搵食工具的食物清單。「聖誕蛋糕」（12 月 14,800）只放在聖誕甜品一節，Kitchen AO 沒有售賣聖誕蛋糕，不宜作主攻。',
   '對手品牌字（快餐、連鎖店）只寫類別，不寫品牌名、不放連結。'],
   ['→ 聖誕 Landing page', '→ 單點小食', '→ 甜品', '→ 公司到會'])
+B5 = card('B5', '比較清單（交易前）｜新文章｜12-10 前上線', [
+  ('H1', '酒店到會 2026：10 間酒店聖誕火雞訂購及派對套餐比較（附價錢、截單及送貨）'),
+  ('SEO Title', '酒店到會 2026｜10 間酒店聖誕火雞訂購・外賣套餐比較｜Kitchen AO'),
+  ('Meta Description', '2026 酒店到會及聖誕火雞訂購比較：10 間香港酒店聖誕火雞及派對套餐，一表看清人數、每位價錢、早鳥截單、送貨或自取，另附不用自取的聖誕到會選擇。'),
+  ('Focus Keyword', '<mark>酒店到會</mark>（副：聖誕火雞訂購、酒店聖誕到會、酒店到會推介）'),
+  ('網址', '<code>/blog/hotel-christmas-turkey-hong-kong/</code>（不帶年份，每年更新）')], [
+  '答案框：2026 酒店聖誕火雞及派對套餐重點（最平每位、最遲截單、可送貨的酒店）',
+  '10 間酒店比較表（可篩選：派對套餐／原隻火雞、送貨／自取）：人數、原價、優惠價、每位約、截單、取貨',
+  'H2 聖誕酒店到會：4 間派對套餐（港島香格里拉、九龍東帝苑、萬麗海景、唯港薈）',
+  'CTA1：唔想自取？原隻黃油雞套餐全港送貨（連去聖誕金雞獻禮系列）',
+  'H2 聖誕火雞訂購：6 間酒店原隻火雞（四季、瑰麗、文華東方、The Mira、富豪、朗廷）',
+  'H2 點揀酒店火雞：份量（每人約 1 磅，連去 B2）、送貨 vs 自取、翻熱方法、截單日',
+  'CTA2：火雞以外的配菜及主菜（寶藏箱牛肉、聖誕樹拼盤、龍蝦煲仔飯）',
+  'FAQ（FAQPage schema）：要提早幾耐訂、邊間可送貨、火雞夠幾多人食、點翻熱、配甚麼菜'], [
+  'GKP：「酒店到會」平均 110（2025 年 11 月 260、12 月 90）；「聖誕火雞訂購」11 月 590、12 月 10；但「火雞訂購」12 月 880、「火雞到會」12 月 720、「訂火雞」12 月 320。B5 全部字 12 月合計約 2,700，12 月中前上線仍有效，亦為 2027 年累積排名；明年 10 月更新內容。',
+  '分工：B5 負責「酒店」及「火雞訂購」交易前比較字；B2 負責「火雞」「聖誕火雞」資訊字；LP 負責「聖誕到會」「聖誕外賣」「聖誕套餐」。B5 唔好單獨用「聖誕到會推介」「聖誕外賣」「到會推介」作 Title／H1。',
+  '「酒店到會推介」包含 REC 頁主攻字「到會推介」（2,400）：B5 Title 以「酒店到會」開頭，內文「酒店到會推介」只出現 1 至 2 次，並連去 REC 頁，避免互搶。',
+  '酒店相片唔好直接盜用或熱連結（版權）；用自家菜式相、免費圖或純文字卡。外連酒店訂購頁加 rel="nofollow noopener"。',
+  '價錢、早鳥及截單日期（例如唯港薈 12/9、文華東方 12/10）會過期：頁頂寫「資料更新日期」，過期項目標示「已截單」。',
+  '編號跟 Excel「Blog KW 重整」：B3＝聖誕禮物推薦、B4＝交換禮物、B5＝酒店到會。'],
+  ['← B2（想訂酒店火雞）', '→ B2（火雞份量）', '→ 聖誕金雞獻禮系列', '→ 聖誕寶藏箱系列', '→ 聖誕樹芝士火腿拼盤', '→ LP', '→ REC 到會推介'])
 ADD_C = card('ADD', '交易型｜加配單品＋分類｜11-29 新增', [
   ('Focus Keyword', '分類：<mark>聖誕小食到會</mark>；產品：<mark>芝士拼盤</mark>'),
   ('SEO Title', '分類：聖誕小食到會｜聖誕神秘單品及派對加配｜Kitchen AO；產品：聖誕樹芝士火腿拼盤｜聖誕小食・芝士拼盤加配｜Kitchen AO'),
@@ -259,7 +289,7 @@ OLDC = f'''<div class="pc" id="OLD" data-pg="OLD"><div class="ph"><b>OLD</b><spa
 <li><b>現況</b>：這篇現時為「聖誕到會」排名（GSC 265 曝光、第 16.7 名），301 後排名及連結價值交給 Landing page。</li>
 <li><b>Rank Math › Redirections</b>：Source <code>blog/christmas-catering-hong-kong</code>（Exact）→ Destination Landing page 網址 → 301 Permanent Move。</li>
 <li><b>時間</b>：Landing page 上線當日才做；之前不要轉址，舊文章繼續保留排名。轉址後到 GSC 用「網址審查」提交 Landing page。</li>
-<li>它的關鍵字（聖誕節到會、聖誕到會推介、聖誕到會餐單）已移到 Landing page；酒店聖誕到會比較字移到 Blog 2。</li></ul></div>
+<li>它的關鍵字（聖誕節到會、聖誕到會推介、聖誕到會餐單）已移到 Landing page；酒店聖誕到會比較字（12-05）由 Blog 2 再移到 Blog 5。</li></ul></div>
 '''
 XC = f'''<div class="pc" id="X" data-pg="X"><div class="ph"><b>X</b><span class="st">不放</span><a class="anc" href="#X" title="複製這頁的連結">🔗</a></div>
 <h3>不放：對手品牌字及無關字</h3>{num('X')}<ul class="iss"><li>對手品牌字（快餐及連鎖店聖誕套餐）搜尋量大多只有每月 10 至 170，而且會幫對手做 SEO。</li><li>canapes 已分配給商務活動頁；感恩節、聖誕 event 和聖誕到會無關。</li></ul>{kwli('X', None, 6)}<button class="more" data-pg="X">查看全部 ↓</button></div>'''
@@ -295,8 +325,8 @@ page = f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <p>資料：Google Keyword Planner 香港（2025-10 至 2026-09，10-27 及 10-31 匯出）、Semrush HK（10-23）、GSC（10-08）｜2026-11-29 更新（LP、16 個產品頁及系列分類已上線，按 live 網址更新）</p></header>
 <div class="wrap">
 {DSEC(from_index("聖誕節"), "架構圖（聖誕節）", "11-29 更新：Landing page 最後用場景頁 /catering/christmas/（中英已上線）；聖誕套餐分類 /product-category/christmas-party-catering-set/ 及三個系列子分類、16 個產品頁全部已上線。舊 Blog 仍未 301。")}
-<div class="rule"><b>分工（10-31 更新）：</b>只有兩頁。<b>聖誕到會 Landing page</b>負責所有訂購及揀套餐字（聖誕到會、聖誕大餐、聖誕節到會、聖誕到會推介、聖誕外賣、聖誕套餐、聖誕大餐到會），11 月 10 日前上線；<b>Blog 2（新文章＋搵食工具）</b>負責資訊字（聖誕小食、聖誕餐、聖誕派對食物、火雞、聖誕甜品），11 月中前上線，再連去 Landing page。舊 Blog「聖誕到會」在 Landing page 上線當日 301 轉到 Landing page。英文聖誕字全部交給英文 Landing page。對手品牌字不做。<br><b>產品頁（11-15 新增）：</b>LP 之下分三個系列子分類，再到 16 個產品頁。產品頁只做「人數＋聖誕到會／聖誕套餐」長尾字及產品字（牛翼板肉、南乳燒雞等），全部連回 LP。<br><b>連結：</b>每張卡右上角 🔗 可複製該頁的獨立網址（例如 <code>xmas-kw.html#B2</code>），打開後會自動跳到該頁及篩選關鍵字。</div>
-<h2>頁面分配</h2><div class="grid1">{LP}{PRD_C}{ADD_C}{B2}{LPEN}</div>
+<div class="rule"><b>分工（10-31 更新）：</b>只有兩頁。<b>聖誕到會 Landing page</b>負責所有訂購及揀套餐字（聖誕到會、聖誕大餐、聖誕節到會、聖誕到會推介、聖誕外賣、聖誕套餐、聖誕大餐到會），11 月 10 日前上線；<b>Blog 5（12-05 新增）</b>負責酒店到會及火雞訂購比較字（由 LP 及 B2 移入）；<b>Blog 2（新文章＋搵食工具）</b>負責資訊字（聖誕小食、聖誕餐、聖誕派對食物、火雞、聖誕甜品），11 月中前上線，再連去 Landing page。舊 Blog「聖誕到會」在 Landing page 上線當日 301 轉到 Landing page。英文聖誕字全部交給英文 Landing page。對手品牌字不做。<br><b>產品頁（11-15 新增）：</b>LP 之下分三個系列子分類，再到 16 個產品頁。產品頁只做「人數＋聖誕到會／聖誕套餐」長尾字及產品字（牛翼板肉、南乳燒雞等），全部連回 LP。<br><b>連結：</b>每張卡右上角 🔗 可複製該頁的獨立網址（例如 <code>xmas-kw.html#B2</code>），打開後會自動跳到該頁及篩選關鍵字。</div>
+<h2>頁面分配</h2><div class="grid1">{LP}{PRD_C}{ADD_C}{B2}{B5}{LPEN}</div>
 <div class="grid">{SERC}</div>
 {PTAB}
 {PAXTAB}

@@ -134,8 +134,9 @@ D['聖誕節'] = dict(dir='LR', nodes=[
  N('H', '首頁', '/'),
  N('LP', 'LP｜聖誕到會 Landing page（已上線）', '/catering/christmas/'),
  N('CAT', '聖誕派對到會套餐（商品分類）', '/product-category/christmas-party-catering-set/'),
- N('BL', '舊 Blog：聖誕到會（⚠ 仍上線，未 301）', '/blog/christmas-catering-hong-kong/', 'bad'),
- N('B2', 'B2｜香港人聖誕餐吃甚麼？聖誕小食＋搵食工具（新文章）<br/>建議網址 /blog/christmas-food-hong-kong/', '', 'new'),
+ N('BL', '舊 Blog：聖誕到會（12-04 已 301）', '/blog/christmas-catering-hong-kong/', 'old'),
+ N('B2', 'B2｜香港人聖誕餐點準備？聖誕小食及派對食物推介（12-04 已上線）', '/blog/christmas-food-hong-kong/'),
+ N('B5', 'B5｜酒店到會 2026：10 間酒店聖誕火雞訂購及派對套餐比較（計劃中）<br/>建議網址 /blog/hotel-christmas-turkey-hong-kong/', '', 'new'),
  N('EN', 'LP-EN｜英文聖誕 Landing page（已上線）', '/en/catering/christmas/'),
  N('C2', '人數選餐', '/product-category/party-set-by-people/'), N('C3', '美食派對 Gourmet', '/product-category/party/foot-party/'),
  N('C4', '派對用品', '/product-category/party-supplies/'),
@@ -148,7 +149,7 @@ D['聖誕節'] = dict(dir='LR', nodes=[
  N('SD', '系列分類｜聖誕神秘單品（11-29 新增）<br/>聖誕樹芝士火腿拼盤 Focus：芝士拼盤', '/product-category/christmas-party-catering-set/christmas-add-ons/', 'new'),
  N('PP', '16 個產品頁（已上線）<br/>Focus：聖誕到會／聖誕套餐＋人數', '/product/{人數}pax-christmas-set-{系列}/'),
 ], edges=['H -- 首頁 banner --> LP', 'LP --> SA & SB & SC', 'LP --> CAT', 'CAT --> SA & SB & SC & SD', 'LP -. "聖誕樹區：加配" .-> SD', 'B2 -. "聖誕小食推介" .-> SD', 'LP -. "立即配搭菜式" .-> PP', 'SA & SB & SC --> PP', 'PP -. "CTA：查看全部聖誕到會套餐" .-> LP', 'PP -. "12 人以上：公司聖誕派對" .-> V1', 'PP -. "送貨安排" .-> DL', 'LP --> C2 & C3 & C4', 'LP -. "CTA：公司聖誕派對" .-> V1', 'LP -. "CTA：平安夜送貨安排" .-> DL',
- 'LP -. "CTA：大型活動報價" .-> Q', 'BL == 301 ==> LP', 'B2 -. "搵食工具：產品連結" .-> S1 & S2', 'B2 -. "CTA：聖誕到會套餐" .-> LP', 'B2 -. "公司聖誕派對" .-> V1', 'LP <-. 中英版本 .-> EN', 'EN -. "CTA：Office Christmas party" .-> VE'])
+ 'LP -. "CTA：大型活動報價" .-> Q', 'BL == 301 ==> LP', 'B2 -. "搵食工具：產品連結" .-> S1 & S2', 'B2 -. "CTA：聖誕到會套餐" .-> LP', 'B2 -. "公司聖誕派對" .-> V1', 'B2 <-. "想訂酒店火雞／火雞夠幾多人食" .-> B5', 'B5 -. "CTA1：原隻黃油雞" .-> SB', 'B5 -. "CTA2：寶藏箱牛肉" .-> SA', 'B5 -. "配菜：聖誕樹拼盤" .-> SD', 'B5 -. "CTA：聖誕到會套餐" .-> LP', 'LP <-. 中英版本 .-> EN', 'EN -. "CTA：Office Christmas party" .-> VE'])
 
 # ---------- 野餐 ----------
 D['野餐'] = dict(dir='LR', nodes=[
@@ -193,8 +194,9 @@ PRI = [
  ('P0', '/en/ 全站共用中文字眼', '技術', '「描述」「已售完」、側欄分類名', 'TranslatePress 改一次全站生效，約 10 分鐘', '11/7', '未開始', ''),
  ('P1', '聖誕到會 Landing page（中＋英）', 'Landing', '聖誕到會 602 #35；聖誕到會 2026 357 #36；聖誕到會套餐 232 #43', '季節 deadline，搜尋 11 月中開始升，12 月見頂', '11/10', '已上線（11/19）', 'xmas-kw.html'),
  ('P1', '聖誕 16 個產品頁＋三個系列分類', '交易頁', '聖誕到會＋人數（6 人至 100 人）、聖誕套餐＋人數', '產品頁負責人數長尾，全部連回 LP', '11/25', '已上線（11-29 檢查）', 'xmas-kw.html#prd-map'),
- ('P1', '舊 Blog 聖誕到會 → 301 去 LP', '技術', '舊文 1,275 曝光 #22', 'LP 已上線，舊文仍 200（Title 寫 2025），同 LP 搶字，要即做', '即時', '⚠ 未做', 'xmas-kw.html'),
- ('P1', 'B2 聖誕小食 Blog（香港人聖誕餐吃甚麼）', 'Blog', '聖誕小食、聖誕派對食物、聖誕餐（GKP）', '要 2 至 3 星期被收錄，12 月前要上', '11/17', '下一步（已逾期）', 'xmas-kw.html'),
+ ('P1', '舊 Blog 聖誕到會 → 301 去 LP', '技術', '舊文 1,275 曝光 #22', '中文 Rank Math 301；英文 WPCode 301 去英文 LP', '即時', '已做（12/4）', 'xmas-kw.html'),
+ ('P1', 'B2 聖誕小食 Blog（香港人聖誕餐點準備）', 'Blog', '聖誕小食、聖誕派對食物、聖誕餐（GKP）', '已上線，待 Rank Math 欄位、產品頁回連及 GSC 索引', '11/17', '已上線（12/4）', 'xmas-kw.html#B2'),
+ ('P1', 'B5 酒店到會 Blog（10 間酒店聖誕火雞）', 'Blog', '酒店到會 110、聖誕火雞訂購 70、火雞訂購 12 月 880、火雞到會 12 月 720', '火雞訂購字 12 月仍高，12 月中前上線；同時為 2027 年累積排名', '12/10', '大綱待確認', 'xmas-kw.html#B5'),
  ('P1', 'NB1 Annual Dinner 籌備全攻略', 'Blog', 'company annual dinner planning hk 256 #80；annual dinner 遊戲、抽獎禮物等約 1,000 搜尋量', '年會旺季前上線，連去公司到會', '11/24', '未開始', 'core-pages-kw.html#NB1'),
  ('P2', '派對到會套餐分類', '核心錢頁', '到會套餐 1,731 #9；派對到會 1,625 #26；party 到會 1,042 #20', '「到會套餐」已在第一頁，小改即可多拿點擊（Quick win）', '11 月', '已分配 KW', 'core-pages-kw.html#PARTY'),
  ('P2', '到會推介（中＋英）', '核心頁', '到會推介 537 #31；到會邊間好討論區 51 #12', '同首頁搶「到會公司」「公司到會」，改寫後分清角色', '12 月', '要改寫', 'core-pages-kw.html#REC'),
