@@ -31,15 +31,15 @@ LINE=['Kitchen AO 是專注到會及活動餐飲的團隊，已為超過 500 間
       '公司聖誕派對亦可安排服務生、飲品及 Cocktail 服務，並提供正式報價及收據。']
 def vs(h,i):
     t=TIER[HT[h['k']]]; sh=SHORT[h['k']]
-    if h['deliv']=='只限自取': why=f'{sh}的{"套餐" if h["t"]=="set" else "火雞"}只限自取；如派對在家中或辦公室舉行，可考慮由專業到會團隊按人數配好整套聖誕菜單，熱食保溫送到。'
-    elif h['deliv']=='可送貨': why=f'{sh}可以送貨；如同時需要前菜、主食及甜品，或是公司活動要安排擺枱及服務人員，可考慮交由專業到會團隊一站式處理。'
-    else: why=f'{sh}的外送安排須向酒店查詢；如想一次過確定送貨時間及整套菜單，可考慮專業到會團隊。'
+    if h['deliv']=='只限自取': why=f'{sh}的{"套餐" if h["t"]=="set" else "火雞"}只限自取；如派對在家中或辦公室舉行，可考慮 Kitchen AO 聖誕到會，按人數配好整套聖誕菜單，熱食保溫送到。'
+    elif h['deliv']=='可送貨': why=f'{sh}可以送貨；如同時需要前菜、主食及甜品，或是公司活動要安排擺枱及服務人員，可考慮交由 Kitchen AO 聖誕到會一站式處理。'
+    else: why=f'{sh}的外送安排須向酒店查詢；如想一次過確定送貨時間及整套菜單，可考慮 Kitchen AO 聖誕到會。'
     imgs=[t[3],'20_26xmas-chicken-2-768x768.jpg','20_26xmas-beef-box-768x768.jpg','20_26xmas-bowl-jai-600x600.jpg']
     fd=''.join(f'<img src="{UP}2026/11/{im}" alt="Kitchen AO 聖誕到會套餐" loading="lazy" style="animation-delay:{k*3}s">' for k,im in enumerate(imgs))
     rows=[('人數',f'{h["pax"]} 人',t[0]),('價錢',money(h['price']),f'HK${t[1]:,}'),('內容','派對套餐' if h['t']=='set' else '原隻火雞','原隻黃油雞配前菜、沙律、主食及甜品'),('取貨',GET[h['deliv']],'熱食保溫送到（12 月 12 日至 27 日）')]
     tb=''.join(f'<tr><th>{a}</th><td>{b}</td><td>{c}</td></tr>' for a,b,c in rows)
     return (f'<div class="b3c"><div class="fd">{fd}<span class="dt"><i></i><i></i><i></i><i></i></span></div><div class="tx">'
-      f'<p class="kk">{sh.upper() if sh.isascii() else sh} VS KITCHEN AO</p><p class="hh">{sh}與專業到會怎樣選？</p>'
+      f'<p class="kk">聖誕到會比較</p><p class="hh">{sh}還是 Kitchen AO 聖誕到會？</p>'
       f'<table class="cmp"><thead><tr><th></th><td>{sh}</td><td>Kitchen AO</td></tr></thead><tbody>{tb}</tbody></table>'
       f'<p class="why">{why}{LINE[i%3]}</p>'
       f'<div class="bt"><a class="cta" href="{U}/product/{t[2]}-christmas-set-golden-roast-chicken/" {IN}>查看 {t[0]}聖誕套餐 ›</a><a class="gh" href="{U}/catering-quote-enquiry/" {IN}>活動到會查詢</a></div></div></div>')
@@ -47,27 +47,81 @@ _hotel=hotel
 _cnt=[0]
 def hotel(h):
     i=_cnt[0]; _cnt[0]+=1
-    return _hotel(h).replace('</article></div>','</article></div>'+vs(h,i),1) if False else _hotel(h)+vs(h,i)
+    if h['k'] in ('fs','lh','icon','mo'):
+        return _hotel(h)+vs(h,i)
+    T={'isl':'外送須查詢？8–10 人聖誕到會 HK$2,788，熱食送到',
+       'rgke':'整套聖誕菜單一次配好，8–10 人 HK$2,788 起',
+       'ren':'只限自取？Kitchen AO 聖誕到會直接送到家中',
+       'rw':'想連前菜及甜品一併處理？8–10 人整套菜單 HK$2,788',
+       'mira':'平安夜要自取？Kitchen AO 聖誕到會 12 月 12 至 27 日送貨',
+       'regal':'同樣 HK$1,688，5–6 人整套聖誕菜單熱食送到'}
+    D=[('20_26xmas-chicken-2-768x768.jpg','燒南乳香慢煮原隻黃油雞'),('20_26xmas-beef-box-768x768.jpg','寶箱煙燻慢煮美國牛翼板肉'),('20_26xmas-bowl-jai-600x600.jpg','雙重龍蝦三重芝士煲仔鍋飯'),('20_26xmas-korea-rice-768x768.jpg','玫瑰醬泡菜海蝦意大利飯'),('20_26xmas-prawn-salad-768x768.jpg','紅寶神石榴煙火雞胸蜜桃沙律')]
+    th=''.join(f'<a href="{U}/catering/christmas/#ao-dish-details" {IN}><img src="{UP}2026/11/{im}" alt="{n}" loading="lazy"><span>{n}</span></a>' for im,n in D)
+    return _hotel(h)+(f'<div class="b3oa"><div class="tx"><p class="kk">KITCHEN AO · 聖誕到會</p><p class="hh">{T[h["k"]]}</p></div>'
+      f'<a class="cta" href="{U}/catering/christmas/" {IN}>查看聖誕到會套餐 ›</a><div class="sl">{th}</div></div>')
 G2='#C8A24A'
-VSCSS=('<style>.b2x .b3c{display:grid;grid-template-columns:34% 1fr;gap:0;margin:16px 0 34px;background:linear-gradient(135deg,#561412,#3A0E0C);border-radius:14px;overflow:hidden;border:1px solid '+G2+';color:#F4EBDD;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;container-type:inline-size}'
+VSCSS=('<style>.b2x .b3oa{display:grid;grid-template-columns:1fr auto;gap:14px 18px;align-items:center;margin:4px 0 34px;padding:18px 18px 20px;background:#FBF7EE;border-top:1px solid #C8A24A;border-bottom:1px solid #C8A24A;font-family:-apple-system,\"PingFang HK\",\"Microsoft JhengHei\",sans-serif}.b2x .b3oa p{margin:0!important}.b2x .b3oa a{text-decoration:none!important}.b2x .b3oa .kk{font-size:11px!important;letter-spacing:.24em;color:#C8A24A;font-weight:800;line-height:1.4!important}.b2x .b3oa .hh{font:900 18px/1.4 \"Songti TC\",\"Noto Serif TC\",serif!important;color:#2b2420;margin-top:4px!important}.b2x .b3oa .cta{display:inline-block;background:#1A1A1A;color:#F7CE46!important;font-weight:800;font-size:14px;padding:11px 20px;border-radius:30px;white-space:nowrap}.b2x .b3oa .sl{grid-column:1/-1;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.b2x .b3oa .sl::-webkit-scrollbar{display:none}.b2x .b3oa .sl a{flex:0 0 112px;scroll-snap-align:start;text-align:center;color:#3f3a33!important;font-size:12.5px;line-height:1.35}.b2x .b3oa .sl img{width:96px!important;height:96px!important;object-fit:cover;border-radius:50%!important;display:block;margin:0 auto 8px!important;border:2px solid #fff;box-shadow:0 0 0 1px #C8A24A}@media(max-width:640px){.b2x .b3oa{grid-template-columns:1fr}.b2x .b3oa .cta{order:4;text-align:center}.b2x .b3oa .sl{order:3}}.b2x .b3c{display:grid;grid-template-columns:34% 1fr;gap:0;margin:16px 0 34px;background:#FFFBF2;border-radius:14px;overflow:hidden;border:1px solid #E8D9B2;box-shadow:0 4px 18px rgba(120,90,30,.08);color:#3f3a33;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;container-type:inline-size}'
  '.b2x .b3c p{margin:0!important}.b2x .b3c a{text-decoration:none!important}'
- '.b2x .b3c .fd{position:relative;align-self:start;aspect-ratio:1/1;margin:18px 0 18px 18px;border-radius:10px;overflow:hidden;background:#2a1a14}'
+ '.b2x .b3c .fd{position:relative;align-self:start;aspect-ratio:1/1;margin:18px 0 18px 18px;border-radius:10px;overflow:hidden;background:#f1e8d6}'
  '.b2x .b3c .fd img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;margin:0!important;border-radius:0!important;box-shadow:none!important;opacity:0;animation:b3f 12s infinite}'
  '@keyframes b3f{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}'
  '.b2x .b3c .dt{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px}.b2x .b3c .dt i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}'
  '.b2x .b3c .tx{padding:18px 20px 20px}'
- '.b2x .b3c .kk{font-size:11px!important;letter-spacing:.22em;color:'+G2+';font-weight:800;line-height:1.4!important}'
- '.b2x .b3c .hh{font:900 19px/1.35 -apple-system,"PingFang HK","Microsoft JhengHei",sans-serif!important;color:#fff;margin-top:4px!important}'
+ '.b2x .b3c .kk{font-size:11px!important;letter-spacing:.22em;color:#9A7B2E;font-weight:800;line-height:1.4!important}'
+ '.b2x .b3c .hh{font:900 19px/1.35 -apple-system,"PingFang HK","Microsoft JhengHei",sans-serif!important;color:#1A1A1A;margin-top:4px!important}'
  '.b2x .b3c .cmp{width:100%;border-collapse:collapse;margin:12px 0 10px!important;font-size:13.5px!important;line-height:1.5;background:none!important;border:0!important}'
- '.b2x .b3c .cmp th,.b2x .b3c .cmp td{border:0!important;border-bottom:1px solid rgba(200,162,74,.28)!important;padding:7px 8px!important;text-align:left;vertical-align:top;background:none!important;color:#F4EBDD}'
- '.b2x .b3c .cmp tr>th:first-child{color:'+G2+';font-weight:700;width:3.4em;white-space:nowrap;padding-left:0!important}'
- '.b2x .b3c .cmp thead,.b2x .b3c .cmp tr,.b2x .b3c .cmp thead th,.b2x .b3c .cmp thead td{background:none!important;background-color:transparent!important}.b2x .b3c .cmp thead td{font-weight:800;color:#fff!important;font-size:13px}.b2x .b3c .cmp thead td:last-child,.b2x .b3c .cmp tbody td:last-child{color:#F7CE46;font-weight:700}'
- '.b2x .b3c .why{font-size:14px!important;line-height:1.75!important;color:#F4EBDD}'
+ '.b2x .b3c .cmp th,.b2x .b3c .cmp td{border:0!important;border-bottom:1px solid #EFE3C6!important;padding:8px 10px!important;text-align:left;vertical-align:top;background:none!important;color:#3f3a33}'
+ '.b2x .b3c .cmp tr>th:first-child{color:#9A7B2E;font-weight:700;width:3.4em;white-space:nowrap;padding-left:0!important}'
+ '.b2x .b3c .cmp thead,.b2x .b3c .cmp tr,.b2x .b3c .cmp thead th,.b2x .b3c .cmp thead td{background:none!important;background-color:transparent!important}.b2x .b3c .cmp thead td{font-weight:800;color:#1A1A1A!important;font-size:13px}.b2x .b3c .cmp thead td:last-child,.b2x .b3c .cmp tbody td:last-child{background:#FBEFCF!important;color:#5A3E0E!important;font-weight:700}.b2x .b3c .cmp thead td:last-child{border-radius:8px 8px 0 0}'
+ '.b2x .b3c .why{font-size:14px!important;line-height:1.75!important;color:#5c544a}'
  '.b2x .b3c .bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}'
- '.b2x .b3c .cta{display:inline-block;background:linear-gradient(180deg,#F3DB93,#C99A3A);color:#3A0E0C!important;font-weight:800;font-size:14px;padding:10px 18px;border-radius:30px}'
- '.b2x .b3c .gh{display:inline-block;border:1px solid '+G2+';color:#F4EBDD!important;font-weight:700;font-size:14px;padding:9px 16px;border-radius:30px}'
+ '.b2x .b3c .cta{display:inline-block;background:#1A1A1A;color:#F7CE46!important;font-weight:800;font-size:14px;padding:10px 18px;border-radius:30px}'
+ '.b2x .b3c .gh{display:inline-block;border:1px solid #1A1A1A;color:#1A1A1A!important;background:#fff;font-weight:700;font-size:14px;padding:9px 16px;border-radius:30px}'
  '@media(max-width:640px){.b2x .b3c{grid-template-columns:1fr}.b2x .b3c .fd{margin:14px 14px 0;width:auto}.b2x .b3c .tx{padding:14px 14px 18px}.b2x .b3c .cmp{font-size:12.5px!important}.b2x .b3c .cmp th,.b2x .b3c .cmp td{padding:6px 5px!important}.b2x .b3c .bt a{flex:1 1 auto;text-align:center}}'
  '</style>')
+
+
+# ---- 首頁式聖誕套餐區（3 套餐＋聖誕樹拼盤）----
+PU=U+'/product/'
+XS=[('2026-XMAS-IG-11-768x960.jpg','聖誕寶藏箱','煙燻慢煮美國牛翼板肉盛宴','5-40 人．全港限量 100 個','以復古寶箱原箱送上',
+     [('5–6','5-6pax-christmas-set-treasure-box-beef','1,928'),('8–10','8-10pax-christmas-set-treasure-box-beef','3,028'),('12–16','12-16pax-christmas-set-treasure-box-beef','4,588'),('18–22','18-22pax-christmas-set-treasure-box-beef','5,888'),('26–30','26-30pax-christmas-set-treasure-box-beef','7,888'),('35–40','35-40pax-christmas-set-treasure-box-beef','9,888')],'立即配搭菜式','人'),
+    ('2026-XMAS-IG-10-768x960.jpg','聖誕金雞獻禮','燒南乳香慢煮原隻黃油雞','5-40 人．全港限量 100 個','以專屬木箱原盒送上',
+     [('5–6','5-6pax-christmas-set-golden-roast-chicken','1,688'),('8–10','8-10pax-christmas-set-golden-roast-chicken','2,788'),('12–16','12-16pax-christmas-set-golden-roast-chicken','4,248'),('18–22','18-22pax-christmas-set-golden-roast-chicken','5,588'),('26–30','26-30pax-christmas-set-golden-roast-chicken','7,388'),('35–40','35-40pax-christmas-set-golden-roast-chicken','9,288')],'立即配搭菜式','人'),
+    ('2026-XMAS-IG-16-768x960.jpg','聖誕開箱雙寶','燒南乳香慢煮原隻黃油雞 × 煙燻慢煮美國牛翼板肉','48-100 人．年尾大型派對首選','兩大主菜同場，以寶箱及專屬木箱送上',
+     [('48–54','48-54pax-christmas-set-twin-treasures-chicken-beef','12,418'),('63–68','63-68pax-christmas-set-twin-treasures-chicken-beef','15,368'),('78–85','78-85pax-christmas-set-twin-treasures-chicken-beef','19,548'),('90–100','90-100pax-christmas-set-twin-treasures-chicken-beef','22,888')],'立即配搭菜式','人'),
+    ('IMG_3545-600x600.jpg','聖誕樹芝士火腿拼盤','Coppa・Salame・Pepperoni','聖誕神秘單品．所有聖誕套餐均可加配','三款火腿配迷你水牛芝士、生果及橄欖，砌成立體聖誕樹',
+     [('M','christmas-tree-cold-cut-cheese-platter','1,188'),('L','christmas-tree-cold-cut-cheese-platter','1,888'),('XL','christmas-tree-cold-cut-cheese-platter','4,288')],'立即加配','')]
+def xrow(im,nm,sub,tag,desc,tiers,cta,unit):
+    z0,s0,p0=tiers[0]; ad=' ad' if unit=='' else ''
+    btn=''.join(f'<button type="button" class="xt{" on" if i==0 else ""}" data-u="{PU}{sl}/" data-p="{pr}" data-z="{z}">{z}{(" "+unit) if unit else ""}</button>' for i,(z,sl,pr) in enumerate(tiers))
+    return (f'<div class="se{ad}"><a class="ph" href="{PU}{s0}/" {IN}><img src="{UP}2026/11/{im}" alt="{nm}．{sub}" loading="lazy"><span class="px"><b>{z0}</b><i>{"pax" if unit else "size"}</i></span></a>'
+            f'<div><span class="tag">{tag}</span><b>{nm}．<i>{sub}</i></b><p>{desc}</p><div class="pr">HK$<em>{p0}</em></div>'
+            f'<div class="sz n{len(tiers) if len(tiers)!=4 else 4}">{btn}</div><p class="go"><a class="xgo" href="{PU}{s0}/" {IN}>{cta} ›</a></p></div></div>')
+XSEC=('<div class="b3x"><div class="hd"><small>KITCHEN AO · CHRISTMAS 2026</small><p class="ttl">Kitchen AO 聖誕到會套餐</p><p class="sub">三大聖誕套餐系列，每款均可配八款 XMAS SPECIAL 全新菜式；12 月 12 日至 27 日熱食保溫送到全港。</p></div>'
+      +''.join(xrow(*x) for x in XS)
+      +f'<div class="ft"><a class="lp" href="{U}/catering/christmas/" {IN}>查看聖誕套餐系列介紹 ›</a></div></div>')
+XCSS=('<style>.b2x .b3x{background:#111;color:#EDE6D8;border-radius:14px;padding:26px 26px 20px;margin:22px 0 34px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif}'
+ '.b2x .b3x p{margin:0!important}.b2x .b3x a{text-decoration:none!important}'
+ '.b2x .b3x .hd{text-align:center;margin-bottom:12px}.b2x .b3x .hd small{display:block;font-size:11px;letter-spacing:.28em;color:#C8A24A;font-weight:600}'
+ '.b2x .b3x .ttl{font:600 24px/1.4 "Songti TC","Noto Serif TC",serif!important;color:#fff;margin-top:6px!important;letter-spacing:.08em}'
+ '.b2x .b3x .sub{font-size:13.5px!important;color:#9b948a;line-height:1.8!important;margin-top:6px!important}'
+ '.b2x .b3x .se{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center;border-top:1px solid rgba(200,162,74,.35);padding:18px 0}'
+ '.b2x .b3x .ph{position:relative;display:block;overflow:hidden;background:#000}'
+ '.b2x .b3x .ph img{width:100%!important;aspect-ratio:4/5;object-fit:cover;display:block;margin:0!important;border-radius:0!important;transition:transform .5s,opacity .35s}.b2x .b3x .ph:hover img{transform:scale(1.04)}'
+ '.b2x .b3x .px{position:absolute;top:0;right:0;z-index:2;display:flex;align-items:baseline;gap:4px;background:#fff;border-left:1px solid #111;border-bottom:1px solid #111;padding:6px 8px 5px;line-height:1}'
+ '.b2x .b3x .px b{display:inline!important;margin:0!important;font:italic 400 14px/1 Baskerville,Georgia,serif!important;color:#9A7B2E!important}.b2x .b3x .px i{font:700 8.5px/1 "Helvetica Neue",Arial,sans-serif;font-style:normal;letter-spacing:.08em;color:#111}'
+ '.b2x .b3x .tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.2em;color:#C8A24A}'
+ '.b2x .b3x .se>div>b{display:block;font:600 18px/1.45 "Songti TC","Noto Serif TC",serif;color:#fff;margin:6px 0 4px;letter-spacing:.06em}.b2x .b3x .se>div>b i{display:block;font-style:normal;font-size:.82em;color:#EDE6D8;font-weight:500;margin-top:2px}'
+ '.b2x .b3x .se p{font-size:13px!important;color:#9b948a;line-height:1.7!important}'
+ '.b2x .b3x .pr{font-size:12px;color:#C8A24A;margin:8px 0 0;letter-spacing:.08em}.b2x .b3x .pr em{font-style:normal;font-size:17px;color:#fff;letter-spacing:.04em}'
+ '.b2x .b3x .sz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 0}.b2x .b3x .sz.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.b2x .b3x .sz.n3{grid-template-columns:repeat(3,minmax(0,72px))}'
+ '.b2x .b3x .xt{font:500 11.5px/1.2 "Helvetica Neue","PingFang HK",Arial,sans-serif;color:#EDE6D8;background:transparent;border:1px solid rgba(237,230,216,.35);padding:7px 2px;text-align:center;cursor:pointer;border-radius:0}'
+ '.b2x .b3x .xt:hover{border-color:#C8A24A;color:#E4C77E}.b2x .b3x .xt.on{background:#C8A24A;border-color:#C8A24A;color:#111}'
+ '.b2x .b3x .go{margin-top:12px!important}.b2x .b3x .xgo{font:400 15px/1.4 Baskerville,"Songti TC",Georgia,serif;color:#E4C77E!important;border-bottom:1px solid #C8A24A;padding-bottom:3px;letter-spacing:.06em}'
+ '.b2x .b3x .ft{border-top:1px solid rgba(200,162,74,.35);padding-top:16px;text-align:center}.b2x .b3x .lp{display:inline-block;background:#C8A24A;color:#111!important;font-weight:700;font-size:14px;padding:11px 22px;letter-spacing:.06em}'
+ '@media(max-width:640px){.b2x .b3x{padding:20px 16px 16px}.b2x .b3x .se{grid-template-columns:120px 1fr;gap:14px;align-items:start}.b2x .b3x .se>div>b{font-size:16px}.b2x .b3x .sz{grid-template-columns:repeat(3,minmax(0,1fr))}.b2x .b3x .sz.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.b2x .b3x .sz.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}'
+ '</style>')
+XJS='<script>(function(){document.querySelectorAll(".b3x .se").forEach(function(r){var bs=r.querySelectorAll(".xt"),em=r.querySelector(".pr em"),px=r.querySelector(".px b"),ls=r.querySelectorAll("a.ph,a.xgo");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});em.textContent=b.getAttribute("data-p");px.textContent=b.getAttribute("data-z");ls.forEach(function(a){a.href=b.getAttribute("data-u")})})})})})();</script>'
 
 XD=U+'/catering/christmas/#ao-dish-details'
 cta1=opt('KITCHEN AO · CHRISTMAS MENU','想一次配齊主菜、小食及甜品？',
@@ -86,6 +140,7 @@ cta2=opt('KITCHEN AO · PARTY ADD-ONS','想換個主角？煙燻牛肉聖誕套�
   ('聖誕馴鹿脆脆開心果朱古力撻','開心果白朱古力醬配果仁碎及朱古力曲奇鹿角',XD,True)],
  U+'/product-category/christmas-party-catering-set/treasure-box-beef/','查看聖誕寶藏箱（5 至 40 人）')
 def badge(d): return {'可送貨':'✓ 可送貨','只限自取':'酒店自取','須查詢':'須向酒店查詢'}[d]
+kao_row='<tr class="kao" data-t="kao" data-d="1"><td class="rh"><a href="#alt">Kitchen AO</a><br><small>🎄 編輯私心之選</small></td><td data-label="類型">聖誕到會套餐</td><td data-label="人數">5–100 人</td><td data-label="價錢"><b>HK$1,688 起</b><br><small>早鳥價 5–6 人 HK$1,485<br>優惠碼 EARLY88（至 12 月 13 日）</small></td><td data-label="每位約">約 HK$279–349</td><td data-label="送貨">✓ 熱食送到</td></tr>'
 rows=''.join(f'<tr data-t="{h["t"]}" data-d="{"1" if h["deliv"]=="可送貨" else "0"}"><td class="rh"><a href="#{h["k"]}">{h["name"]}</a></td><td data-label="類型">{"派對套餐" if h["t"]=="set" else "原隻火雞"}</td><td data-label="人數">{h["pax"]} 人</td><td data-label="價錢"><b>{money(h["price"])}</b>{("<br><small>"+h["offer"]+"</small>") if h["offer"] else ""}</td><td data-label="每位約">{h["per"]}</td><td data-label="送貨">{badge(h["deliv"])}</td></tr>' for h in H)
 faq=[('香港酒店聖誕火雞要提早多久訂購？','大部分酒店要求最少提前 3 天或 72 小時訂購。部分設有截單日，例如文華東方 12 月 10 日截單，瑰麗及唯港薈 12 月 24 日截止預訂；早鳥優惠亦各有期限（唯港薈 12 月 9 日、文華東方 12 月 10 日、富豪 12 月 19 日）。平安夜及聖誕節的取貨時段較快額滿，建議盡早預訂。'),
  ('哪些酒店聖誕火雞可以送貨？','本文 10 間酒店中，香港瑰麗酒店（滿 HK$2,500 免運費）、香港文華東方酒店、The Mira（12 月 24 及 25 日只限自取）及九龍東帝苑酒店（運費 HK$200 至 400）提供外送；四季、朗廷、唯港薈、萬麗海景及富豪酒店只限自取，港島香格里拉的外送安排須向酒店查詢。'),
@@ -93,22 +148,22 @@ faq=[('香港酒店聖誕火雞要提早多久訂購？','大部分酒店要求�
  ('酒店火雞取回家後如何翻熱？','以香港瑰麗酒店的建議為例：焗爐預熱至攝氏 200 度，火雞加熱約 20 至 25 分鐘，中心溫度達攝氏 72 至 75 度即可；配菜可與火雞一同放入焗爐，肉汁則以爐具加熱至滾。實際做法請以各酒店附上的說明為準。'),
  ('酒店聖誕火雞適合配搭甚麼美食？','傳統配搭有栗子餡料、紅莓醬、薯蓉及烤蔬菜。想令餐桌更豐富，可加入煙燻牛肉、海鮮沙律、特色飯類及一口甜品，例如 Kitchen AO 的聖誕寶藏箱及聖誕樹芝士火腿拼盤，全港送貨。')]
 faq_html=''.join(f'<details class="ao-faq"{" open" if i==0 else ""}><summary>{q}</summary><div class="a">{a}</div></details>' for i,(q,a) in enumerate(faq))
-TOC=[('pt','第一部分','一表比較'),('compare','01','酒店聖誕火雞比較表'),('pt','第二部分','酒店選擇'),('sets','02','4 間酒店聖誕派對套餐'),('turkey','03','6 間酒店原隻火雞'),('pt','第三部分','訂購前須知'),('guide','04','份量、送貨及翻熱'),('faq','05','常見問題'),('summary','06','編輯總結')]
+TOC=[('pt','第一部分','一表比較'),('compare','01','酒店到會比較表'),('pt','第二部分','聖誕到會選擇'),('sets','02','酒店聖誕派對套餐（4 間）'),('turkey','03','酒店原隻火雞（6 間）'),('alt','04','Kitchen AO 聖誕到會'),('pt','第三部分','訂購前須知'),('guide','05','份量、送貨及翻熱'),('faq','06','常見問題'),('summary','07','編輯總結')]
 def toc_li(): return ''.join(f'<li class="pt"><small>{b}</small>{c}</li>' if a=='pt' else f'<li><a href="#{a}"><i>{b}</i>{c}</a></li>' for a,b,c in TOC)
 main=f'''
 <p><strong>酒店到會</strong>是不少香港人聖誕派對的首選：原隻烤火雞由酒店廚房烤好，加上節日冷盤、配菜及甜品，親友圍坐分享，就是一年一度的節日儀式。不過，每間酒店的人數、價錢、截單日及送貨安排都不同，訂購前最好先比較清楚。</p>
 <p>以下由 Kitchen AO 小編整理 2026 年 10 間酒店的<strong>聖誕火雞訂購</strong>選擇，包括 4 間酒店聖誕派對套餐及 6 間酒店原隻火雞，一表看清人數、每位價錢、早鳥截單及送貨或自取，並分享火雞以外的配菜建議。資料於 2026 年 12 月 6 日按各酒店網店核對。</p>
-<details class="mtoc" id="mtoc"><summary><span>本篇目錄</span><em>共 6 節</em><i>▾</i></summary><ol class="sb-toc">{toc_li()}</ol></details>
-<div class="ans"><h2 class="ans-h">2026 酒店聖誕火雞重點</h2><ol>
+<details class="mtoc" id="mtoc"><summary><span>本篇目錄</span><em>共 7 節</em><i>▾</i></summary><ol class="sb-toc">{toc_li()}</ol></details>
+<div class="ans"><h2 class="ans-h">2026 酒店到會重點</h2><ol>
 <li><b>最相宜：</b>朗廷原隻火雞 HK$1,388；派對套餐唯港薈早鳥 HK$1,788。</li>
 <li><b>早鳥截止：</b>唯港薈 12 月 9 日、文華東方 12 月 10 日、富豪 12 月 19 日。</li>
 <li><b>可送貨：</b>瑰麗、文華東方、The Mira、東帝苑。</li>
-<li><b>一次配齊：</b><a href="{U}/catering/christmas/" {IN}>Kitchen AO 聖誕到會套餐</a> HK$1,688 起，主菜、小食及甜品已配好，熱食保溫送到。</li></ol></div>
-<h2 class="ao-h2" id="compare"><span class="no">01</span>2026 酒店聖誕火雞及派對套餐比較表</h2>
+<li><b>酒店以外：</b><a href="{U}/catering/christmas/" {IN}>Kitchen AO 聖誕到會套餐</a> HK$1,688 起，主菜、小食及甜品已配好，熱食保溫送到。</li></ol></div>
+<h2 class="ao-h2" id="compare"><span class="no">01</span>2026 酒店到會比較表：10 間酒店聖誕火雞及派對套餐</h2>
 <p>先看整體：派對套餐由前菜到甜品一次配好，適合不想另外準備配菜的主人家；原隻火雞較具彈性，可以自行加配其他菜式。按下表的酒店名稱可跳到詳細介紹。</p>
 <div class="b3flt" role="group" aria-label="篩選"><button type="button" class="on" data-f="all">全部 10 間</button><button type="button" data-f="set">派對套餐</button><button type="button" data-f="turkey">原隻火雞</button><button type="button" data-f="deliv">可送貨</button></div>
-<p class="swh">左右滑動查看更多 ›</p><table class="ao-rtable slide b3t"><thead><tr><th>酒店</th><th>類型</th><th>人數</th><th>價錢</th><th>每位約</th><th>送貨</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="src">每位價錢按原價及酒店建議人數計算，只供參考。</p>
+<p class="swh">左右滑動查看更多 ›</p><table class="ao-rtable slide b3t"><thead><tr><th>酒店</th><th>類型</th><th>人數</th><th>價錢</th><th>每位約</th><th>送貨</th></tr></thead><tbody>{rows}{kao_row}</tbody></table>
+<p class="src">每位價錢按原價及建議人數計算，只供參考。最後一行 Kitchen AO 為到會服務商（本文編者），並非酒店，列出以供比較。</p>
 <h2 class="ao-h2" id="sets"><span class="no">02</span>聖誕酒店到會：4 間酒店聖誕派對套餐，由前菜到甜品</h2>
 <p>酒店聖誕到會套餐已把節日冷盤、原隻烤火雞及甜品配搭妥當，派對主人家毋須費心籌備整桌菜式。</p>
 {''.join(hotel(h) for h in H if h['t']=='set')}
@@ -116,8 +171,20 @@ main=f'''
 <h2 class="ao-h2" id="turkey"><span class="no">03</span>聖誕火雞外賣：6 間酒店原隻火雞，由西式經典到港式風味</h2>
 <p>同樣是聖誕火雞，產地、烤焗火候、餡料及醬汁不同，就有截然不同的節日滋味；不少酒店亦附有經典配菜，方便自行配搭派對餐單。</p>
 {''.join(hotel(h) for h in H if h['t']=='turkey')}
-{cta2}
-<h2 class="ao-h2" id="guide"><span class="no">04</span>訂購酒店聖誕火雞前要留意甚麼？份量、送貨及翻熱</h2>
+
+<h2 class="ao-h2" id="alt"><span class="no">04</span>酒店以外的聖誕到會選擇：Kitchen AO 聖誕到會套餐</h2>
+<p>火雞要自取，配菜又要另外張羅？聖誕到會把主菜、小食及甜品一次配好，熱食送到家中或辦公室。<small>（本文由 Kitchen AO 編輯整理，Kitchen AO 為到會服務商。）</small></p>
+<h3 class="ao-h3">酒店火雞還是聖誕到會？</h3>
+<ul>
+<li><b>重視酒店品牌、可以自取</b> › 酒店火雞</li>
+<li><b>在家或辦公室、想一次配齊</b> › 聖誕到會</li>
+<li><b>公司派對 30 人以上</b> › 聖誕到會，可開正式報價</li>
+</ul>
+<p>Kitchen AO 自 2020 年聖誕開始提供外賣到會，已為超過 500 間企業及機構服務；2026 年聖誕到會套餐於 12 月 12 日至 27 日供應，5 至 100 人均有選擇。</p>
+<h3 class="ao-h3">Kitchen AO 聖誕到會套餐一覽</h3>
+<p>今年共有三大聖誕套餐系列：以煙燻慢煮美國牛翼板肉為主角的聖誕寶藏箱、以燒南乳香慢煮原隻黃油雞為主角的聖誕金雞獻禮，以及兩款主菜同場、適合 48 至 100 人的聖誕開箱雙寶；另可加配聖誕樹芝士火腿拼盤。按下人數即可查看該人數的價錢。</p>
+{XSEC}
+<h2 class="ao-h2" id="guide"><span class="no">05</span>訂購酒店聖誕火雞前要留意甚麼？份量、送貨及翻熱</h2>
 <h3 class="ao-h3">份量：每人約 1 磅生火雞</h3>
 <p>一般可按每人約 1 磅（約 450 克）生火雞估算：6 公斤火雞約夠 6 至 10 人，7 至 8 公斤約夠 7 至 10 人。如同時準備其他主菜及配菜，份量可以再減。更多份量配搭可參考<a href="{U}/blog/christmas-food-hong-kong/#portion" {IN}>聖誕派對食物份量公式</a>。</p>
 <h3 class="ao-h3">送貨還是自取</h3>
@@ -126,9 +193,9 @@ main=f'''
 <p>以香港瑰麗酒店的建議為例：焗爐預熱至攝氏 200 度，火雞加熱約 20 至 25 分鐘，中心溫度達攝氏 72 至 75 度即可。各酒店會附上翻熱說明，請以說明為準。</p>
 <h3 class="ao-h3">截單日及早鳥優惠</h3>
 <p>文華東方 12 月 10 日截單；瑰麗及唯港薈接受預訂至 12 月 24 日。早鳥優惠方面，唯港薈至 12 月 9 日、文華東方至 12 月 10 日、富豪酒店至 12 月 19 日。</p>
-<h2 class="ao-h2" id="faq"><span class="no">05</span>酒店聖誕到會及火雞訂購常見問題</h2>
+<h2 class="ao-h2" id="faq"><span class="no">06</span>酒店聖誕到會及火雞訂購常見問題</h2>
 {faq_html}
-<h2 class="ao-h2" id="summary"><span class="no">06</span>編輯總結</h2>
+<h2 class="ao-h2" id="summary"><span class="no">07</span>編輯總結</h2>
 <p>訂購酒店聖誕火雞，最重要是留意截單日及取貨安排：唯港薈及文華東方的早鳥優惠本週截止，瑰麗、文華東方、The Mira 及東帝苑可以送貨。想比較更多到會選擇，可參考<a href="{U}/hong-kong-catering-recommendation/" {IN}>香港到會推介</a>；如想主菜、小食及甜品一次配齊，Kitchen AO <a href="{U}/catering/christmas/" {IN}>聖誕到會套餐</a>適合 5 至 100 人，12 月 12 日至 27 日熱食保溫送到全港。</p>
 '''
 
@@ -141,25 +208,25 @@ KV=('<div class="b3kv"><div class="pn">'
  +pnl('p1',IMG['fs'],'香港四季酒店聖誕原隻火雞','四季酒店','原隻火雞','HK$3,980')
  +pnl('p2',IMG['mo'],'香港文華東方酒店聖誕原隻火雞','文華東方','原隻火雞','HK$2,988')
  +pnl('p3',UP+'2026/11/2026-XMAS-IG-10-768x960.jpg','Kitchen AO 燒南乳香慢煮原隻黃油雞','Kitchen AO','原隻黃油雞套餐','HK$1,688 起')
- +'<span class="tag">酒店到會比較</span>'+logo.replace('class="logo2"','class="lg"')+'</div>'
- +'<div class="bn"><span class="stk">早鳥優惠陸續截止！</span>'
- +'<p class="l1"><b>聖誕火雞 2026！</b>10 間酒店外賣比較</p>'
- +'<p class="l2"><span><b>附價錢、截單日、送貨方法</b><i>四季／文華東方／瑰麗／朗廷／唯港薈</i></span></p></div></div>')
+ +'<span class="tag">2026 聖誕限定</span>'+logo.replace('class="logo2"','class="lg"')+'</div>'
+ +'<div class="bn">'
+ +'<p class="l1"><b>酒店到會 2026！</b>10 間聖誕外賣比較</p>'
+ +'<p class="l2"><span><b>附價錢、截單日、送貨方法</b><i>四季／文華東方／瑰麗／朗廷／唯港薈</i></span></p><span class="stk">早鳥優惠陸續截止！</span></div></div>')
 R,Y,K='#D2321F','#F7CE46','#1A1A1A'
 SANS='"PingFang HK","Noto Sans TC","Microsoft JhengHei",-apple-system,sans-serif'
 KVCSS=('<style>.b2x .b3kv{container-type:inline-size;position:relative;margin:0 0 26px;border-radius:14px;overflow:hidden;background:#FFF8EA;font-family:'+SANS+';box-shadow:0 6px 22px rgba(0,0,0,.1);aspect-ratio:16/9;display:flex;flex-direction:column}'
  '@media(max-width:640px){.b2x .b3kv{aspect-ratio:4/5}}'
  '.b2x .b3kv p{margin:0!important;aspect-ratio:auto!important;width:auto!important;overflow:visible!important;container-type:normal!important}'
  '.b2x .b3kv .pn{position:relative;flex:1 1 auto;min-height:0;background:#fff}'
- '.b2x .b3kv .p{position:absolute;top:0;bottom:0;margin:0!important;overflow:hidden;background:#2a1a14}'
+ '.b2x .b3kv .p{position:absolute;top:0;bottom:0;margin:0!important;overflow:hidden;background:#f1e8d6}'
  '.b2x .b3kv .p1{left:0;width:37cqw;clip-path:polygon(0 0,100% 0,calc(100% - 5cqw) 100%,0 100%)}'
  '.b2x .b3kv .p2{left:32.8cqw;width:37.4cqw;clip-path:polygon(5cqw 0,100% 0,calc(100% - 5cqw) 100%,0 100%)}'
  '.b2x .b3kv .p3{left:66cqw;right:0;clip-path:polygon(5cqw 0,100% 0,100% 100%,0 100%)}'
  '.b2x .b3kv .p img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;display:block;border-radius:0!important;box-shadow:none!important;margin:0!important}'
  '.b2x .b3kv .p1 img{object-position:35% 70%}.b2x .b3kv .p2 img{object-position:22% 50%}'
  '.b2x .b3kv .p3 img{height:132%!important;object-position:50% 0;transform:translateY(-11%)}'
- '.b2x .b3kv .p:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 40%,rgba(0,0,0,.75) 78%,rgba(0,0,0,.55) 100%)}'
- '.b2x .b3kv figcaption{position:absolute;z-index:2;left:0;right:0;bottom:11.5cqw;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;line-height:1.2}'
+ '.b2x .b3kv .p:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.3) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 50%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.35) 100%)}'
+ '.b2x .b3kv figcaption{position:absolute;z-index:2;left:0;right:0;bottom:9cqw;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff;line-height:1.2}'
  '.b2x .b3kv .p1 figcaption{padding-right:5cqw}.b2x .b3kv .p2 figcaption{padding:0 4.5cqw 0 .5cqw}.b2x .b3kv .p3 figcaption{padding-left:1cqw}'
  '.b2x .b3kv figcaption b{font-size:max(14px,3cqw);font-weight:900;letter-spacing:.06em;text-shadow:0 .2cqw .8cqw rgba(0,0,0,.6)}'
  '.b2x .b3kv figcaption span{font-size:max(10px,1.7cqw);font-weight:700;margin-top:.3cqw}'
@@ -167,19 +234,19 @@ KVCSS=('<style>.b2x .b3kv{container-type:inline-size;position:relative;margin:0 
  '.b2x .b3kv .tag{position:absolute;left:2.2cqw;top:2.2cqw;z-index:4;background:'+R+';color:#fff;font-weight:900;font-size:max(11px,1.8cqw);padding:.7cqw 1.8cqw;border-radius:.6cqw;letter-spacing:.08em;line-height:1.2}'
  '.b2x .b3kv .lg{position:absolute;right:2.2cqw;top:2.2cqw;z-index:4;display:inline-flex;align-items:center;height:4.6cqw;background:#fff;border-radius:3cqw;padding:0 1.8cqw;line-height:0}'
  '.b2x .b3kv .lg img{display:block;width:auto;margin:0!important;box-shadow:none!important;border-radius:0!important}.b2x .b3kv .lg .li{height:2.4cqw!important}.b2x .b3kv .lg .lt{height:2.1cqw!important;margin-left:1cqw}'
- '.b2x .b3kv .bn{flex:none;position:relative;z-index:3;margin-top:-3.4cqw;padding:0 3cqw 1.8cqw;text-align:center;background:linear-gradient(180deg,transparent 0,transparent 2.4cqw,#FFF8EA 2.4cqw)}'
- '.b2x .b3kv .stk{position:absolute;right:2.4cqw;top:-5.4cqw;background:#fff;color:'+R+';font-weight:900;font-size:2.1cqw;line-height:1;padding:1cqw 2cqw;border:.4cqw solid '+R+';border-radius:1cqw;transform:rotate(-5deg);box-shadow:.5cqw .5cqw 0 '+R+';white-space:nowrap}'
+ '.b2x .b3kv .bn{flex:none;position:relative;z-index:3;margin-top:-5.6cqw;padding:0 3cqw 1.8cqw;text-align:center;background:linear-gradient(180deg,transparent 0,transparent 3.4cqw,#FFF8EA 3.4cqw)}'
+ '.b2x .b3kv .stk{position:absolute;z-index:4;right:2cqw;bottom:1.6cqw;background:#fff;color:'+R+';font-weight:900;font-size:1.5cqw;line-height:1;padding:.7cqw 1.3cqw;border:.3cqw solid '+R+';border-radius:.8cqw;transform:rotate(-4deg);box-shadow:.35cqw .35cqw 0 '+R+';white-space:nowrap}'
  '.b2x .b3kv .l1{font-weight:900;font-size:5.6cqw!important;line-height:1.15!important;color:'+K+';letter-spacing:.01em;white-space:nowrap}'
  '.b2x .b3kv .l1 b{color:'+R+';margin-right:1.2cqw}'
  ' .b2x .b3kv .l1,.b2x .b3kv .l1 b{font-family:"Noto Sans TC",'+SANS+'!important;font-weight:900!important;-webkit-text-stroke:1.4cqw #fff;paint-order:stroke fill;filter:drop-shadow(0 .45cqw 0 rgba(0,0,0,.18)) drop-shadow(0 0 .15cqw rgba(0,0,0,.35));letter-spacing:.02em}'
- '.b2x .b3kv .l2{margin-top:1.2cqw!important;font-size:inherit!important;line-height:1!important}'
+ '.b2x .b3kv .l2{margin-top:1.2cqw!important;font-size:inherit!important;line-height:1!important;padding-right:17cqw}'
  '.b2x .b3kv .l2 span{display:inline-flex;align-items:center;gap:2cqw;background:'+K+';border:.4cqw solid #fff;box-shadow:0 0 0 .3cqw '+K+';border-radius:6cqw;padding:.7cqw 2.8cqw;font-weight:900;font-size:2.2cqw;line-height:1.2;white-space:nowrap}'
  '.b2x .b3kv .l2 b{color:'+Y+'}.b2x .b3kv .l2 i{font-style:normal;color:#fff;letter-spacing:.03em}'
- '@container (max-width:610px){.b2x .b3kv .l1,.b2x .b3kv .l1 b{-webkit-text-stroke:2cqw #fff}.b2x .b3kv figcaption{bottom:15cqw}.b2x .b3kv figcaption b{font-size:4.2cqw;letter-spacing:0}.b2x .b3kv figcaption span{font-size:3cqw}.b2x .b3kv figcaption em{font-size:3.5cqw;padding:.5cqw 1.8cqw}'
+ '@container (max-width:610px){.b2x .b3kv .l1,.b2x .b3kv .l1 b{-webkit-text-stroke:2cqw #fff}.b2x .b3kv figcaption{bottom:12cqw}.b2x .b3kv figcaption b{font-size:4.2cqw;letter-spacing:0}.b2x .b3kv figcaption span{font-size:3cqw}.b2x .b3kv figcaption em{font-size:3.5cqw;padding:.5cqw 1.8cqw}'
  '.b2x .b3kv .tag{font-size:3cqw;padding:1cqw 2.6cqw;left:3cqw;top:3cqw}.b2x .b3kv .lg{height:7.6cqw;right:3cqw;top:3cqw;padding:0 3cqw}.b2x .b3kv .lg .li{height:3.8cqw!important}.b2x .b3kv .lg .lt{height:3.3cqw!important;margin-left:1.6cqw}'
- '.b2x .b3kv .bn{margin-top:-5cqw;padding:0 4cqw 3.6cqw;background:linear-gradient(180deg,transparent 0,transparent 3.6cqw,#FFF8EA 3.6cqw)}.b2x .b3kv .stk{font-size:3.2cqw;top:-8cqw;padding:1.4cqw 2.8cqw;border-width:.6cqw}'
+ '.b2x .b3kv .bn{margin-top:-8cqw;padding:0 4cqw 3.6cqw;background:linear-gradient(180deg,transparent 0,transparent 5cqw,#FFF8EA 5cqw)}.b2x .b3kv .stk{font-size:2.6cqw;right:2.5cqw;bottom:2cqw;padding:1cqw 1.8cqw;border-width:.45cqw}.b2x .b3kv .bn{padding-bottom:8cqw}'
  '.b2x .b3kv .l1{font-size:8.6cqw!important;white-space:normal}.b2x .b3kv .l1 b{display:block;margin:0 0 .8cqw}'
- '.b2x .b3kv .l2{margin-top:2cqw!important}.b2x .b3kv .l2 span{flex-direction:column;gap:.6cqw;font-size:3.4cqw;padding:1.2cqw 4cqw;border-radius:5cqw;white-space:normal}}'
+ '.b2x .b3kv .l2{margin-top:2cqw!important;padding-right:0}.b2x .b3kv .l2 span{flex-direction:column;gap:.6cqw;font-size:3.4cqw;padding:1.2cqw 4cqw;border-radius:5cqw;white-space:normal}}'
  '</style>')
 # ---- 組裝 ----
 i_kv=B2.index('<div class="kvw">'); head=B2[:i_kv]
@@ -204,16 +271,19 @@ ld=[s for s in re.findall(r'<script type="application/ld\+json">.*?</script>',B2
 for x in ld: head=head.replace(x,''); tail=tail.replace(x,'')
 faq_ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},ensure_ascii=False)+'</script>'
 il_ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"ItemList","name":"2026 香港酒店聖誕火雞及派對套餐比較","itemListElement":[{"@type":"ListItem","position":i+1,"name":h['name']+' '+h['item'],"url":h['url']} for i,h in enumerate(H)]},ensure_ascii=False)+'</script>'
-css_add='<style>.b2x .b3flt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.b2x .b3flt button{appearance:none;border:1px solid #E8D9B2;background:#fff;color:#3f3a33;padding:7px 14px;font-size:13px;font-weight:700;border-radius:20px;cursor:pointer;line-height:1}.b2x .b3flt button.on{background:#1A1A1A;color:#F7CE46;border-color:#1A1A1A}.b2x .b3t tr.hide{display:none}.b2x .b3t small{color:#9A7B2E;font-size:12.5px}.b2x .ao-h3{scroll-margin-top:120px}.b2x .b3t td.rh{background:#F3E4BD!important;color:#3A2A10!important;border-bottom:1px solid #E2CC8E!important}.b2x .b3t td.rh a{color:#3A2A10!important;text-decoration-color:#B8902F!important}</style>'
+css_add='<style>.b2x .b3flt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.b2x .b3flt button{appearance:none;border:1px solid #E8D9B2;background:#fff;color:#3f3a33;padding:7px 14px;font-size:13px;font-weight:700;border-radius:20px;cursor:pointer;line-height:1}.b2x .b3flt button.on{background:#1A1A1A;color:#F7CE46;border-color:#1A1A1A}.b2x .b3t tr.hide{display:none}.b2x .b3t small{color:#9A7B2E;font-size:12.5px}.b2x .ao-h3{scroll-margin-top:120px}.b2x .b3t tr.kao td{background:#FFF6DD!important}@media(min-width:701px){.b2x .b3t tr.kao td{border-top:2px solid #C8A24A!important}}@media(max-width:700px){.b2x .b3t tr.kao{border-color:#E2CC8E!important}.b2x .b3t tr.kao td{border-top:0!important;border-bottom:1px solid #EFE3C6!important}.b2x .b3t tr.kao td:last-child{border-bottom:0!important}}.b2x .b3t tr.kao td.rh small{font-weight:600;color:#9A7B2E;font-size:11.5px}.b2x .b3t td.rh{background:#F3E4BD!important;color:#3A2A10!important;border-bottom:1px solid #E2CC8E!important}.b2x .b3t td.rh a{color:#3A2A10!important;text-decoration-color:#B8902F!important}</style>'
 flt_js='<script>(function(){var b=document.querySelectorAll(".b3flt button"),r=document.querySelectorAll(".b3t tbody tr");[].forEach.call(b,function(x){x.addEventListener("click",function(){var f=x.getAttribute("data-f");[].forEach.call(b,function(y){y.classList.toggle("on",y===x)});[].forEach.call(r,function(t){var s=f==="all"||(f==="deliv"?t.getAttribute("data-d")==="1":t.getAttribute("data-t")===f);t.classList.toggle("hide",!s)})})})})();</script>'
 tail=tail.replace('推介聖誕套餐','精選聖誕套餐')
+_tree='<a class="sx" href="'+U+'/product/christmas-tree-cold-cut-cheese-platter/" target="_blank" rel="noopener"><span class="sx-ph"><img src="'+UP+'2026/11/IMG_3545-600x600.jpg" alt="聖誕樹芝士火腿拼盤" loading="lazy" style="object-fit:cover"><em><b>M</b>size</em></span><span class="sx-tx"><small>聖誕神秘單品．所有套餐均可加配</small><b>聖誕樹芝士火腿拼盤</b><i>Coppa・Salame・Pepperoni</i><strong>HK$<span>1,188</span> 起</strong><u>立即加配</u></span></a>'
+_k=tail.index('<a class="sb-all" href="'+U+'/catering/christmas/"')
+tail=tail[:_k]+_tree+tail[_k:]
 # 中間 b2 intro 到 </main> 全部替換
-out=head+KVCSS+VSCSS+KV+main+xeb+'\n'+src+'\n'+tail.replace('</main>','</main>'+css_add,1)+faq_ld+il_ld+flt_js
+out=head+KVCSS+VSCSS+XCSS+KV+main+xeb+'\n'+src+'\n'+tail.replace('</main>','</main>'+css_add,1)+faq_ld+il_ld+flt_js+XJS
 out=out.replace('&display=swap&text=','&family=Noto+Sans+TC:wght@900&display=swap&text=',1)
 # 字型子集：加入新字
 m=re.search(r'(&text=)([^"&]+)',out)
 if m:
-    old=up.unquote(m.group(2)); add=''.join(sorted(set('聖誕火雞 2026！10 間酒店外賣比較 附價錢、截單日、送貨方法 四季／文華東方／瑰麗／朗廷／唯港薈 酒店到會比較 精選 早鳥優惠陸續截止 四季酒店 文華東方 Kitchen AO 原隻黃油雞套餐 2026聖誕限定 截單日 送貨／自取 早鳥快截止！ 10間比較！ 2026聖誕限定 價錢／截單／送貨 四季文華東方原隻火雞 Kitchen AO 黃油雞 Christmas Turkey 酒店聖誕火雞 怎樣選？ 10間酒店聖誕火雞及派對套餐比較 附價錢、截單及送貨安排 原隻火雞 酒店派對套餐 南乳黃油雞 煙燻牛肉')-set(old)))
+    old=up.unquote(m.group(2)); add=''.join(sorted(set('酒店到會 2026！10 間聖誕外賣比較 2026 聖誕限定 聖誕火雞 2026！10 間酒店外賣比較 附價錢、截單日、送貨方法 四季／文華東方／瑰麗／朗廷／唯港薈 酒店到會比較 精選 早鳥優惠陸續截止 四季酒店 文華東方 Kitchen AO 原隻黃油雞套餐 2026聖誕限定 截單日 送貨／自取 早鳥快截止！ 10間比較！ 2026聖誕限定 價錢／截單／送貨 四季文華東方原隻火雞 Kitchen AO 黃油雞 Christmas Turkey 酒店聖誕火雞 怎樣選？ 10間酒店聖誕火雞及派對套餐比較 附價錢、截單及送貨安排 原隻火雞 酒店派對套餐 南乳黃油雞 煙燻牛肉')-set(old)))
     out=out.replace(m.group(0),m.group(1)+up.quote(old+add,safe=''))
 open(os.path.join(D,'b3-hotel-christmas-turkey-BLOG-WORDPRESS.html'),'w',encoding='utf-8').write(out)
 t=re.sub(r'<style.*?</style>|<script.*?</script>','',out,flags=re.S);t=re.sub(r'<[^>]+>','',t)
