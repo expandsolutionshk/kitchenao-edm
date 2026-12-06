@@ -1,0 +1,31 @@
+/*
+ * Kitchen AO 公司到會頁（ID 18404）SEO Title 及 Meta Description（中英）
+ * 2026-12-06：年份直接寫 2026（2027 年 1 月要手動改）
+ */
+function ao_corp_seo( $key ) {
+	if ( ! is_page( 18404 ) ) {
+		return null;
+	}
+	global $TRP_LANGUAGE;
+	$is_en = ! empty( $TRP_LANGUAGE ) && 0 === strpos( $TRP_LANGUAGE, 'en' );
+	if ( $is_en ) {
+		$m = array(
+			't' => 'Corporate Catering Hong Kong 2026 | Office Lunch & Events | Kitchen AO',
+			'd' => 'Kitchen AO corporate catering in Hong Kong: office lunch from HK$79, meeting breaks, annual dinners and events, delivered hot. Trusted by 500+ companies.',
+		);
+	} else {
+		$m = array(
+			't' => '香港公司到會 2026｜企業及商務到會・員工午餐、年會及春茗｜Kitchen AO',
+			'd' => 'Kitchen AO 香港公司到會服務，員工午餐每位 HK$79 起，會議茶點、培訓、年會、春茗及團年飯一站安排，熱食保溫送到全港，已服務 500+ 企業及機構。',
+		);
+	}
+	return $m[ $key ];
+}
+$ao_corp_t = function ( $v ) { $x = ao_corp_seo( 't' ); return $x ? $x : $v; };
+$ao_corp_d = function ( $v ) { $x = ao_corp_seo( 'd' ); return $x ? $x : $v; };
+add_filter( 'rank_math/frontend/title', $ao_corp_t, 102 );
+add_filter( 'rank_math/frontend/description', $ao_corp_d, 102 );
+add_filter( 'rank_math/opengraph/facebook/og_title', $ao_corp_t, 102 );
+add_filter( 'rank_math/opengraph/facebook/og_description', $ao_corp_d, 102 );
+add_filter( 'rank_math/opengraph/twitter/title', $ao_corp_t, 102 );
+add_filter( 'rank_math/opengraph/twitter/description', $ao_corp_d, 102 );
