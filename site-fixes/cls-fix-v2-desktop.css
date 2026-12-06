@@ -1,0 +1,2 @@
+/* ===== CLS 修正 v2（2026-12-06）：電腦版頁頂實際高度 259px，一開始就預留，避免載入及捲回頂部時整頁移位 ===== */
+@media (min-width:1280px){body:not(.lafka_transparent_header):not(.lafka_boxed){padding-top:259px}}

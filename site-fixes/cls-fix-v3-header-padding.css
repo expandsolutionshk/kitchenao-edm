@@ -1,0 +1,4 @@
+/* ===== CLS 修正 v3（2026-12-06）：按螢幕闊度預留 header 實際高度，並加 !important，防止載入時被主題改寫而跳動 ===== */
+@media (max-width:1024px){body:not(.lafka_transparent_header):not(.lafka_boxed){padding-top:109px !important}}
+@media (min-width:1025px) and (max-width:1279px){body:not(.lafka_transparent_header):not(.lafka_boxed){padding-top:190px !important}}
+@media (min-width:1280px){body:not(.lafka_transparent_header):not(.lafka_boxed){padding-top:259px !important}}

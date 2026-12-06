@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕 LP｜Blog 區 3 個較矮方案</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EDE7DC;font-family:-apple-system,"PingFang HK","Noto Sans TC",sans-serif;color:#3A342B}
+.lab{max-width:1100px;margin:34px auto 10px;padding:0 6px}
+.lab b{display:block;font-size:16px;color:#1A1816}
+.lab span{font-size:13px;color:#6b5f52;line-height:1.7}
+.sec{max-width:1100px;margin:0 auto;background:#fff;padding:52px 28px 46px;border:1px solid #E6DCC8}
+.sh{text-align:center;max-width:760px;margin:0 auto 28px}
+.sh small{display:inline-block;font:italic 400 19px/1 Baskerville,"Baskerville Old Face",Georgia,serif;color:#9C6C08;margin-bottom:8px}
+.sh h2{font-family:Baskerville,"Songti TC","Noto Serif TC",serif;font-weight:400;font-size:28px;margin:0;letter-spacing:.04em;color:#1A1A1A}
+.sh h2:after{content:"";display:block;width:44px;height:1px;margin:14px auto 0;background:#C8961A}
+.serif{font-family:Baskerville,"Songti TC","Noto Serif TC",serif}
+.k{font:700 10.5px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;letter-spacing:.2em;color:#9A7B2E}
+.tg{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:20px;background:#FBF6EA;border:1px solid #E8D9B2;color:#8A6D24;font:700 11.5px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;margin-right:5px}
+.tg:before{content:"#";color:#C8A24A;margin-right:2px}
+.ph{position:relative;overflow:hidden;background:#1a1714}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+a{text-decoration:none;color:inherit}
+.all{text-align:center;margin:26px 0 0}.all a{font:700 13px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;letter-spacing:.12em;color:#9A7B2E;border-bottom:1px solid #C8A24A;padding-bottom:3px}
+
+/* 方案 A：橫向文章條 */
+.oa{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.oa a{display:grid;grid-template-columns:300px minmax(0,1fr);border:1px solid #E6DCC8;background:#fff;transition:box-shadow .25s}
+.oa a:hover{box-shadow:0 14px 30px rgba(20,18,16,.1)}
+.oa .ph{aspect-ratio:16/9}
+.oa .tx{padding:20px 26px;display:flex;flex-direction:column;justify-content:center}
+.oa h3{font-family:Baskerville,"Songti TC","Noto Serif TC",serif;font-weight:400;font-size:20px;line-height:1.4;margin:8px 0 8px;color:#1A1A1A}
+.oa p{font-size:14px;line-height:1.7;color:#5d534d;margin:0 0 12px}
+.oa .ft{display:flex;justify-content:space-between;align-items:center}
+.oa .more{font:700 12.5px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;letter-spacing:.1em;color:#111;border-bottom:1.5px solid #C8A24A;padding-bottom:3px}
+
+/* 方案 B：OneDegree 式矮卡＋浮出按鈕 */
+.ob{display:grid;grid-template-columns:repeat(3,minmax(0,340px));justify-content:center;gap:26px;padding-bottom:22px}
+.ob a{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(60,40,15,.10);overflow:visible;transition:transform .25s}
+.ob a:hover{transform:translateY(-4px)}
+.ob .ph{aspect-ratio:16/8.5;border-radius:22px 22px 0 0}
+.ob .tx{padding:18px 20px 38px}
+.ob h3{font-family:Baskerville,"Songti TC","Noto Serif TC",serif;font-weight:400;font-size:17.5px;line-height:1.45;margin:0 0 8px;color:#1A1A1A}
+.ob p{font-size:13.5px;line-height:1.7;color:#6b5f52;margin:0}
+.ob .cta{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);background:#fff;border:1px solid #E8D9B2;border-radius:40px;padding:12px 28px;font:700 13px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;letter-spacing:.1em;color:#9A7B2E;white-space:nowrap;box-shadow:0 6px 16px rgba(60,40,15,.12)}
+.ob a:hover .cta{background:#C8A24A;color:#111;border-color:#C8A24A}
+.ob .ghost{background:transparent;box-shadow:none;border:1px dashed #E6DCC8;border-radius:22px;display:flex;align-items:center;justify-content:center;color:#b5aa98;font-size:13px;min-height:300px}
+
+/* 方案 C：酒店式編輯清單（最矮） */
+.oc{max-width:900px;margin:0 auto;border-top:1px solid #1A1A1A}
+.oc a{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:22px;align-items:center;padding:18px 4px;border-bottom:1px solid #E6DCC8;transition:background .25s}
+.oc a:hover{background:#FBF8F2}
+.oc .ph{aspect-ratio:4/3}
+.oc h3{font-family:Baskerville,"Songti TC","Noto Serif TC",serif;font-weight:400;font-size:19px;line-height:1.4;margin:6px 0 4px;color:#1A1A1A}
+.oc p{font-size:13.5px;color:#6b5f52;margin:0}
+.oc .ar{font:italic 400 17px/1 Baskerville,Georgia,serif;color:#9A7B2E;white-space:nowrap;padding-right:6px}
+.oc a:hover .ar{color:#111}
+
+@media(max-width:760px){
+ .sec{padding:40px 16px}
+ .oa a{grid-template-columns:1fr}
+ .oa .tx{padding:16px 18px 18px}
+ .ob{grid-template-columns:1fr}.ob .ghost{display:none}
+ .oc a{grid-template-columns:88px minmax(0,1fr);gap:14px}.oc .ar{display:none}.oc h3{font-size:16.5px}.oc p{display:none}
+}
+</style></head><body>
+
+<div class="lab"><b>現版｜直立大卡（參考）</b><span>圖片 16:9 加文字，單張約 520px 高。內容齊，但一張卡已佔大片位置，blog 多了會更長。</span></div>
+
+<div class="lab"><b>方案 A｜橫向文章條（Article row）</b><span>圖左文右，高度約 170px，比現版矮約三分之二；多篇 blog 時上下排列，好像雜誌目錄。手機版自動變回上圖下文。</span></div>
+<section class="sec"><div class="sh"><small>Christmas Journal</small><h2>聖誕派對攻略</h2></div>
+<div class="oa">
+<a href="https://aoaodelivery.com/blog/christmas-food-hong-kong/"><div class="ph"><img src="https://aoaodelivery.com/wp-content/uploads/2026/12/b2-kv-christmas-food-1760x990-1-768x432.jpg" alt=""></div><div class="tx"><span class="k">KITCHEN AO JOURNAL</span><h3>聖誕小食及派對食物推介｜香港人聖誕餐點準備攻略</h3><p>按「小食、沙律、主菜、主食、甜品」五類配搭，附人數份量公式、預算及送貨小貼士。</p><div class="ft"><div><span class="tg">聖誕小食</span><span class="tg">派對食物</span></div><span class="more">閱讀全文</span></div></div></a>
+</div><p class="all"><a href="#">查看全部文章 ›</a></p></section>
+
+<div class="lab"><b>方案 B｜OneDegree 式矮卡＋浮出按鈕</b><span>參考你給的網站：圖片較扁（約 16:8.5）、圓角、陰影，按鈕浮在卡底。卡闊固定 340px，1 張時置中，之後加到 3 張排成一行。虛線格只示意將來的位置，不會出現在網站。</span></div>
+<section class="sec"><div class="sh"><small>Christmas Journal</small><h2>聖誕派對攻略</h2></div>
+<div class="ob">
+<a href="https://aoaodelivery.com/blog/christmas-food-hong-kong/"><div class="ph"><img src="https://aoaodelivery.com/wp-content/uploads/2026/12/b2-kv-christmas-food-1760x990-1-768x432.jpg" alt=""></div><div class="tx"><span class="k">聖誕小食 · 派對食物</span><h3 style="margin-top:8px">聖誕小食及派對食物推介｜香港人聖誕餐點準備攻略</h3><p>五類配搭、人數份量公式、預算及送貨小貼士。</p></div><span class="cta">閱讀全文</span></a>
+<div class="ghost">之後的 blog</div><div class="ghost">之後的 blog</div>
+</div><p class="all"><a href="#">查看全部文章 ›</a></p></section>
+
+<div class="lab"><b>方案 C｜酒店式編輯清單（最矮）</b><span>參考 Four Seasons Sydney 網站的 Stories 清單：黑色頂線、細縮圖、襯線標題、右邊斜體「Read ›」，每行約 110px。最簡潔、最有高級感，blog 越多越好看；手機版只留縮圖及標題。</span></div>
+<section class="sec"><div class="sh"><small>Christmas Journal</small><h2>聖誕派對攻略</h2></div>
+<div class="oc">
+<a href="https://aoaodelivery.com/blog/christmas-food-hong-kong/"><div class="ph"><img src="https://aoaodelivery.com/wp-content/uploads/2026/12/b2-kv-christmas-food-1760x990-1-768x432.jpg" alt=""></div><div><span class="k">聖誕小食 · 派對食物</span><h3>聖誕小食及派對食物推介｜香港人聖誕餐點準備攻略</h3><p>五類配搭、人數份量公式、預算及送貨小貼士。</p></div><span class="ar">Read ›</span></a>
+</div><p class="all"><a href="#">查看全部文章 ›</a></p></section>
+<div style="height:50px"></div>
+</body></html>

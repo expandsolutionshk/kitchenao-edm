@@ -1,0 +1,24 @@
+/*
+ * Kitchen AO 聖誕 LP Schema（FAQ＋套餐）中文
+ * 2026-12-06：由伺服器輸出，AI 爬蟲不用執行 JS 都讀到
+ * 只影響中文 /catering/christmas/；12 月 14 日後要更新 EARLY88 相關 FAQ
+ */
+function ao_xmas_lp_schema_zh( $data ) {
+	if ( ! is_page() ) {
+		return $data;
+	}
+	$lp = get_page_by_path( 'catering/christmas' );
+	if ( ! $lp || get_queried_object_id() !== (int) $lp->ID ) {
+		return $data;
+	}
+	global $TRP_LANGUAGE;
+	if ( ! empty( $TRP_LANGUAGE ) && 0 === strpos( $TRP_LANGUAGE, 'en' ) ) {
+		return $data;
+	}
+	$faq  = '{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"聖誕到會要提早多少日預訂？","acceptedAnswer":{"@type":"Answer","text":"平安夜及聖誕節是全年到會高峰，熱門送貨時段較快額滿，建議盡早預訂。2026 年 12 月 13 日 23:59 前輸入優惠碼 EARLY88，聖誕套餐更可享八八折（12% OFF）。"}},{"@type":"Question","name":"聖誕套餐甚麼日子供應？","acceptedAnswer":{"@type":"Answer","text":"聖誕套餐於 2026 年 12 月 12 日至 12 月 27 日供應及送貨。12 月 19 日前，其他套餐及單點照常供應；除企業訂單外，其他日子不供應聖誕套餐。供應情況會持續於網站更新，請留意送貨需知。"}},{"@type":"Question","name":"平安夜及聖誕節可以送貨嗎？","acceptedAnswer":{"@type":"Answer","text":"可以按落單頁面提供的日期及時段送貨。平安夜（12 月 24 日）及聖誕節（12 月 25 日）時段有限，建議預留至少 30 分鐘緩衝時間，詳情可參考送貨需知。"}},{"@type":"Question","name":"聖誕到會套餐每位大約幾錢？","acceptedAnswer":{"@type":"Answer","text":"Kitchen AO 2026 聖誕套餐以原價計，每位約 HK$229 至 386，人數愈多每位愈低；12 月 13 日前以 EARLY88 再享八八折。"}},{"@type":"Question","name":"聖誕大餐吃什麼？","acceptedAnswer":{"@type":"Answer","text":"一桌完整的聖誕大餐一般包括一至兩款焦點主菜（例如原隻燒雞或燒牛肉）、前菜、沙律、意粉或飯，以及甜品。Kitchen AO 的聖誕大餐到會套餐已按人數配搭好以上各類菜式。"}},{"@type":"Question","name":"聖誕套餐有沒有火雞？","acceptedAnswer":{"@type":"Answer","text":"2026 年聖誕套餐的主菜為燒南乳香慢煮原隻黃油雞及寶箱煙燻慢煮美國牛翼板肉。如有其他主菜需要，歡迎 WhatsApp 查詢。"}},{"@type":"Question","name":"10 人或 20 人聖誕派對應選哪個套餐？","acceptedAnswer":{"@type":"Answer","text":"10 人可選 8-10 人套餐；20 人可選 18-22 人套餐。人數介乎兩個套餐之間時，可選較大的套餐，或選較小的套餐再加配單點小食，詳見上方「按人數選聖誕到會套餐」。"}},{"@type":"Question","name":"聖誕套餐的菜式可以更換嗎？","acceptedAnswer":{"@type":"Answer","text":"套餐菜式可按喜好自由配搭；部分精選菜式需另加差價，實際價錢以落單頁面選項為準。"}},{"@type":"Question","name":"可以加素食或兒童菜式嗎？","acceptedAnswer":{"@type":"Answer","text":"可以在套餐以外加配單點小食及甜品，素食朋友亦可選擇「素」味人生素食到會套餐。"}},{"@type":"Question","name":"聖誕 party 到會可以送到 Party Room 或辦公室嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。聖誕到會外賣會送到指定地址樓下或車輛可停泊的位置；Party Room、辦公室及學校請先確認收貨安排。無論是聖誕外賣到會還是聖誕套餐到會，都建議預留至少 30 分鐘緩衝時間。"}},{"@type":"Question","name":"公司聖誕派對可以索取報價嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。公司、學校及機構訂購如需正式報價及收據，可經到會報價查詢聯絡我們。"}},{"@type":"Question","name":"聖誕到會包括餐具嗎？","acceptedAnswer":{"@type":"Answer","text":"落單時可選擇是否需要碟及餐具，亦可加配食物夾等用品。"}},{"@type":"Question","name":"聖誕派對除了主菜，還應準備甚麼小食？","acceptedAnswer":{"@type":"Answer","text":"聖誕派對菜單可按「小食、沙律、主菜、主食、甜品」五類配搭：開餐前先上方便拿取的一口小食暖場，例如雞翼、迷你漢堡及芝士拼盤，最後以一口甜品作結。聖誕套餐亦可直接加配單點小食。"}}]}';
+	$sets = '{"@type":"ItemList","name":"2026 聖誕到會套餐","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"聖誕寶藏箱．煙燻慢煮美國牛翼板肉盛宴","description":"5 至 40 人聖誕到會套餐，主菜為寶箱煙燻慢煮美國牛翼板肉，配八款聖誕新菜。","image":"https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-beef-box-768x768.jpg","url":"https://aoaodelivery.com/product-category/christmas-party-catering-set/treasure-box-beef/","brand":{"@type":"Brand","name":"Kitchen AO"},"offers":{"@type":"AggregateOffer","priceCurrency":"HKD","lowPrice":"1928","highPrice":"9888","offerCount":"6","availability":"https://schema.org/InStock"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"聖誕金雞獻禮．燒南乳香慢煮原隻黃油雞","description":"5 至 40 人聖誕到會套餐，主菜為燒南乳香慢煮原隻黃油雞，配八款聖誕新菜。","image":"https://aoaodelivery.com/wp-content/uploads/2026/11/20_26xmas-chicken-2-768x768.jpg","url":"https://aoaodelivery.com/product-category/christmas-party-catering-set/golden-roast-chicken/","brand":{"@type":"Brand","name":"Kitchen AO"},"offers":{"@type":"AggregateOffer","priceCurrency":"HKD","lowPrice":"1688","highPrice":"9288","offerCount":"6","availability":"https://schema.org/InStock"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"聖誕開箱雙寶．燒南乳香慢煮原隻黃油雞 × 煙燻慢煮美國牛翼板肉","description":"48 至 100 人聖誕到會套餐，同時送上原隻黃油雞及煙燻美國牛翼板肉兩大主菜，配八款聖誕新菜。","image":"https://aoaodelivery.com/wp-content/uploads/2026/11/2026-XMAS-IG-16-768x960.jpg","url":"https://aoaodelivery.com/product-category/christmas-party-catering-set/twin-treasures-chicken-beef/","brand":{"@type":"Brand","name":"Kitchen AO"},"offers":{"@type":"AggregateOffer","priceCurrency":"HKD","lowPrice":"12418","highPrice":"22888","offerCount":"4","availability":"https://schema.org/InStock"}}}]}';
+	$data['aoXmasFaqzh']  = json_decode( $faq, true );
+	$data['aoXmasSetszh'] = json_decode( $sets, true );
+	return $data;
+}
+add_filter( 'rank_math/json_ld', 'ao_xmas_lp_schema_zh', 99 );

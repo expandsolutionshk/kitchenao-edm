@@ -442,10 +442,11 @@ page = f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <title>核心頁面 KW 分配｜Kitchen AO</title><style>{CSS}</style></head><body>
 {top_html('核心')}
 <header><h1>🏢 核心頁面 KW 分配（公司到會、到會推介＋其他待 review 頁面）</h1>
-<p>資料：Semrush Organic Positions HK（2026-10-23，Kitchen AO／Kama／Bear）、GSC 近 3 個月（2026-10-08；首頁、公司到會、到會推介 2026-10-30）、Position Tracking（2026-10-24）、Google 自動完成｜<a href="./index.html">← 返回網站架構圖</a>｜<a href="./xmas-kw.html">🎄 聖誕 KW 分配</a></p></header>
+<p><a href="#s2026-12"><b>2026-12 定位及策略更新 ›</b></a>｜資料：Semrush Organic Positions HK（2026-10-23，Kitchen AO／Kama／Bear）、GSC 近 3 個月（2026-10-08；首頁、公司到會、到會推介 2026-10-30）、Position Tracking（2026-10-24）、Google 自動完成｜<a href="./index.html">← 返回網站架構圖</a>｜<a href="./xmas-kw.html">🎄 聖誕 KW 分配</a></p></header>
 <div class="wrap">
+{open(os.path.join(HERE, "core-kw-strategy-2026-12.html"), encoding="utf-8").read()}
 {DSEC(MERMAID, "架構圖（中文版；英文版 /en/ 結構相同）", "包括公司到會、到會推介、商務活動、關於我們、常見問題、客製化紀念品及相關 Blog。")}
-<div class="rule"><b>分配原則：</b>一個關鍵字只分配到一頁。整站大字（到會、catering）只由首頁主攻；「推介」字由到會推介頁負責；公司及 Annual Dinner 交易字由公司到會頁負責；資訊字（遊戲、抽獎、場地）放 Blog；餐盒字留在產品分類；派對字由派對到會套餐分類負責。<br><b>中英文分工（10-30）：</b>每個中文頁有對應的 /en/ 英文頁，英文字分配到英文頁（例如 corporate catering → /en/corporate-catering-hk/）；Blog 只有中文版，所以英文的 Annual Dinner 字交給英文公司到會頁。所有聖誕字（中英）已拆到 <a href="./xmas-kw.html">🎄 聖誕 KW 分配頁</a>（Seasonal › 聖誕節）。架構圖中英文版相同。<br><b>注意：</b>公司到會類大部分字在 Semrush 沒有搜尋量，標示「待 KP」，請用下面的種子字清單在 Keyword Planner 查詢後再更新。</div>
+<div class="rule"><b>（12-06 更新見頁頂「2026-12 定位及策略更新」，如有衝突以頁頂為準。）</b><br><b>分配原則：</b>一個關鍵字只分配到一頁。整站大字（到會、到會服務、到會食物、香港到會、catering）只由首頁主攻；「推介」字由到會推介頁負責；「到會套餐」由派對分類負責；公司及 Annual Dinner 交易字由公司到會頁負責；資訊字（遊戲、抽獎、場地）放 Blog；餐盒字留在產品分類；派對字由派對到會套餐分類負責。<br><b>中英文分工（10-30）：</b>每個中文頁有對應的 /en/ 英文頁，英文字分配到英文頁（例如 corporate catering → /en/corporate-catering-hk/）；Blog 只有中文版，所以英文的 Annual Dinner 字交給英文公司到會頁。所有聖誕字（中英）已拆到 <a href="./xmas-kw.html">🎄 聖誕 KW 分配頁</a>（Seasonal › 聖誕節）。架構圖中英文版相同。<br><b>注意：</b>公司到會類大部分字在 Semrush 沒有搜尋量，標示「待 KP」，請用下面的種子字清單在 Keyword Planner 查詢後再更新。</div>
 
 <h2>GSC 對位分析（2026-10-30）</h2><div class="card">{gsc30_html()}</div>
 <h2>關鍵字擁有權：中英文頁分工、主題及重點（2026-11-03 更新）</h2><div class="card">{own_html}</div>

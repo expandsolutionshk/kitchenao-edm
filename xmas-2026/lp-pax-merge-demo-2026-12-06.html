@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕 LP｜按人數揀聖誕套餐＋速覽 合併 Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9E2D5;font-family:-apple-system,"PingFang HK","Noto Sans TC",sans-serif;color:#3A342B}
+.note{max-width:980px;margin:22px auto 14px;padding:14px 18px;background:#141210;color:#EDE6D8;border-radius:10px;font-size:13.5px;line-height:1.7}
+.note b{color:#E4C77E}
+.sec{max-width:980px;margin:0 auto 40px;background:#FBF6EA;padding:54px 28px 48px;border:1px solid #E6DCCB}
+.sh{text-align:center;max-width:760px;margin:0 auto 26px}
+.sh small{display:inline-block;font:italic 400 17px/1 Baskerville,"Baskerville Old Face","Songti TC",Georgia,serif;color:#9A7B2E;margin-bottom:10px}
+.sh h2{font-family:"Songti TC","Noto Serif TC",serif;font-weight:400;font-size:23px;margin:0 0 12px;letter-spacing:.04em;color:#1A1816}
+.sh h2:after{content:"";display:block;width:44px;height:1px;margin:14px auto 0;background:#C8961A}
+.sh p{font-size:14px;color:#6b5f52;margin:0}
+.new{}
+/* 三大系列 */
+.sr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:900px;margin:0 auto 28px;border:1px solid #E6DCCB;background:#fff}
+.sr a{display:block;padding:18px 18px 16px;text-decoration:none;color:inherit;border-left:1px solid #EFE6D2;transition:background .2s}
+.sr a:first-child{border-left:0}
+.sr a:hover{background:#FFFDF6}
+.sr .k{display:block;font:700 10.5px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;letter-spacing:.18em;color:#9A7B2E;margin-bottom:8px}
+.sr .n{display:block;font-family:"Songti TC","Noto Serif TC",serif;font-size:17px;color:#1A1816;margin-bottom:4px}
+.sr .m{display:block;font-size:12.5px;color:#6b5f52;line-height:1.55;min-height:3.1em}
+.sr .p{display:flex;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sr .p b{font-size:16px;color:#1A1816}
+.sr .p i{font-style:normal;font-size:12px;color:#9A7B2E}
+.sr .x{display:inline-block;margin-top:10px;font:700 11px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;letter-spacing:.14em;color:#111;border-bottom:1px solid #C8A24A;padding-bottom:3px}
+/* finder（現有） */
+.finder{max-width:760px;margin:0 auto 22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.finder input{width:120px;padding:12px 14px;border:1px solid #C8A24A;font-size:16px;background:#fff}
+.finder button{background:#111;color:#E4C77E;border:1px solid #111;padding:12px 18px;font:700 12px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.1em}
+.finder .res{flex-basis:100%;text-align:center;color:#9A7B2E;font-weight:600;min-height:1.6em;font-size:14px}
+/* 人數表（現有，示意前幾行） */
+table.px{width:100%;max-width:900px;margin:0 auto;border-collapse:collapse;font-size:13.5px;background:#fff}
+table.px th{background:#111;color:#E4C77E;font-weight:700;text-align:left;padding:9px 8px;letter-spacing:.06em;border-bottom:1px solid #C8A24A}
+table.px td{border-bottom:1px solid #EFE6D2;padding:9px 8px}
+table.px td:nth-child(2){color:#1A1A1A;font-weight:600}
+table.px tr.gap td{background:#FBF6EA;color:#6b5f52}
+table.px th:nth-child(3),table.px td:nth-child(3){font-size:12.5px}
+.more{max-width:900px;margin:0 auto;text-align:center;font-size:12px;color:#9A7B2E;padding:6px 0;background:#fff;border:1px solid #EFE6D2;border-top:0}
+/* 重點資料列 */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);max-width:900px;margin:22px auto 0;border-top:1px solid #C8A24A;border-bottom:1px solid #E6DCCB}
+.facts div{padding:14px 12px;font-size:13px;line-height:1.5;text-align:center;border-left:1px solid #EFE6D2}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:700 10.5px/1 "Helvetica Neue","PingFang HK",Arial,sans-serif;letter-spacing:.16em;color:#9A7B2E;margin-bottom:6px}
+@media(max-width:760px){
+ .sec{padding:40px 14px 36px}
+ .sr{grid-template-columns:1fr}
+ .sr a{border-left:0;border-top:1px solid #EFE6D2}
+ .sr a:first-child{border-top:0}
+ .sr .m{min-height:0}
+ .facts{grid-template-columns:1fr 1fr}
+ .facts div:nth-child(3){border-left:0}
+ .facts div:nth-child(n+3){border-top:1px solid #EFE6D2}
+}
+</style></head><body>
+
+<div class="note"><b>合併方案：「按人數揀聖誕套餐」區加入速覽資料（不放頂部）</b><br>
+新增內容已加入；其餘為現有內容（人數表只示意前幾行）。<br>
+① H2 加入「到會」：按人數揀聖誕到會套餐　② 標題下加三大系列一行（人數、價錢、主菜）　③ 人數表之後加重點資料列<br>
+所有價錢、人數及日期取自現時 LP；12 月 14 日要移走 EARLY88 價錢及早鳥一格。</div>
+
+<section class="sec" id="pax">
+<div class="sh"><small>Find Your Set</small><h2 class="new">按人數揀聖誕到會套餐</h2><p>三大系列適合 5 至 100 人，輸入出席人數，即時建議合適的聖誕到會套餐。</p></div>
+
+<div class="sr new">
+<a href="#series"><span class="k">5 – 40 PAX</span><span class="n">聖誕寶藏箱</span><span class="m">煙燻慢煮美國牛翼板肉，復古寶箱盛載</span><span class="p"><b>HK$1,928 起</b><i>EARLY88 後 HK$1,697 起</i></span><span class="x">查看套餐 ›</span></a>
+<a href="#series"><span class="k">5 – 40 PAX</span><span class="n">聖誕金雞獻禮</span><span class="m">燒南乳香慢煮原隻黃油雞，專屬木箱盛載</span><span class="p"><b>HK$1,688 起</b><i>EARLY88 後 HK$1,485 起</i></span><span class="x">查看套餐 ›</span></a>
+<a href="#series"><span class="k">48 – 100 PAX</span><span class="n">聖誕開箱雙寶</span><span class="m">原隻黃油雞 × 煙燻牛翼板肉兩大主菜</span><span class="p"><b>HK$12,418 起</b><i>EARLY88 後 HK$10,928 起</i></span><span class="x">查看套餐 ›</span></a>
+</div>
+
+<div class="finder"><input type="number" placeholder="例如 20"><button type="button">建議套餐</button><div class="res"></div></div>
+
+<table class="px"><thead><tr><th>出席人數</th><th>建議套餐</th><th>另一選擇</th></tr></thead><tbody>
+<tr><td>5 至 6 人</td><td>5-6 人套餐</td><td></td></tr>
+<tr class="gap"><td>7 人</td><td>8-10 人套餐</td><td>或 5-6 人套餐加配單點</td></tr>
+<tr><td>8 至 10 人</td><td>8-10 人套餐</td><td></td></tr>
+<tr class="gap"><td>11 人</td><td>12-16 人套餐</td><td>或 8-10 人套餐加配單點</td></tr>
+</tbody></table>
+<div class="more">（其餘人數照現有表格，至 100 人以上）</div>
+
+<div class="facts new">
+<div><b>每位約</b>HK$226 至 386（原價）</div>
+<div><b>供應及送貨</b>12 月 12 日至 27 日</div>
+<div><b>早鳥優惠</b>12 月 13 日前 EARLY88 享 88 折</div>
+<div><b>送貨</b>熱食保溫送到・全港送貨</div>
+</div>
+</section>
+</body></html>

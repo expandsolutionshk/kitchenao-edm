@@ -1,0 +1,20 @@
+/*
+ * Kitchen AO Organization Schema 補充（全站，中英）
+ * 2026-12-06：在 Rank Math 原有的 #organization 加入品牌事實，供 Google 及 AI 讀取
+ * 不加評分（Google 不接受網站自行標記 Google 評論）
+ */
+function ao_org_schema( $data ) {
+	global $TRP_LANGUAGE;
+	$is_en = ! empty( $TRP_LANGUAGE ) && 0 === strpos( $TRP_LANGUAGE, 'en' );
+	$common = '{"alternateName":["Kitchen AO 到會","AOAOdelivery"],"foundingDate":"2020","parentOrganization":{"@type":"Organization","name":"菁花飲食集團"},"areaServed":{"@type":"AdministrativeArea","name":"Hong Kong"},"openingHours":["Mo-Su 12:00-22:00"],"currenciesAccepted":"HKD","paymentAccepted":"Credit Card, PayMe, FPS","slogan":"WE SERVE. WE WOW.","contactPoint":[{"@type":"ContactPoint","telephone":"+852-6901-1987","contactType":"customer service","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:00","closes":"22:00"},"areaServed":"HK","availableLanguage":["zh-HK","en"]}]}';
+	$zh     = '{"description":"Kitchen AO 是香港到會服務品牌，為 5 至 100 人以上的派對、生日會、公司活動及節日聚會提供到會套餐及單點美食，熱食保溫送到全港。前身 AOAOdelivery 於 2020 年開始提供外賣到會，2022 年正名 Kitchen AO，已為超過 500 間企業及機構提供到會服務。","knowsAbout":["香港到會","派對到會","公司到會","聖誕到會","Finger Food 到會","商務餐盒","素食到會"]}';
+	$en     = '{"description":"Kitchen AO is a Hong Kong catering brand providing catering sets and à la carte dishes for parties, birthdays, office events and festive gatherings of 5 to 100+ guests, with hot food delivered across Hong Kong. Founded as AOAOdelivery in 2020 and renamed Kitchen AO in 2022, it has catered for more than 500 companies and organisations.","knowsAbout":["Hong Kong catering","party catering","corporate catering","Christmas catering","finger food catering","corporate lunch boxes","vegetarian catering"]}';
+	$add = array_merge( json_decode( $common, true ), json_decode( $is_en ? $en : $zh, true ) );
+	foreach ( $data as $key => $item ) {
+		if ( is_array( $item ) && isset( $item['@id'] ) && false !== strpos( $item['@id'], '#organization' ) ) {
+			$data[ $key ] = array_merge( $item, $add );
+		}
+	}
+	return $data;
+}
+add_filter( 'rank_math/json_ld', 'ao_org_schema', 99 );
