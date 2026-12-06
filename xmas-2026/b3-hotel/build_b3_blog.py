@@ -5,16 +5,7 @@ B2=open('/sessions/great-festive-darwin/mnt/Downloads/b2-christmas-food-hong-kon
 exec(open(os.path.join(D,'build_b3.py'),encoding='utf-8').read().split("def money")[0])  # 取得 H 資料（酒店列表）
 U='https://aoaodelivery.com'; UP=U+'/wp-content/uploads/'
 IN='target="_blank" rel="noopener"'; NF='target="_blank" rel="nofollow noopener"'
-IMG={'isl':'https://sitecore-cd-imgr.shangri-la.com/MediaFiles/B/7/6/%7BB766D47B-9E75-4371-B2D5-DCAC2209F226%7DISL_celebration_Turkey_2025_offerpage_1180x535_V4.jpg?w=360&h=175&mode=crop&scale=both',
- 'rgke':'https://back.rgke.com.hk/upload/img/202610/29/img_17932494855372.jpg',
- 'ren':'https://renhongkong-eshop.com/upload/img/202611/19/img_17950782056330.jpg',
- 'icon':'https://eshop.hotel-icon.com/assets/upload/417/xmas-combo-set-c-6aed2ded0637a.jpg',
- 'fs':'https://shopfourseasonshk.com/cdn/shop/files/FSHKChristmas2026-Takeaway-Slow-RoastedButterballTurkey-SquareShot_f383e41a-e15a-41d6-9a46-44fa7eb171b7.jpg?v=1791361612&width=640',
- 'rw':'https://www.rosewoodhkshop.com/cdn/shop/files/Rosewood_Hong_Kong_Henry_Rosewood_Thanksgiving_Turkey_LS_R001.jpg?v=1794539277&width=1000',
- 'mo':'https://hongkong.mandarinorientalshop.com/cdn/shop/files/Free-RangeTurkey_2048x.jpg?v=1793006715',
- 'mira':'https://d2xd31iqznwe76.cloudfront.net/public/media/merchant/1962/system/1f/c1/1fc15775-7792-4962-98d9-0c365a4bfeb2',
- 'regal':'https://shoplineimg.com/621f29309687be005cb09602/69169e6195e567000ad5678d/800x.webp?source_format=jpg',
- 'lh':'https://langhamhk.buys.hk/upload/img/202612/02/img_17961815205839.png'}
+IMG={'isl':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-island-shangri-la.jpg','rgke':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-royal-garden.jpg','ren':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-renaissance-harbour-view.jpg','icon':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-hotel-icon.jpg','fs':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-four-seasons.jpg','rw':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-rosewood.jpg','mo':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-mandarin-oriental.jpg','mira':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-the-mira.jpg','regal':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-regal-hotels.jpg','lh':'https://aoaodelivery.com/wp-content/uploads/2026/12/hotel-christmas-turkey-2026-langham.jpg'}
 def money(n): return 'HK$'+format(n,',')
 def hotel(h):
     src=h['name']+(' '+h['en'] if h['en']!=h['name'] else '')
