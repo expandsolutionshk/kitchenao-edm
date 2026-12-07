@@ -23,10 +23,10 @@ tail=re.sub(r'(<ol class="sb-toc"[^>]*>).*?(</ol>)',lambda m:m.group(1)+toc+m.gr
 # ---- 側欄 ----
 tail=tail.replace('<span>2026-12-03</span>','<span>2026-12-07</span>').replace('<span>約 12 分鐘</span>','<span>約 8 分鐘</span>')
 a=tail.index('<div class="sb sbx">'); b=tail.index('<div class="sb sb-b2b">')
-HOT=[('/product-category/party/foot-party/','2026/03/5-6_101-X-KITCHENAO-03-03-300x300.jpg','5–6','5–100 人．最受歡迎','美食派對','熱盤主菜配小食及甜品','1,388'),
-     ('/product-category/party/refreshment-set/','2023/11/refreshmentparty-03-300x300.jpg','12–16','輕食及酒會首選','輕食宴會','Finger Food 及冷熱小食','2,688'),
-     ('/product-category/party/boat-party-set/','2025/04/WhatsApp-Image-2025-04-12-at-4.08.26-PM-600x600.jpeg','10+','船河及戶外派對','船河套餐','方便搬運的包裝','3,358'),
-     ('/product-category/%e5%95%86%e5%8b%99%e6%b4%bb%e5%8b%95/commercial-lunch-box/','2025/04/CAB-Commercial-Meal-Lv2_%E9%A0%81%E9%9D%A2_1-1-724x1024-1-600x600.jpg','1','公司午餐．每人一盒','商務餐盒','會議及員工午餐','108')]
+HOT=[('/product-category/%e5%95%86%e5%8b%99%e6%b4%bb%e5%8b%95/commercial-lunch-box/','2025/04/CAB-Commercial-Meal-Lv2_%E9%A0%81%E9%9D%A2_1-1-724x1024-1-600x600.jpg','1','員工午餐．每人一盒','商務餐盒','會議及員工午餐','108'),
+ ('/product-category/%e5%95%86%e5%8b%99%e6%b4%bb%e5%8b%95/executive-premium-meal-box/','2025/04/%E8%9E%A2%E5%B9%95%E6%88%AA%E5%9C%96-2026-10-17-%E4%B8%8B%E5%8D%885.20.08-592x600.png','1','客戶會議及貴賓','高級餐盒','董事會及貴賓接待','248'),
+ ('/product-category/party/refreshment-set/','2023/11/refreshmentparty-03-300x300.jpg','12–16','茶會及酒會首選','輕食宴會','Finger Food 及冷熱小食','2,688'),
+ ('/product-category/party/foot-party/','2026/03/5-6_101-X-KITCHENAO-03-03-300x300.jpg','5–6','春茗及聚會','美食派對','熱盤主菜配小食及甜品','1,388')]
 sbx='<div class="sb sbx hotA"><p class="sb-h">熱門到會套餐</p>'+''.join(f'<a class="sx" href="{U}{h}" {IN}><span class="sx-ph"><img src="{UP}{im}" alt="{n}" loading="lazy"></span><span class="sx-tx"><small>{tg}</small><b>{n}</b><i>{sub}</i><strong>HK$<span>{pr}</span> 起</strong><u>查看套餐</u></span></a>' for h,im,px,tg,n,sub,pr in HOT)+f'<a class="sb-all" href="{U}/corporate-catering-hk/" {IN}>查看公司到會服務</a></div>\n'
 tail=tail[:a]+sbx+tail[b:]
 for x,y in [('CORPORATE｜公司聖誕派對','CORPORATE｜公司到會'),('<b class="b2-t">年終派對及公司聚餐到會</b>','<b class="b2-t">公司活動及商務到會</b>'),
