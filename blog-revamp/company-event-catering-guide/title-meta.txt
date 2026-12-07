@@ -1,0 +1,17 @@
+公司活動到會指南（改版）Rank Math 設定
+
+SEO Title：
+公司活動到會指南 2027｜春茗、年會及會議茶點預算、餐單及報價清單｜Kitchen AO
+
+Meta Description：
+籌備公司春茗、年會或會議茶點？按活動類型計算每位預算、配搭餐單及核對報價，附熱食保溫、送貨安排及 2027 旺季預訂時間表。Kitchen AO 已服務 500+ 企業及機構。
+
+文章標題（H1，WordPress 標題欄）：
+公司活動到會指南 2027：春茗、年會及會議茶點的預算、餐單與報價清單
+
+Focus Keyword：公司活動到會
+次要（Rank Math 可加）：公司春茗、茶點到會、會議茶點、annual dinner
+
+Slug：保持不變 /blog/company-event-catering-guide/
+精選圖片：建議換成橫向 16:9 圖（現時為直身 768x1024）
+注意：舊內文的「[你嘅品牌名稱]」及斷鏈 /busines-event/ 會隨整篇替換一併移除
