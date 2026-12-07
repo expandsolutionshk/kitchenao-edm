@@ -1,0 +1,86 @@
+<style>
+.cnyk{container-type:inline-size;font-family:"Noto Serif TC","Songti TC",serif;margin:0 0 28px}
+.cnyk *{box-sizing:border-box}
+.cnyk .f{position:relative;display:grid;grid-template-columns:46% 54%;aspect-ratio:16/9;overflow:hidden}
+.cnyk .pp{position:relative;z-index:2;padding:4.2cqw 4.4cqw 3.6cqw;display:flex;flex-direction:column;min-width:0}
+.cnyk .mh{font:700 max(10px,1.3cqw) Arial,sans-serif;letter-spacing:.22em;padding-bottom:1.5cqw;border-bottom:2px solid currentColor;white-space:nowrap}
+.cnyk .kk{margin-top:auto;font-weight:500;font-size:2.7cqw;letter-spacing:.3em}
+.cnyk .h{font-weight:900;font-size:8.2cqw;line-height:1.05;white-space:nowrap;margin-top:.6cqw}
+.cnyk .n{display:flex;align-items:baseline;gap:1.4cqw;margin-top:2cqw;padding-top:1.6cqw;border-top:1px solid currentColor}
+.cnyk .n b{font:italic 900 7.4cqw/.9 "Playfair Display",Georgia,serif}
+.cnyk .n span{font-weight:900;font-size:3.4cqw}
+.cnyk .tg{font-size:max(10.5px,1.75cqw);margin-top:1.2cqw;white-space:nowrap}
+.cnyk .ph{position:relative;z-index:1;min-width:0}
+.cnyk .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cnyk .lg{position:absolute;z-index:4;right:2.2cqw;top:2.2cqw;background:#fff;border-radius:40px;padding:.7cqw 1.4cqw;font:800 max(10px,1.3cqw) Arial;letter-spacing:.08em;color:#141414}
+.cnyk .dec{position:absolute;z-index:3;pointer-events:none}
+.cnyk .wave{background:radial-gradient(circle at 50% 100%,transparent 18%,var(--w) 19% 23%,transparent 24% 38%,var(--w) 39% 43%,transparent 44% 58%,var(--w) 59% 63%,transparent 64%) 0 0/4.8cqw 2.4cqw,radial-gradient(circle at 50% 100%,transparent 18%,var(--w) 19% 23%,transparent 24% 38%,var(--w) 39% 43%,transparent 44% 58%,var(--w) 59% 63%,transparent 64%) 2.4cqw 1.2cqw/4.8cqw 2.4cqw}
+/* A 紅金 */
+.cnyk.A .f{background:#A3122A;color:#FBEFD5}
+.cnyk.A .mh,.cnyk.A .n{color:#E9C46A}.cnyk.A .h{color:#fff}.cnyk.A .n b{color:#F7CE46}.cnyk.A .n span{color:#fff}.cnyk.A .tg{color:#F3DDB0}
+.cnyk.A .ph{margin:2.2cqw 2.2cqw 2.2cqw 0;border:.35cqw solid #E9C46A;border-radius:1.2cqw;overflow:hidden}
+.cnyk.A .wv{left:0;bottom:0;width:46%;height:6cqw;--w:rgba(233,196,106,.45);opacity:.9}
+.cnyk.A .ln1{left:40%;top:-1cqw;width:5.4cqw}.cnyk.A .ln2{left:33.5%;top:-1cqw;width:3.8cqw}
+.cnyk.A .cl{left:24%;top:11cqw;width:12cqw;opacity:.55}
+/* B 米白 */
+.cnyk.B .f{background:#FBF5EA;color:#141414;border:1px solid #141414}
+.cnyk.B .mh{color:#A3122A}.cnyk.B .h{color:#A3122A}.cnyk.B .n b{color:#A3122A}.cnyk.B .tg{color:#5a4f44}
+.cnyk.B .ph{margin:3.2cqw 3cqw 0 0;border-radius:50cqw 50cqw 0 0;overflow:hidden;border:.35cqw solid #C8A24A;border-bottom:0}
+.cnyk.B .wv{left:0;bottom:0;width:100%;height:5cqw;--w:rgba(163,18,42,.22)}
+.cnyk.B .str{left:0;top:0;width:100%;height:9cqw}
+.cnyk.B .bl1{left:34%;top:8cqw;width:6cqw}.cnyk.B .bl2{left:40%;top:14cqw;width:3.6cqw}
+/* C 深紅燙金框 */
+.cnyk.C .f{background:radial-gradient(circle at 75% 50%,#9B1B2C,#5E0A16 70%);color:#F3DDB0}
+.cnyk.C .fr{inset:1.6cqw;border:.25cqw solid #D9B45A;outline:.12cqw solid rgba(217,180,90,.6);outline-offset:-.9cqw;border-radius:.6cqw}
+.cnyk.C .mh,.cnyk.C .n{color:#E9C46A}.cnyk.C .h{color:#F7CE46}.cnyk.C .n b{color:#F7CE46}.cnyk.C .kk{color:#fff}
+.cnyk.C .ph{display:flex;align-items:center;justify-content:center}
+.cnyk.C .ph .md{width:36cqw;height:36cqw;border-radius:50%;overflow:hidden;border:.5cqw solid #E9C46A;box-shadow:0 0 0 1.2cqw rgba(233,196,106,.18)}
+.cnyk.C .cl1{right:3cqw;bottom:3cqw;width:14cqw;opacity:.7}.cnyk.C .cl2{left:30%;top:4cqw;width:10cqw;opacity:.35}
+.cnyk.C .bl1{right:4.5cqw;top:4.5cqw;width:6cqw}.cnyk.C .bl2{left:3.5cqw;bottom:3.5cqw;width:5cqw}
+.cnyk.C .lg{right:4cqw;top:auto;bottom:4cqw}
+@container (max-width:600px){
+ .cnyk .f{grid-template-columns:1fr;aspect-ratio:auto}
+ .cnyk .ph{order:-1;aspect-ratio:4/3}
+ .cnyk .pp{padding:5cqw 5.6cqw}
+ .cnyk .mh{font-size:2.4cqw}.cnyk .kk{margin-top:5cqw;font-size:5cqw}.cnyk .h{font-size:16cqw}
+ .cnyk .n b{font-size:14cqw}.cnyk .n span{font-size:6.4cqw}.cnyk .tg{font-size:3.6cqw}
+ .cnyk .lg{font-size:2.6cqw;padding:1.2cqw 2.4cqw;right:4cqw;top:4cqw}
+ .cnyk.A .ph{margin:3cqw 3cqw 0}.cnyk.A .wv{width:100%;height:8cqw}.cnyk.A .ln1{left:auto;right:8cqw;top:-2cqw;width:9cqw}.cnyk.A .ln2{left:auto;right:20cqw;top:-2cqw;width:6.5cqw}.cnyk.A .cl{display:none}
+ .cnyk.B .ph{margin:12cqw 6cqw 0}.cnyk.B .str{height:14cqw}.cnyk.B .bl1,.cnyk.B .bl2{display:none}.cnyk.B .wv{height:7cqw}
+ .cnyk.C .ph{padding:8cqw 0 2cqw}.cnyk.C .ph .md{width:62cqw;height:62cqw}.cnyk.C .lg{top:5cqw;bottom:auto;right:5cqw}.cnyk.C .cl1{bottom:auto;top:40cqw;width:22cqw}.cnyk.C .bl1{width:9cqw}.cnyk.C .bl2{width:8cqw}
+}
+</style>
+<!-- SVG 元素 -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="lan" viewBox="0 0 60 130"><line x1="30" y1="0" x2="30" y2="20" stroke="#E9C46A" stroke-width="2"/><rect x="19" y="18" width="22" height="7" rx="2" fill="#E9C46A"/><ellipse cx="30" cy="55" rx="27" ry="31" fill="#D7263D"/><path d="M30 25Q12 55 30 86M30 25Q48 55 30 86M30 25V86M8 55h44" stroke="#F7CE46" stroke-width="1.6" fill="none" opacity=".75"/><rect x="19" y="84" width="22" height="7" rx="2" fill="#E9C46A"/><path d="M23 91h14l-2 34h-10z" fill="#F7CE46"/></symbol>
+<symbol id="cld" viewBox="0 0 160 60"><path d="M8 50h120c10 0 18-8 18-18s-8-18-18-18c-3 0-6 1-8 2-3-8-11-14-20-14-10 0-18 6-21 15-3-2-7-3-11-3-11 0-20 9-20 20 0 1 0 2 .2 3-1-.2-2-.3-3-.3-8 0-14 6-14 13M110 30c0-6 5-10 10-10s9 4 9 9-4 8-8 8-7-3-7-6M66 34c0-5 4-8 8-8s7 3 7 7" fill="none" stroke="#E9C46A" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="blo" viewBox="0 0 60 60"><g fill="#F7CE46"><circle cx="30" cy="17" r="11"/><circle cx="42.4" cy="26" r="11"/><circle cx="37.7" cy="40.5" r="11"/><circle cx="22.3" cy="40.5" r="11"/><circle cx="17.6" cy="26" r="11"/></g><circle cx="30" cy="30" r="7" fill="#C8102E"/><g fill="#F7CE46"><circle cx="30" cy="23" r="1.6"/><circle cx="36" cy="28" r="1.6"/><circle cx="33" cy="35" r="1.6"/><circle cx="27" cy="35" r="1.6"/><circle cx="24" cy="28" r="1.6"/></g></symbol>
+<symbol id="blr" viewBox="0 0 60 60"><g fill="#C8102E"><circle cx="30" cy="17" r="11"/><circle cx="42.4" cy="26" r="11"/><circle cx="37.7" cy="40.5" r="11"/><circle cx="22.3" cy="40.5" r="11"/><circle cx="17.6" cy="26" r="11"/></g><circle cx="30" cy="30" r="7" fill="#F7CE46"/></symbol>
+<symbol id="str" viewBox="0 0 800 90" preserveAspectRatio="none"><path d="M0 8Q400 70 800 8" stroke="#C8A24A" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+
+<!-- 方案 A 紅金 -->
+<div class="cnyk A"><div class="f">
+<div class="pp"><div class="mh">CHINESE NEW YEAR · 2027</div><div class="kk">團年飯．開年飯</div><div class="h">日子寓意</div><div class="n"><b>8</b><span>款意頭菜式</span></div><div class="tg">年三十 2月5日｜年初二 2月7日</div></div>
+<div class="ph"><img src="https://aoaodelivery.com/wp-content/uploads/2023/12/20221114_AOKitchen_-321-1024x1024.jpg" alt=""></div>
+<div class="dec wv wave"></div>
+<svg class="dec ln1" viewBox="0 0 60 130"><use href="#lan"/></svg><svg class="dec ln2" viewBox="0 0 60 130"><use href="#lan"/></svg>
+<svg class="dec cl" viewBox="0 0 160 60"><use href="#cld"/></svg>
+<span class="lg">KITCHEN AO</span></div></div>
+
+<!-- 方案 B 米白 -->
+<div class="cnyk B"><div class="f">
+<div class="pp"><div class="mh">CHINESE NEW YEAR · 2027</div><div class="kk">團年飯．開年飯</div><div class="h">日子寓意</div><div class="n"><b>8</b><span>款意頭菜式</span></div><div class="tg">年三十 2月5日｜年初二 2月7日</div></div>
+<div class="ph"><img src="https://aoaodelivery.com/wp-content/uploads/2023/12/20221114_AOKitchen_-321-1024x1024.jpg" alt=""></div>
+<div class="dec wv wave"></div>
+<svg class="dec bl1" viewBox="0 0 60 60"><use href="#blr"/></svg><svg class="dec bl2" viewBox="0 0 60 60"><use href="#blr"/></svg>
+<span class="lg" style="border:1px solid #141414">KITCHEN AO</span></div></div>
+
+<!-- 方案 C 深紅燙金框 -->
+<div class="cnyk C"><div class="f">
+<div class="pp"><div class="mh">CHINESE NEW YEAR · 2027</div><div class="kk">團年飯．開年飯</div><div class="h">日子寓意</div><div class="n"><b>8</b><span>款意頭菜式</span></div><div class="tg">年三十 2月5日｜年初二 2月7日</div></div>
+<div class="ph"><div class="md"><img src="https://aoaodelivery.com/wp-content/uploads/2023/12/20221114_AOKitchen_-321-1024x1024.jpg" alt=""></div></div>
+<div class="dec fr"></div>
+<svg class="dec cl1" viewBox="0 0 160 60"><use href="#cld"/></svg><svg class="dec cl2" viewBox="0 0 160 60"><use href="#cld"/></svg>
+<svg class="dec bl1" viewBox="0 0 60 60"><use href="#blo"/></svg><svg class="dec bl2" viewBox="0 0 60 60"><use href="#blo"/></svg>
+<span class="lg">KITCHEN AO</span></div></div>
