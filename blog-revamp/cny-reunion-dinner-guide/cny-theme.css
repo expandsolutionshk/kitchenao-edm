@@ -1,0 +1,32 @@
+/* CNY red gold theme (no black) */
+.b2x .ao-h2,.b2x .aoq h3,.b2x .aoq .cd b,.b2x .aoq .faq summary,.b2x .aoq td:first-child,.b2x .aoq .ar b,.b2x .ao-article strong,.b2x .aoq strong{color:#8E1020!important}
+.b2x .ao-h2:before{background:linear-gradient(90deg,#C8102E,#E9C46A)!important}
+.b2x .ao-h2 .no{color:#C8102E!important}
+.b2x .aoq,.b2x .aoq p,.b2x .aoq li{color:#4A2A22}
+.b2x .aoq a{color:#B0122C}
+.b2x .aoq .ans{background:linear-gradient(135deg,#A3122A,#7E0E1F)!important;border-color:#E9C46A!important;color:#FBEFD5!important}
+.b2x .aoq .ans li{color:#FBEFD5!important}.b2x .aoq .ans b.t,.b2x .aoq .ans li b{color:#F7CE46!important}
+.b2x .aoq th{background:#A3122A!important;color:#F7CE46!important}
+.b2x .aoq td:first-child{background:#FDF3E7!important}
+.b2x .aoq .tw{border-color:#EED7B8!important}
+.b2x .aoq .cd{border-color:#EED7B8!important}
+.b2x .aoq .cd .n{background:#C8102E!important;color:#fff!important}
+.b2x .aoq .cd p strong{color:#B0122C!important}
+.b2x .aoq .cd .go{color:#B0122C!important}
+.b2x .aoq .cta a{background:#A3122A!important;color:#F7CE46!important}
+.b2x .aoq .cta a.o{background:#fff!important;color:#A3122A!important;border:1px solid #A3122A!important}
+.b2x .aoq .soon{background:linear-gradient(135deg,#A3122A,#7E0E1F)!important;border-color:#E9C46A!important}
+.b2x .aoq .soon a{background:#F7CE46!important;color:#8E1020!important}
+.b2x .aoq .faq{border-color:#EED7B8!important}.b2x .aoq .faq summary:after{color:#C8102E!important}
+.b2x .aoq .dl li:before{color:#C8102E!important}
+.b2x .aoq .cal{border-color:#EED7B8!important;background:#FFF9F0!important}
+.b2x .aoq .cal-h{border-bottom-color:#A3122A!important}.b2x .aoq .cal-h b{color:#8E1020!important}
+.b2x .aoq .cal-g .d.ev2{background:#E9C46A!important;color:#8E1020!important}.b2x .aoq .cal-g .d.ev2 b{color:#8E1020!important}
+.b2x .aoq .cal-l i.ev2{background:#E9C46A!important}
+.b2x .aoq .note,.b2x .aoq .src{color:#9A6B5E!important}
+.b2x .mtoc summary,.b2x .mbar .cur,.b2x .drawer .sb-toc a.on,.b2x .sb-toc a.on,.b2x .sb-toc li.pt,.b2x .sb-meta div,.b2x .sb-au .au,.b2x .b2-t,.b2x .biz summary span,.b2x .biz-p li,.b2x .hotA .sx-tx b,.b2x .hotA .sx-tx strong span,.drawer .sb-toc a.on,.mbar .cur{color:#8E1020!important}
+.b2x .b2-btn{background:#A3122A!important;color:#F7CE46!important}
+.b2x .sb-wa,.b2x .xbg{background:radial-gradient(120% 90% at 80% 10%,#C8102E 0,#7E0E1F 60%)!important}
+.b2x .biz-lk{border-color:#A3122A!important;color:#A3122A!important}
+.b2x .biz-p li em,.b2x .biz-wa{color:#8E1020!important}
+.b2x .hotA .sx-tx small,.b2x .hotA .sx-tx strong,.b2x .hotA .sb-h{color:#B0122C!important}

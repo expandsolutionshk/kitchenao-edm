@@ -13,15 +13,15 @@ _FT='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+
 kv=(_FT+'<style>'+_EK+'</style><div class="ao-ekv a"><div class="f"><div class="pp"><div class="mh"><span>CHINESE NEW YEAR · 2027</span></div>'
     '<div class="kk">團年飯．開年飯</div><div class="h">日子寓意</div><div class="n"><b>8</b><span>款意頭菜式</span></div>'
     '<div class="tg">年三十 2月5日｜年初二 2月7日</div></div>'
-    '<div class="ph"><img class="bg" src="'+UP+'2023/12/20221114_AOKitchen_-321-1024x1024.jpg" alt="團年飯及開年飯意頭菜：乳豬寓意鴻運當頭" fetchpriority="high" decoding="async"><span class="lg lgp">'+_LG+'</span></div></div></div>')
+    '<div class="ph"><img class="bg" src="'+UP+'2023/12/20221114_AOKitchen_-321-1024x1024.jpg" alt="2027 團年飯及開年飯全攻略：意頭菜乳豬" fetchpriority="high" decoding="async"><span class="lg lgp">'+_LG+'</span></div></div></div>')
 # ---- 新年封面 A2（紅金．圓章）----
-KVT=dict(kk='團年飯．開年飯',h='日子寓意',nb='8',ns='款意頭菜式',tg='年三十 2月5日｜年初二 2月7日')
+KVT=dict(kk='2027 新春飯局',h='團圓開年',nb='8',ns='款意頭菜式',tg='團年飯 2月5日｜開年飯 2月7日')
 import importlib.util as _iu
 _sp=_iu.spec_from_file_location('kvab','make_kv_ab.py')
 _src=open('make_kv_ab.py',encoding='utf-8').read().split("FONT=")[0]
 _ns={}; exec(_src.replace("import sys","import sys\nsys.argv=['x']"),_ns)
 _T=f'<div class="pp"><div class="mh">CHINESE NEW YEAR · 2027</div><div class="kk">{KVT["kk"]}</div><div class="h">{KVT["h"]}</div><div class="n"><b>{KVT["nb"]}</b><span>{KVT["ns"]}</span></div><div class="tg">{KVT["tg"]}</div></div>'
-_IMG='<img class="bg" src="'+_ns['P']+'" alt="團年飯及開年飯意頭菜：乳豬寓意鴻運當頭" fetchpriority="high" decoding="async">'
+_IMG='<img class="bg" src="'+_ns['P']+'" alt="2027 團年飯及開年飯全攻略：意頭菜乳豬" fetchpriority="high" decoding="async">'
 _sv=_ns['sv']; _L='0 0 60 130'; _F='0 0 60 60'
 _txt=''.join(sorted(set(''.join(KVT.values())+'CHINESE NEW YEAR · 2027')))
 _FT2='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Playfair+Display:ital,wght@1,900&display=swap&text='+_u.quote(_txt,safe='')+'">'
@@ -58,7 +58,7 @@ css=CSS+'.b2x .hotA{background:#FBF7EE!important;border:1px solid #E8D9B2!import
 css=css.replace('.aoq .card .k{','.aoq .card .kk{')
 css=re.sub(r'\.aoq h2\{[^}]*\}\n\.aoq h2 \.no\{[^}]*\}\n','',css)
 css=css.replace('.aoq{max-width:860px;margin:0 auto;','.aoq{')
-out=head+kv+tb+'<style>'+css+'</style>\n'+body+tail+LD
+out=head+kv+tb+'<style>'+css+'</style>\n'+body+tail+'<style>'+open('cny-theme.css',encoding='utf-8').read()+'</style>'+LD
 m=re.search(r'(&text=)([^"&]+)',out)
 old=up.unquote(m.group(2)); add=''.join(sorted(set('團年飯．開年飯 日子寓意 款意頭菜式 年三十 2月5日｜年初二 2月7日')-set(old)))
 out=out.replace(m.group(0),m.group(1)+up.quote(old+add,safe=''),1)
