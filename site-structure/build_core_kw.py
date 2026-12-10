@@ -399,7 +399,7 @@ def gsc30_html():
 <li><b>行動</b>：首頁加內鏈區塊（「公司到會」「到會推介」「派對到會」作連結文字），英文首頁同樣用 corporate catering、party catering 連去英文頁。</li></ul>"""
 
 from diag_embed import N as DN, mm as DMM, section as DSEC, CSS as DCSS, nav_html, NAV_CSS, NAV_JS, top_html, TOP_CSS
-_old1 = '/blog/hongkong-catering-2026-e9-a6-99-e6-b8-af-e5-88-b0-e6-9c-83-e9-82-8a-e9-96-93-e5-a5-bd/'
+_old1 = '/blog/hong-kong-catering-comparison/'
 MERMAID = DMM('LR', [
  DN('H', '首頁（HOME／HOME-EN）', '/', 'ok', '首頁'),
  DN('CORP', 'CORP｜公司到會（Annual Dinner）', '/corporate-catering-hk/', 'old', '服務頁'),

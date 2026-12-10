@@ -1155,7 +1155,7 @@ ZH = dict(
 <p>家庭日及開放日有不少小朋友參與，可配搭{a("/product-category/party/children/", "兒童套餐")}及容易取用的小食，照顧大人及小朋友的口味。</p>
 <h3>加配惹味小食</h3>
 {sl('惹味小食', '熱食小食最受歡迎，適合邊玩邊食的 Team Building 及派對。', SNACK, '/product-category/a-la-carte/snacks/', '查看全部惹味小食')}
-<p>12 月的公司聖誕派對，可參考{a("/blog/christmas-catering-hong-kong/", "聖誕到會套餐")}。</p>
+<p>12 月的公司聖誕派對，可參考{a("/catering/christmas/", "聖誕到會套餐")}。</p>
 <div class="ao-custom"><b>想度身訂製？</b>生日會、迎新及慶功可加入{a("/blog/laser-printed-food-party/", "激光打印食物")}，把公司 Logo 或祝福字句印在食物上；亦可訂製{a("/客製化紀念品訂製服務/", "客製化紀念品")}。歡迎透過 {a("/catering-quote-enquiry/", "到會報價查詢")} 提出。</div>'''),
         ('business-event', 'Event 及 PR 活動', f'''
 <h2>Event 及 PR 活動到會：產品發佈會、記者會及品牌活動</h2>
@@ -1341,7 +1341,7 @@ EN = dict(
 <li>{a("/product-category/party/vegetarians-set/", "Vegetarian set")}: for 6 to 26 guests</li>
 </ul>
 <h3>Family Days and Open Days</h3>
-<p>For events with children, add {a("/product-category/party/children/", "kids' sets")} and easy finger food. For December office Christmas parties, see our {a("/blog/christmas-catering-hong-kong/", "Christmas catering")} guide.</p>'''),
+<p>For events with children, add {a("/product-category/party/children/", "kids' sets")} and easy finger food. For December office Christmas parties, see our {a("/catering/christmas/", "Christmas catering")} guide.</p>'''),
         ('business-event', 'Events &amp; PR', f'''
 <h2>Corporate Event Catering in Hong Kong: Product Launches, Press Events and Receptions</h2>
 <p>Product launches, press events, brand events and pop-up openings are usually standing events where guests mingle as they eat, so bite-sized canapés and finger food work best. These events suit 20 to 200+ guests and are quoted by menu.</p>

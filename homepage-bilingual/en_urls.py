@@ -12,7 +12,7 @@ PAGE = {3:'/privacy-policy/',17:'/about-kitchenao/',2025:'/contacts/',5924:'/foo
 POST = {14128:'catering-pitfalls-guide',14164:'company-event-catering-guide',14183:'kids-birthday-party-catering',14400:'laser-printed-food-party',
  14610:'mothers-day-catering-hong-kong',14795:'vegetarian-catering-hong-kong',14835:'boat-party-catering-guide',15897:'mid-autumn-catering-hong-kong',
  16290:'halloween-catering-hong-kong',16468:'christmas-catering-hong-kong',17646:'cny-reunion-dinner-guide',
- 18461:'hongkong-catering-2026-e9-a6-99-e6-b8-af-e5-88-b0-e6-9c-83-e9-82-8a-e9-96-93-e5-a5-bd',18495:'hong-kong-company-catering-how-to-choose',
+ 18461:'hong-kong-catering-comparison',18495:'hong-kong-company-catering-how-to-choose',
  21808:'hong-kong-picnic-spots-picnic-box',21876:'vegetarian-types-guide',21890:'vegan-vegetarian-meaning'}
 TERM = {132:'party/vegetarians-set',129:'party-set-by-people/100人以上分享選項',126:'party-set-by-people/12-16人分享選項',127:'party-set-by-people/18-25人分享選項',
  124:'party-set-by-people/2-6人分享選項',128:'party-set-by-people/30人以上分享選項',125:'party-set-by-people/7-11人分享選項',118:'party/chill-box',196:'halloween-set',

@@ -1,7 +1,7 @@
 # 公司活動到會指南 2027 改版（正文、FAQ、LD）
 U='https://aoaodelivery.com'; UP=U+'/wp-content/uploads/'; IN='target="_blank" rel="noopener"'
 EX='target="_blank" rel="nofollow noopener"'
-BEST=U+'/blog/hongkong-catering-2026-e9-a6-99-e6-b8-af-e5-88-b0-e6-9c-83-e9-82-8a-e9-96-93-e5-a5-bd/'
+BEST=U+'/blog/hong-kong-catering-comparison/'
 BIZC='/product-category/%e5%95%86%e5%8b%99%e6%b4%bb%e5%8b%95/'
 def img(p,alt): return f'<img src="{UP}{p}" alt="{alt}" loading="lazy">'
 
