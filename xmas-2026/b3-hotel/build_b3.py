@@ -21,7 +21,7 @@ H=[ # type: set / turkey
   order='最少提前 3 天訂購',get='只限自取：12 月 7 日至 27 日上午 11 時至晚上 6 時，於酒店閣樓 Food Studio 提取',deliv='只限自取',
   url='https://renhongkong-eshop.com/zh/Yuletide-Splendour-Turkey-To-Go',ver=True),
  dict(k='icon',t='set',name='唯港薈',en='Hotel ICON',area='尖沙咀東',
-  title='唯港薈聖誕到會｜法國迷你火雞配 GODIVA 朱古力小屋',item='聖誕美食豪華組合（4 至 6 人）',pax='4–6',price=1988,offer='早鳥價 HK$1,788（12 月 9 日或之前）',per='約 HK$331–497',
+  title='唯港薈聖誕到會｜法國迷你火雞配 GODIVA 朱古力小屋',item='聖誕美食豪華組合（4 至 6 人）',pax='4–6',price=1988,offer='早鳥價 HK$1,788 已於 12 月 9 日結束',per='約 HK$331–497',
   desc='法國迷你火雞配多款冰鎮海鮮，加上 GODIVA 黑朱古力聖誕小屋，適合小型聚會。',
   order='最少提前 3 天訂購，12 月 24 日截止預訂',get='只限自取：12 月 12 至 13 日及 18 至 26 日上午 11 時 30 分至晚上 8 時，於大堂餐廳 GREEN 提取',deliv='只限自取',
   url='https://eshop.hotel-icon.com/tc/christmas-2026/productDetail/?id=215291',ver=True),
@@ -167,7 +167,7 @@ body=f'''<div class="b3h">
 <h2>酒店聖誕到會及火雞訂購常見問題</h2>
 {faq_html}
 <h2>編輯總結</h2>
-<p>訂購酒店聖誕火雞，記得留意截單日及取貨安排：文華東方及唯港薈的早鳥優惠本週截止，瑰麗、文華東方、美麗華 及東帝苑可以送貨。如想比較更多到會選擇，可參考<a href="{U}/hong-kong-catering-recommendation/" {IN}>香港到會推介</a>；不想自取的話，Kitchen AO <a href="{U}/catering/christmas/" {IN}>聖誕到會套餐</a>於 12 月 12 日至 27 日熱食保溫送到全港。</p>
+<p>訂購酒店聖誕火雞，記得留意截單日及取貨安排：文華東方及唯港薈的早鳥優惠本週截止，瑰麗、文華東方、美麗華及東帝苑可以送貨。如想比較更多到會選擇，可參考<a href="{U}/hong-kong-catering-recommendation/" {IN}>香港到會推介</a>；不想自取的話，Kitchen AO <a href="{U}/catering/christmas/" {IN}>聖誕到會套餐</a>於 12 月 12 日至 27 日熱食保溫送到全港。</p>
 <p class="upd">最後更新：2026 年 12 月 6 日</p>
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 <script>(function(){{var d=document.currentScript&&document.currentScript.parentNode;if(!d)return;var b=d.querySelectorAll('.flt button'),r=d.querySelectorAll('tbody tr');[].forEach.call(b,function(x){{x.addEventListener('click',function(){{var f=x.getAttribute('data-f');[].forEach.call(b,function(y){{y.classList.toggle('on',y===x)}});[].forEach.call(r,function(t){{var s=f==='all'||(f==='deliv'?t.getAttribute('data-d')==='1':t.getAttribute('data-t')===f);t.classList.toggle('hide',!s)}})}})}})}})();</script>
