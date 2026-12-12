@@ -15,6 +15,12 @@ for _k, _v in NEW.items():
     GKP[_k] = dict(kw=_v['kw'], vol=_v['vol'], m3=_v['m3'], nov=_v['nov'], dec=_v['dec'], new=False, gsc=_v.get('src') == 'GSC')
 for _k, _v in json.load(open(os.path.join(HERE, 'xmas-gkp-b3-2026-12-05.json'), encoding='utf-8')).items():   # Xmas (5).xlsx GKP row 2608+（B5 酒店到會）
     GKP[_k] = dict(kw=_v['kw'], vol=_v['vol'], m3=_v['m3'], nov=_v['nov'], dec=_v['dec'], new=False, gsc=False)
+def _m3(x):
+    try: return float(str(x).replace('%','').replace(',',''))/100
+    except: return None
+GIFT = json.load(open(os.path.join(HERE, 'xmas-gkp-gift-2026-12-13.json'), encoding='utf-8'))   # Xmas 試算表 GKP master list 禮物 cluster＋三大商戶 kw（12-13）
+for _k, _v in GIFT.items():
+    GKP.setdefault(_k, dict(kw=_v['kw'], vol=_v['vol'], m3=_m3(_v['m3']), nov=_v['nov'], dec=_v['dec'], new=False, gsc=False))
 SEM, GSC = C['semrush'], C['gsc']
 P = 'https://aoaodelivery.com'
 E = html.escape
@@ -25,6 +31,8 @@ PAGES = {
  'OLD':   ('舊 Blog：聖誕到會（12-04 已 301 去 LP）', '/blog/christmas-catering-hong-kong/（12-04 中文 Rank Math 301；英文 WPCode 301 去英文 LP）'),
  'B2':    ('Blog 2｜香港人聖誕餐點準備？聖誕小食及派對食物推介', '/blog/christmas-food-hong-kong/（12-04 已上線）'),
  'B5':    ('Blog 5｜酒店到會 2026：10 間酒店聖誕火雞訂購及派對套餐比較', '建議新增：/blog/hotel-christmas-turkey-hong-kong/'),
+ 'B3':    ('Blog 3｜聖誕禮物推薦 2026：按對象及預算選禮（情侶、家人、朋友、同事）', '建議新增：/blog/christmas-gift-ideas-hong-kong/'),
+ 'B4':    ('Blog 4｜聖誕交換禮物推薦：$100 至 $500 實用之選（MUJI、IKEA、LOG-ON、Donki）', '建議新增：/blog/christmas-gift-exchange-ideas/'),
  'SER':   ('三個系列子分類（牛翼板肉／原隻黃油雞／開箱雙寶）', '父分類 /product-category/christmas-party-catering-set/ 之下（已上線）'),
  'PRD':   ('16 個聖誕套餐產品頁', '/product/{人數}pax-christmas-set-{系列}/（11-29 檢查：16 頁全部上線、可收錄）'),
  'ADD':   ('聖誕神秘單品分類＋聖誕樹芝士火腿拼盤（11-29 新增）', '建議網址：/product-category/christmas-party-catering-set/christmas-add-ons/ 及 /product/christmas-tree-cold-cut-cheese-platter/'),
@@ -65,6 +73,24 @@ add('B5', '次要', ['聖誕火雞訂購', '酒店聖誕到會', '聖誕到會�
 add('B5', '長尾', ['酒店到會推介'], use='開場第二段及比較表標題各一次（不放 Title 開頭）')
 add('B5', '長尾', ['聖誕火雞外賣', '聖誕火雞套餐', '酒店火雞', '酒店聖誕套餐', '酒店聖誕外賣', '聖誕酒店外賣', '聖誕外賣酒店', '火雞訂購', '訂火雞', '聖誕火雞到會', '聖誕到會火雞', '火雞到會', '火雞餐'], use='比較表欄名／H3／FAQ（由 LP 及 B2 移入）')
 add('B5', '酒店字', ['港島香格里拉聖誕', '帝苑酒店聖誕', 'hotelicon聖誕', 'rosewood聖誕', '文華東方火雞', '文華東方酒店火雞', '君悅聖誕', '君悅酒店聖誕', '君悅酒店火雞', 'ritzcarlton聖誕', '黃金海岸酒店聖誕', '海洋公園酒店聖誕'], use='各酒店 H3（酒店全名＋聖誕／火雞）；未有介紹的酒店（君悅、Ritz-Carlton、黃金海岸、海洋公園）唔好硬塞')
+
+# ---------- B3 聖誕禮物推薦／B4 交換禮物（12-13 新增；Xmas 試算表 GKP master list 禮物 cluster）----------
+add('B3', '主要', ['聖誕禮物推薦', '聖誕禮物'], use='Title 以「聖誕禮物推薦」開頭；H1／首段 100 字內同時出現「聖誕禮物」')
+add('B3', '次要', ['聖誕節禮物', '聖誕禮物女生', '聖誕禮物男生', '聖誕節禮物排行', '聖誕禮物實用', '實用聖誕禮物', '聖誕小禮物', '男朋友聖誕禮物', '聖誕禮物女朋友', '男士聖誕禮物', '聖誕禮物推介'],
+    use='H2／H3：按對象（女生、男生、男朋友、女朋友、男士）、按預算、實用排行；Meta')
+add('B3', '長尾', ['$150聖誕禮物推介', '$200聖誕禮物', '200蚊禮物', '$300聖誕禮物', '$500聖誕禮物', '$1000聖誕禮物'], use='H2「按預算選聖誕禮物」表格及 H3')
+add('B4', '主要', ['交換禮物', '聖誕交換禮物推薦'], use='Title／H1／首段（Title 以「聖誕交換禮物推薦」開頭）')
+add('B4', '次要', ['聖誕交換禮物', '交換禮物推薦', '交換禮物排行榜', '交換禮物最想收到', '聖誕禮物交換禮物', '聖誕節交換禮物', 'logon聖誕禮物', 'muji聖誕禮物', 'donki聖誕禮物', '伏禮物'],
+    use='H2：最想收到／排行榜、按商戶（LOG-ON、MUJI、Donki、IKEA）、避雷（伏禮物）')
+add('B4', '長尾', ['交換禮物伏', '聖誕交換禮物搞笑', '聖誕交換禮物伏', '最實用的交換禮物', '聖誕禮物交換200元', '聖誕交換禮物推薦200元', '$300交換禮物', '100蚊交換禮物', '$200交換禮物', '$100交換禮物', '學生交換禮物', '地獄交換禮物', '公司交換禮物', '同事聖誕交換禮物', 'logon禮物', '無印聖誕禮物', '禮物盒muji'],
+    use='預算速查表（$100／$200／$300／$500）、搞笑及避雷、公司交換禮物段落（連去公司到會）')
+_used = {n(k) for r in R for k in [r['kw']]}
+def _top(pred, lim):
+    xs = sorted([v for k, v in GIFT.items() if pred(v) and n(v['kw']) not in _used], key=lambda v: -v['dec'])[:lim]
+    for v in xs: _used.add(n(v['kw']))
+    return [v['kw'] for v in xs]
+add('B3', '長尾', _top(lambda v: '交換' not in str(v['cl']) and v['cl'] != '三大商戶' and not any(b in v['kw'].lower() for b in ['logon','log on','muji','無印','donki','驚安']) and 'sub' in v and '語意不明' not in str(v['sub']), 70), use='各對象 H3／產品段落／FAQ（自動按 12 月搜尋量列出，選用自然句子）')
+add('B4', '長尾', _top(lambda v: '交換' in str(v['cl']) or v['cl'] == '三大商戶' or any(b in v['kw'].lower() for b in ['logon','muji','無印','donki']), 50), use='商戶 H2／產品 H3／FAQ（自動按 12 月搜尋量列出）')
 # ---------- Blog 2（新文章：資訊型）----------
 add('B2', '次要', ['聖誕前菜', '聖誕派對前菜'], use='H2「聖誕前菜及小食」＋Kitchen AO 餐牌「聖誕前菜」分類（11-17 新增；GKP 未有數字，下次查詢）')
 add('B2', '長尾', ['partyroom聖誕食物', 'party room聖誕到會', 'party room到會', '聖誕派對場地食物', '學校聖誕派對食物', '教會聖誕聯歡食物', '戶外聖誕派對食物', '聖誕船河食物'], use='H2「不同場地的聖誕派對到會安排」（Party Room、辦公室、家中、學校教會機構、會所天台戶外、船河）；GKP 未有數字，下次查詢')
@@ -237,6 +263,46 @@ B5 = card('B5', '比較清單（交易前）｜新文章｜12-10 前上線', [
   '價錢、早鳥及截單日期（例如唯港薈 12/9、文華東方 12/10）會過期：頁頂寫「資料更新日期」，過期項目標示「已截單」。',
   '編號跟 Excel「Blog KW 重整」：B3＝聖誕禮物推薦、B4＝交換禮物、B5＝酒店到會。'],
   ['← B2（想訂酒店火雞）', '→ B2（火雞份量）', '→ 聖誕金雞獻禮系列', '→ 聖誕寶藏箱系列', '→ 聖誕樹芝士火腿拼盤', '→ LP', '→ REC 到會推介'])
+B3 = card('B3', '資訊型（送禮）｜新文章｜12-16 前上線', [
+  ('H1', '2026 聖誕禮物推薦：50 款實用聖誕禮物，按對象及預算選禮（情侶、家人、朋友、同事）'),
+  ('SEO Title', '聖誕禮物推薦 2026｜50 款實用聖誕禮物：女生、男生、父母及同事｜Kitchen AO'),
+  ('Meta Description', '2026 聖誕禮物推薦：50 款 HK$100 至 HK$2,000 實用聖誕禮物，按女生、男生、男女朋友、父母、小朋友及同事分類，附預算速查表及送禮禁忌。'),
+  ('Focus Keyword', '<mark>聖誕禮物推薦</mark>（副：聖誕禮物、聖誕禮物女生、聖誕禮物男生、實用聖誕禮物）'),
+  ('網址', '<code>/blog/christmas-gift-ideas-hong-kong/</code>（不帶年份，每年更新）'),
+  ('分類', '節日攻略（唔好放「香港到會資訊」，保持到會主題清晰）')], [
+  '答案框：按預算速查表（$100–299／$300–599／$600–1,099／$1,100–2,100）',
+  'H2 聖誕禮物女生推薦（女朋友、老婆、女性朋友）',
+  'H2 聖誕禮物男生推薦（男朋友、老公、男士）',
+  'H2 父母及長輩聖誕禮物',
+  'H2 小朋友及中學生聖誕禮物',
+  'H2 朋友及同事聖誕禮物 → 連 B4 交換禮物',
+  'H2 甚麼都不缺的人送甚麼？（體驗：一場聖誕聚餐 → LP）',
+  'FAQ（FAQPage schema）'], [
+  'GKP（2025 年 12 月）：「聖誕禮物」74,000、「聖誕禮物推薦」8,100、「聖誕禮物女生」6,600、「聖誕禮物男生」4,400、「聖誕節禮物排行」3,600；送禮 cluster 共 1,117 字，12 月合計約 223,000。',
+  '定位：頂層流量及再營銷受眾，對「到會」排名直接幫助有限；用 CTA 及內鏈把權重帶去 LP。今年主力長尾字，「聖誕禮物」大字為 2027 年累積。',
+  'CTA 要分流：家庭聚會 → 原隻黃油雞系列；小朋友派對 → 兒童套餐；公司 → 公司到會頁；甚麼都不缺 → LP。連結文字用「聖誕到會」「聖誕派對到會」等。',
+  '50 個品牌外連全部 rel="nofollow noopener"；產品圖要上載到 WordPress，唔好熱連結品牌網站圖片。價錢會變，頁頂寫資料更新日期。',
+  '避免字眼：「送咩」等口語、「酒店級」、標題放「聖誕大餐」。'],
+  ['→ LP', '→ 聖誕金雞獻禮系列', '→ 兒童套餐', '→ 公司到會', '↔ B4 交換禮物', '→ B2 聖誕小食'])
+B4 = card('B4', '資訊型（交換禮物）｜新文章｜12-16 前上線', [
+  ('H1', '2026 聖誕交換禮物推薦：$100 至 $500 實用之選，MUJI、IKEA、LOG-ON、Donki 送禮攻略'),
+  ('SEO Title', '聖誕交換禮物推薦 2026｜$100 至 $500 實用之選：MUJI、LOG-ON、Donki｜Kitchen AO'),
+  ('Meta Description', '聖誕交換禮物送甚麼？16 款 HK$100 至 HK$500 實用交換禮物，MUJI、IKEA、LOG-ON 及 Donki 精選，附預算速查表、最想收到及最不想收到的禮物。'),
+  ('Focus Keyword', '<mark>聖誕交換禮物推薦</mark>（副：交換禮物、交換禮物最想收到、logon 聖誕禮物）'),
+  ('網址', '<code>/blog/christmas-gift-exchange-ideas/</code>（不帶年份）'),
+  ('分類', '節日攻略')], [
+  '答案框：預算速查表（$100／$200／$300／$500）',
+  'H2 交換禮物最想收到：3 個選禮原則',
+  'H2 MUJI 無印良品｜H2 IKEA｜H2 LOG-ON｜H2 Donki（各 4 款）',
+  'H2 交換禮物排行榜：四大商戶點揀',
+  'H2 交換禮物最不想收到：伏禮物',
+  'H2 公司交換禮物及聖誕派對 → 公司到會、LP',
+  'FAQ（FAQPage schema）'], [
+  'GKP（2025 年 12 月）：「交換禮物」6,600、「聖誕交換禮物」3,600、「聖誕交換禮物推薦」2,400、「交換禮物最想收到」1,300、「logon 聖誕禮物」3,600、「伏禮物」2,400。',
+  '定位：五篇入面最接近派對生意，交換禮物＝聖誕派對＝派對到會。公司交換禮物段落要連去公司到會頁及公司活動到會籌備指南。',
+  '外連（MUJI、IKEA、LOG-ON、Donki）全部 nofollow；唔好用 foodpanda 連結及 utm_source=chatgpt。',
+  '刪除冇根據字眼：「零負評」「瑞典式肉丸」（Kitchen AO 冇呢樣菜）、「嚴選」「專家」。'],
+  ['→ 公司到會', '→ 公司活動到會籌備指南', '→ LP', '↔ B3 聖誕禮物推薦'])
 ADD_C = card('ADD', '交易型｜加配單品＋分類｜11-29 新增', [
   ('Focus Keyword', '分類：<mark>聖誕小食到會</mark>；產品：<mark>芝士拼盤</mark>'),
   ('SEO Title', '分類：聖誕小食到會｜聖誕神秘單品及派對加配｜Kitchen AO；產品：聖誕樹芝士火腿拼盤｜聖誕小食・芝士拼盤加配｜Kitchen AO'),
@@ -322,11 +388,11 @@ page = f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta n
 <title>聖誕 KW 分配｜Kitchen AO</title><style>{CSS}</style></head><body>
 {top_html('聖誕節')}
 <header><h1>🎄 聖誕節：架構圖＋KW 分配</h1>
-<p>資料：Google Keyword Planner 香港（2025-10 至 2026-09，10-27 及 10-31 匯出）、Semrush HK（10-23）、GSC（10-08）｜2026-11-29 更新（LP、16 個產品頁及系列分類已上線，按 live 網址更新）</p></header>
+<p>資料：Google Keyword Planner 香港（2025-10 至 2026-09，10-27 及 10-31 匯出）、Semrush HK（10-23）、GSC（10-08）｜2026-12-13 更新：加入 B3 聖誕禮物推薦、B4 交換禮物（GKP master list 禮物 cluster 1,928 字）；2026-11-29 更新（LP、16 個產品頁及系列分類已上線，按 live 網址更新）</p></header>
 <div class="wrap">
 {DSEC(from_index("聖誕節"), "架構圖（聖誕節）", "11-29 更新：Landing page 最後用場景頁 /catering/christmas/（中英已上線）；聖誕套餐分類 /product-category/christmas-party-catering-set/ 及三個系列子分類、16 個產品頁全部已上線。舊 Blog 仍未 301。")}
 <div class="rule"><b>分工（10-31 更新）：</b>只有兩頁。<b>聖誕到會 Landing page</b>負責所有訂購及揀套餐字（聖誕到會、聖誕大餐、聖誕節到會、聖誕到會推介、聖誕外賣、聖誕套餐、聖誕大餐到會），11 月 10 日前上線；<b>Blog 5（12-05 新增）</b>負責酒店到會及火雞訂購比較字（由 LP 及 B2 移入）；<b>Blog 2（新文章＋搵食工具）</b>負責資訊字（聖誕小食、聖誕餐、聖誕派對食物、火雞、聖誕甜品），11 月中前上線，再連去 Landing page。舊 Blog「聖誕到會」在 Landing page 上線當日 301 轉到 Landing page。英文聖誕字全部交給英文 Landing page。對手品牌字不做。<br><b>產品頁（11-15 新增）：</b>LP 之下分三個系列子分類，再到 16 個產品頁。產品頁只做「人數＋聖誕到會／聖誕套餐」長尾字及產品字（牛翼板肉、南乳燒雞等），全部連回 LP。<br><b>連結：</b>每張卡右上角 🔗 可複製該頁的獨立網址（例如 <code>xmas-kw.html#B2</code>），打開後會自動跳到該頁及篩選關鍵字。</div>
-<h2>頁面分配</h2><div class="grid1">{LP}{PRD_C}{ADD_C}{B2}{B5}{LPEN}</div>
+<h2>頁面分配</h2><div class="grid1">{LP}{PRD_C}{ADD_C}{B2}{B5}{B3}{B4}{LPEN}</div>
 <div class="grid">{SERC}</div>
 {PTAB}
 {PAXTAB}

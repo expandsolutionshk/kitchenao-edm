@@ -136,7 +136,9 @@ D['聖誕節'] = dict(dir='LR', nodes=[
  N('CAT', '聖誕派對到會套餐（商品分類）', '/product-category/christmas-party-catering-set/'),
  N('BL', '舊 Blog：聖誕到會（12-04 已 301）', '/blog/christmas-catering-hong-kong/', 'old'),
  N('B2', 'B2｜香港人聖誕餐點準備？聖誕小食及派對食物推介（12-04 已上線）', '/blog/christmas-food-hong-kong/'),
- N('B5', 'B5｜酒店到會 2026：10 間酒店聖誕火雞訂購及派對套餐比較（計劃中）<br/>建議網址 /blog/hotel-christmas-turkey-hong-kong/', '', 'new'),
+ N('B5', 'B5｜酒店到會 2026：10 間酒店聖誕火雞訂購及派對套餐比較（12-10 已上線）', '/blog/hotel-christmas-turkey-hong-kong/'),
+ N('B3', 'B3｜聖誕禮物推薦：按對象及預算選禮（計劃中）<br/>建議網址 /blog/christmas-gift-ideas-hong-kong/', '', 'new'),
+ N('B4', 'B4｜聖誕交換禮物推薦：$100 至 $500（計劃中）<br/>建議網址 /blog/christmas-gift-exchange-ideas/', '', 'new'),
  N('EN', 'LP-EN｜英文聖誕 Landing page（已上線）', '/en/catering/christmas/'),
  N('C2', '人數選餐', '/product-category/party-set-by-people/'), N('C3', '美食派對 Gourmet', '/product-category/party/foot-party/'),
  N('C4', '派對用品', '/product-category/party-supplies/'),
@@ -149,7 +151,7 @@ D['聖誕節'] = dict(dir='LR', nodes=[
  N('SD', '系列分類｜聖誕神秘單品（11-29 新增）<br/>聖誕樹芝士火腿拼盤 Focus：芝士拼盤', '/product-category/christmas-party-catering-set/christmas-add-ons/', 'new'),
  N('PP', '16 個產品頁（已上線）<br/>Focus：聖誕到會／聖誕套餐＋人數', '/product/{人數}pax-christmas-set-{系列}/'),
 ], edges=['H -- 首頁 banner --> LP', 'LP --> SA & SB & SC', 'LP --> CAT', 'CAT --> SA & SB & SC & SD', 'LP -. "聖誕樹區：加配" .-> SD', 'B2 -. "聖誕小食推介" .-> SD', 'LP -. "立即配搭菜式" .-> PP', 'SA & SB & SC --> PP', 'PP -. "CTA：查看全部聖誕到會套餐" .-> LP', 'PP -. "12 人以上：公司聖誕派對" .-> V1', 'PP -. "送貨安排" .-> DL', 'LP --> C2 & C3 & C4', 'LP -. "CTA：公司聖誕派對" .-> V1', 'LP -. "CTA：平安夜送貨安排" .-> DL',
- 'LP -. "CTA：大型活動報價" .-> Q', 'BL == 301 ==> LP', 'B2 -. "搵食工具：產品連結" .-> S1 & S2', 'B2 -. "CTA：聖誕到會套餐" .-> LP', 'B2 -. "公司聖誕派對" .-> V1', 'B2 <-. "想訂酒店火雞／火雞夠幾多人食" .-> B5', 'B5 -. "CTA1：原隻黃油雞" .-> SB', 'B5 -. "CTA2：寶藏箱牛肉" .-> SA', 'B5 -. "配菜：聖誕樹拼盤" .-> SD', 'B5 -. "CTA：聖誕到會套餐" .-> LP', 'LP <-. 中英版本 .-> EN', 'EN -. "CTA：Office Christmas party" .-> VE'])
+ 'LP -. "CTA：大型活動報價" .-> Q', 'BL == 301 ==> LP', 'B2 -. "搵食工具：產品連結" .-> S1 & S2', 'B2 -. "CTA：聖誕到會套餐" .-> LP', 'B2 -. "公司聖誕派對" .-> V1', 'B2 <-. "想訂酒店火雞／火雞夠幾多人食" .-> B5', 'B5 -. "CTA1：原隻黃油雞" .-> SB', 'B5 -. "CTA2：寶藏箱牛肉" .-> SA', 'B5 -. "配菜：聖誕樹拼盤" .-> SD', 'B5 -. "CTA：聖誕到會套餐" .-> LP', 'B3 <-. "朋友及同事 ↔ 交換禮物" .-> B4', 'B3 -. "CTA：聖誕聚餐體驗" .-> LP', 'B3 -. "家庭聚會" .-> SB', 'B3 -. "同事送禮" .-> V1', 'B4 -. "公司交換禮物" .-> V1', 'B4 -. "CTA：聖誕派對到會" .-> LP', 'LP <-. 中英版本 .-> EN', 'EN -. "CTA：Office Christmas party" .-> VE'])
 
 # ---------- 野餐 ----------
 D['野餐'] = dict(dir='LR', nodes=[
