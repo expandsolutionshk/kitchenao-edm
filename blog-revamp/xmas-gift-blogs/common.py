@@ -18,7 +18,7 @@ GIFT_CSS = '''
 .aoq .gf{counter-increment:gf;background:#fff;border:1px solid #E8DFCC;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(60,40,10,.05);transition:box-shadow .2s,transform .2s}
 .aoq .gf:hover{box-shadow:0 8px 22px rgba(60,40,10,.12);transform:translateY(-2px)}
 .aoq .gf .ph{position:relative;background:#fff;aspect-ratio:1/1;width:100%;border-bottom:1px solid #F1EADB}
-.aoq .gf .ph:before{content:counter(gf,decimal-leading-zero);position:absolute;z-index:2;left:10px;top:10px;font:italic 900 15px/1 Georgia,serif;color:#A8322A}
+.aoq .gf .ph:before{content:counter(gf);position:absolute;z-index:2;left:10px;top:10px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:radial-gradient(circle at 35% 30%,#E04A3F 0,#B3261E 60%,#7E1712 100%);color:#fff;font:800 12.5px/26px -apple-system,"PingFang HK","Helvetica Neue",Arial,sans-serif;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px #fff,0 0 0 3px #C8A24A}
 .b2x .aoq .gf .ph{overflow:hidden}
 .b2x .aoq .gf .ph img{position:absolute!important;left:12%!important;top:12%!important;width:76%!important;height:76%!important;max-width:76%!important;max-height:76%!important;object-fit:contain!important;object-position:50% 50%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;display:block!important;background:#fff!important}
 .aoq .gf .ph.st{padding:0}.aoq .gf .ph.st:before{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:1}
@@ -45,7 +45,7 @@ GIFT_CSS = '''
 '''
 
 BRANDS = ['Ariana Grande × Swarovski', 'Moleskine × Kaweco', 'Jo Malone London', 'Charlotte Tilbury', 'Samuel Ashley', 'Le Creuset', 'Just Bloom', 'Zara Home', 'Furu Furu',
- 'LOG-ON', 'MUJI', 'IKEA', 'Donki', 'Nikka', 'LANEIGE', 'Dior', 'Pandora', 'Coach', 'Panasonic', 'Francfranc', 'Jo Malone', 'CABEAU', 'Xiaomi', 'Yaber', 'Boneco', 'PETKIT', 'Kodak PIXPRO', 'Momax', 'Sony', 'WPM', 'Casio',
+ 'LOG-ON', 'MUJI', 'IKEA', 'Donki', 'Nikka', 'LANEIGE', 'Dior', 'Pandora', 'Coach', 'Panasonic', 'Francfranc', 'Jo Malone', 'CABEAU', 'M&S', 'Xiaomi', 'Yaber', 'Boneco', 'PETKIT', 'Kodak PIXPRO', 'Momax', 'Sony', 'WPM', 'Casio',
  'Razer', 'Yamaha', 'Apple', '小米', 'Moleskine', '梁蘇記', 'Nike', 'OSIM', 'Yaber', 'Nespresso', 'Philips', 'Boneco', '新雅', 'LEGO', 'DOMYOS', 'YASHICA', 'LUSH', 'CASETiFY',
  'RUFFWEAR', 'PETKIT', 'Kodak', 'Samsonite', 'Logitech']
 def _split(name):
@@ -115,7 +115,8 @@ def _reorder_aside(tail):
     au, sbx, b2b, stick = get('sb sb-au'), get('sb sbx'), get('sb sb-b2b'), get('stick')
     sub=_blocks(stick[stick.find('>')+1:-6])
     toc=next(x for x in sub if 'stoc' in x[:40]); wa=next(x for x in sub if 'sb-wa' in x[:40])
-    new='\n'+au+'\n'+toc+'\n'+wa+'\n<div class="stick">'+sbx+'\n'+b2b+'</div>\n'
+    # 參考 qivation iaq1-full-sidebar：推廣區塊在上，目錄＋WhatsApp 置於 sticky 區跟住捲動
+    new='\n'+au+'\n'+sbx+'\n'+b2b+'\n<div class="stick">'+toc+'\n'+wa+'</div>\n'
     return tail[:a+7]+new+tail[b:]
 
 def wrap(out_path, KV, TOC, BODY, FAQ, date, read, sb_wa='聖誕派對想配搭菜單？'):
