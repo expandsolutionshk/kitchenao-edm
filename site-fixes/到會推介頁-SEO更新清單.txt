@@ -1,0 +1,28 @@
+到會推介頁 /hong-kong-catering-recommendation/ 更新清單（2026-12-14）
+
+頁面目標
+主攻「到會推介／香港到會推介」：幫正在比較到會公司的人，按場合、人數及預算作出選擇，再分流到派對套餐、公司到會及報價查詢。
+聖誕只作傳媒推介的證據，不作主題；「聖誕到會推介」由聖誕 LP 負責，避免兩頁搶同一關鍵字。
+
+【1】Rank Math › SEO Title
+香港到會推介 2027｜派對及公司到會價錢一覽｜Kitchen AO
+
+【2】Rank Math › Meta Description
+香港到會推介：按場合、人數及預算比較派對及公司到會，員工午餐每位 HK$79 起，附預算例子及真實活動相片。已服務 500+ 企業，獲《新假期》推介第 2 位。
+
+【3】Focus Keyword
+香港到會推介（次要：到會推介、到會價錢、派對到會）
+
+【4】頁面內容
+檔案：到會推介頁-完整內容-優化版.html
+做法：取代頁面原有全部 HTML。
+- 如頁面用 WPBakery：放入一個 Raw HTML 元素。
+- 如用 Classic Editor：切換到「文字」分頁貼上（檔案已無空行，FAQ Schema 為單行，不會再被加入 <br />）。
+
+【5】順手修正
+a. 頁頂主題輸出的「到會推介」H1：Page 設定 › Title 區 › 關閉 Show title，確保全頁只有一個 H1。
+b. 舊連結 /product-category/busines-event/（拼錯）已改為 /business-event/。
+c. 舊 FAQ Schema 因自動換行變成無效 JSON，新版已修正，可用 Google Rich Results Test 驗證。
+
+【6】儲存後
+Purge All cache，然後通知我檢查 live 頁面。
