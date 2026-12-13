@@ -26,8 +26,8 @@ GIFT_CSS = '''
 .aoq .gf .ph .tier{position:absolute;right:8px;top:8px;background:#1A1A1A;color:#F7CE46;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:20px;line-height:1.3;z-index:1}
 .aoq .gf .ph .sm{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px}
 .aoq .gf .tx{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;gap:6px}
-.aoq .gf .br{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#9A7B2E;text-transform:uppercase;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.b2x .aoq .gf h3,.b2x .aoq .gf h4{font-size:16px!important;line-height:1.45!important;margin:0!important;color:#1A1A1A!important;padding:0!important;border:0!important;background:none!important;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aoq .gf .br{font-size:11px;font-weight:700;letter-spacing:.14em;color:#A8873A;text-transform:uppercase;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.b2x .aoq .gf h3,.b2x .aoq .gf h4{font-size:15.5px!important;line-height:1.5!important;font-weight:700!important;letter-spacing:.01em!important;margin:0!important;color:#2B2722!important;padding:0!important;border:0!important;background:none!important;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .b2x .aoq .gf h3:before,.b2x .aoq .gf h4:before,.b2x .aoq .gf h3:after,.b2x .aoq .gf h4:after{display:none!important}
 .aoq .gf .pr{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;line-height:1.2}
 .aoq .gf .pr strong{font-size:18px;font-weight:900;color:#A8322A}
@@ -42,15 +42,10 @@ GIFT_CSS = '''
 @media(max-width:900px){.aoq .gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.aoq .gifts{gap:10px}.aoq .gf .tx{padding:10px 10px 12px;gap:5px}.b2x .aoq .gf h3,.b2x .aoq .gf h4{font-size:14px!important}.aoq .gf .pr strong{font-size:16px}.b2x .aoq .gf p.ds{font-size:13px!important;-webkit-line-clamp:4}.b2x .aoq .gf p.inc{display:none}.aoq .gf .ph .tier{font-size:10.5px;padding:2px 6px}.aoq .gf .br{font-size:10.5px;letter-spacing:.06em}.aoq .gf .go{font-size:12.5px;padding:6px 6px}}
 .aoq h3.grp{margin:22px 0 4px!important}
-.aoq .xcta{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#1A1A1A 0,#2B1A12 60%,#5A1A14 100%);color:#F3E6C8;border-radius:14px;padding:16px 18px;margin:18px 0 26px;border:1px solid #C8A24A}
-.aoq .xcta img{width:92px!important;height:92px!important;object-fit:cover;border-radius:10px!important;margin:0!important;flex:none}
-.aoq .xcta p{margin:0 0 8px;font-size:15px;line-height:1.7;color:#F3E6C8}
-.aoq .xcta a.b{display:inline-block;background:#C8A24A;color:#1A1A1A!important;font-weight:800;padding:7px 14px;border-radius:30px;text-decoration:none;font-size:14px}
-@media(max-width:640px){.aoq .xcta{align-items:flex-start}.aoq .xcta img{width:70px!important;height:70px!important}}
 '''
 
 BRANDS = ['Ariana Grande × Swarovski', 'Moleskine × Kaweco', 'Jo Malone London', 'Charlotte Tilbury', 'Samuel Ashley', 'Le Creuset', 'Just Bloom', 'Zara Home', 'Furu Furu',
- 'LOG-ON', 'MUJI', 'IKEA', 'Donki', 'Nikka', 'LANEIGE', 'Dior', 'Pandora', 'Coach', 'Panasonic', 'Francfranc', 'Jo Malone', 'CABEAU', 'iLIVI', 'Momax', 'Sony', 'WPM', 'Casio',
+ 'LOG-ON', 'MUJI', 'IKEA', 'Donki', 'Nikka', 'LANEIGE', 'Dior', 'Pandora', 'Coach', 'Panasonic', 'Francfranc', 'Jo Malone', 'CABEAU', 'Xiaomi', 'Yaber', 'Boneco', 'PETKIT', 'Kodak PIXPRO', 'Momax', 'Sony', 'WPM', 'Casio',
  'Razer', 'Yamaha', 'Apple', '小米', 'Moleskine', '梁蘇記', 'Nike', 'OSIM', 'Yaber', 'Nespresso', 'Philips', 'Boneco', '新雅', 'LEGO', 'DOMYOS', 'YASHICA', 'LUSH', 'CASETiFY',
  'RUFFWEAR', 'PETKIT', 'Kodak', 'Samsonite', 'Logitech']
 def _split(name):
@@ -66,19 +61,30 @@ def _num(x):
     except: return 0
 def _tier(p):
     return 'HK$100 以下' if p < 100 else '$100–299' if p < 300 else '$300–599' if p < 600 else '$600–1,099' if p < 1100 else '$1,100 以上'
-def gift(name, price, desc, url, imgurl, sale=None, alt=None, sub=None, h='h3', stock=False):
+def gift(name, price, desc, url, imgurl, sale=None, alt=None, sub=None, h='h3', stock=False, shop=None):
     """產品卡（統一版面）：編號、預算標籤、品牌、產品名、價錢、簡介、官網按鈕。"""
     br, title = _split(name)
     eff = _num(sale) if sale else _num(price)
-    pr = (f'<s>HK${price}</s><strong>HK${sale}</strong><small>優惠價</small>' if sale else f'<strong>HK${price}</strong><small>參考價</small>')
+    pr = f'<strong>HK${sale or price}</strong><small>參考價</small>'
     img = (f'<img src="{E(imgurl)}" alt="{E(alt or name)}" loading="lazy" referrerpolicy="no-referrer">' if imgurl else '')
     ph = f'<div class="ph{" st" if stock else ""}">{img}<span class="tier">{_tier(eff)}</span>' + ('<span class="sm">示意圖</span>' if stock else '') + '</div>'
-    go = f'<a class="go" href="{E(url)}" {EX}>官方網站 ›</a>' if url else '<span class="go na">門市有售</span>'
+    go = f'<a class="go" href="{E(url)}" {EX}>{("零售店：" + shop) if shop else "官方網站"} ›</a>' if url else '<span class="go na">門市有售</span>'
     inc = (f'<p class="inc">包括：{"、".join(sub)}</p>') if sub else ''
     return f'<div class="gf">{ph}<div class="tx">' + (f'<span class="br">{br}</span>' if br else '') + (f'<{h}><span class="vh">{br} </span>{title}</{h}>' if br and title != name else f'<{h}>{name}</{h}>') + f'<div class="pr">{pr}</div><p class="ds">{desc}</p>{inc}{go}</div></div>'
 
-def xcta(text, href, label, img):
-    return f'<div class="xcta"><img src="{UP}{img}" alt="Kitchen AO 聖誕到會" loading="lazy"><div><p>{text}</p><a class="b" href="{U}{href}" {IN}>{label} ›</a></div></div>'
+SF = '<svg class="sf" style="{p}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>'
+def xcta(text, href, label, img=None, eyebrow='CHRISTMAS CATERING 2026'):
+    m = re.match(r'(.+?[？！。])(.*)$', text)
+    head, sub = (m.group(1), m.group(2).strip()) if m and m.group(2).strip() else (text, '')
+    if len(sub) > 24:
+        mid = len(sub) / 2
+        cut = [i for i, ch in enumerate(sub) if ch in '，！？。；' and 6 < i < len(sub) - 4]
+        if cut:
+            k = min(cut, key=lambda i: abs(i - mid))
+            sub = sub[:k + 1] + '<br>' + sub[k + 1:]
+    sub = f'<span>{sub}</span>' if sub else ''
+    return (f'<div class="xcta xbg">{SF.format(p="left:22px;top:20px;width:26px")}{SF.format(p="right:28px;bottom:22px;width:18px")}'
+            f'<small>{eyebrow}</small><b>{head}</b>{sub}<a href="{U}{href}" {IN}>{label}</a></div>')
 
 def faq_html(FAQ):
     return ''.join(f'<details class="faq"{" open" if k == 0 else ""}><summary>{q}</summary><div class="a">{a}</div></details>' for k, (q, a) in enumerate(FAQ))
@@ -86,6 +92,31 @@ def faq_html(FAQ):
 def faq_ld(FAQ):
     strip = lambda s: re.sub('<[^>]+>', '', s)
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in FAQ]}, ensure_ascii=False) + '</script>'
+
+
+def _blocks(html):
+    """拆出 aside 內最外層 div（按 div 配對）"""
+    out=[]; i=0
+    while True:
+        j=html.find('<div', i)
+        if j<0: break
+        depth=0; k=j
+        for m in re.finditer(r'<(/?)div\b[^>]*>', html[j:]):
+            depth += -1 if m.group(1) else 1
+            if depth==0: k=j+m.end(); break
+        out.append(html[j:k]); i=k
+    return out
+
+def _reorder_aside(tail):
+    a=tail.find('<aside>'); b=tail.find('</aside>', a)
+    inner=tail[a+7:b]
+    bl=_blocks(inner)
+    get=lambda c: next(x for x in bl if x.startswith(f'<div class="{c}'))
+    au, sbx, b2b, stick = get('sb sb-au'), get('sb sbx'), get('sb sb-b2b'), get('stick')
+    sub=_blocks(stick[stick.find('>')+1:-6])
+    toc=next(x for x in sub if 'stoc' in x[:40]); wa=next(x for x in sub if 'sb-wa' in x[:40])
+    new='\n'+au+'\n'+toc+'\n'+wa+'\n<div class="stick">'+sbx+'\n'+b2b+'</div>\n'
+    return tail[:a+7]+new+tail[b:]
 
 def wrap(out_path, KV, TOC, BODY, FAQ, date, read, sb_wa='聖誕派對想配搭菜單？'):
     """KV=dict(mh,kk,h,nb,ns,tg,img,alt,pos)；TOC=[(id,no,title) 或 ('pt',小標,標題)]"""
@@ -111,9 +142,10 @@ def wrap(out_path, KV, TOC, BODY, FAQ, date, read, sb_wa='聖誕派對想配搭�
     tail = re.sub(r'<div class="sb sb-eb xbg">.*?<span>[^<]*</span></div>\n?', '', tail, count=1, flags=re.S)
     assert 'EARLY88' not in tail and 'sb-eb' not in tail
     tail = re.sub(r'<div class="sb sb-wa xbg"><b>[^<]*</b>', f'<div class="sb sb-wa xbg"><b>{sb_wa}</b>', tail, count=1)
+    tail = _reorder_aside(tail)
     for x in re.findall(r'<script type="application/ld\+json">.*?</script>', B2, re.S): head = head.replace(x, ''); tail = tail.replace(x, '')
     body = BODY.replace('<h2 id=', '<h2 class="ao-h2" id=')
-    k = '<div class="ans">' if '<div class="ans">' in body else '<div class="tags4">'
+    k = next(x for x in ('<div class="ans">', '<div class="tags4">', '<!--MTOC-->') if x in body)
     i = body.index(k); body = body[:i] + mtoc + '\n' + body[i:]
     from design import DESIGN_CSS
     css = CSS0 + GIFT_CSS + DESIGN_CSS

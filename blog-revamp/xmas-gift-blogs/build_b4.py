@@ -131,7 +131,7 @@ def _pick(sub):
         if sub in c:
             m=_r.search(r'<img src="([^"]+)"',c); return _h.unescape(m.group(1))
     raise SystemExit('no img '+sub)
-PRODS=[(_pick(a),b) for a,b in [('LED 鏡', 'MUJI $228'), ('SKAFTSÄRV', 'IKEA $49.9'), ('菲林相機', 'LOG-ON $196'), ('NATTBAD', 'IKEA $399.9'), ('大猩猩', 'LOG-ON $498'), ('手提風扇', 'MUJI $128')]]
+PRODS=[(_pick(a),b,c) for a,b,c in [('LED 鏡', 'MUJI $228', 'LED 化妝鏡'), ('SKAFTSÄRV', 'IKEA $49.9', 'LED 裝飾燈'), ('菲林相機', 'LOG-ON $196', '菲林相機'), ('NATTBAD', 'IKEA $399.9', '藍牙喇叭'), ('大猩猩', 'LOG-ON $498', '大猩猩肩頸按摩器'), ('手提風扇', 'MUJI $128', '手提風扇')]]
 # 4 個商戶 logo：取自各商戶香港官方網站頁頂（2026-12-13）；建議日後上載到 WordPress 媒體庫再換網址
 LOGOS = [('MUJI 無印良品', 'https://img.shoplineapp.com/media/image_clips/625fe6e27948c2000fb0ecf1/original.png'),  # onlineshop.muji.com.hk 網站頁頂
          ('IKEA', 'https://www.ikea.com.hk/webroot/img/logos/IKEA_logo.svg'),  # ikea.com.hk

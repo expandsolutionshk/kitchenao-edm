@@ -64,6 +64,9 @@ KV_CSS = '''
 .gkv *{box-sizing:border-box}
 .gkv .f{position:relative;aspect-ratio:16/9;display:grid;grid-template-columns:47% 53%;background:radial-gradient(120% 90% at 75% 40%,#C2332A 0,#8E1B1B 45%,#4A0D0D 100%);color:#FBF3E4}
 .gkv.green .f{background:radial-gradient(120% 90% at 75% 40%,#2E6B50 0,#1F4D3A 45%,#0F2A1F 100%)}
+.gkv.red .f{background:linear-gradient(100deg,rgba(40,6,6,.78) 0,rgba(60,8,8,.45) 45%,rgba(40,6,6,.15) 100%),url(https://images.unsplash.com/photo-1671528434021-ec79d58e4b2e?fm=jpg&q=70&w=1600&auto=format&fit=crop) center/cover no-repeat,#5A0F0F}
+.gkv.red .f:before{opacity:.28}
+@container (max-width:600px){.gkv.red .f{background:linear-gradient(180deg,rgba(50,8,8,.12) 0,rgba(50,8,8,.35) 50%,rgba(35,5,5,.82) 100%),url(https://images.unsplash.com/photo-1671528434021-ec79d58e4b2e?fm=jpg&q=70&w=1000&auto=format&fit=crop) center/cover no-repeat,#5A0F0F}}
 .gkv .f:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1.6px),radial-gradient(rgba(255,255,255,.3) 1px,transparent 1.4px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;opacity:.5;pointer-events:none}
 .gkv .f:after{content:"";position:absolute;inset:1.6cqw;border:1px solid rgba(200,162,74,.55);border-radius:12px;pointer-events:none}
 .gkv .tx{position:relative;z-index:2;padding:6cqw 0 5cqw 6cqw;display:flex;flex-direction:column;justify-content:center}
@@ -85,23 +88,23 @@ KV_CSS = '''
 .gkv .lg{position:absolute;right:3cqw;top:3cqw;z-index:3;background:#fff;border-radius:40px;padding:max(5px,.8cqw) max(9px,1.5cqw);display:inline-flex;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .gkv .lg .lo{height:max(16px,2.2cqw)!important;width:auto!important;max-width:none!important;display:block}
 @container (max-width:600px){
- .gkv .f{aspect-ratio:4/5;grid-template-columns:1fr;grid-template-rows:52% 48%}
+ .gkv .f{aspect-ratio:4/5;grid-template-columns:1fr;grid-template-rows:56% 44%}
  .gkv .ar{order:1;align-items:flex-end;overflow:hidden}.gkv .tx{order:2;padding:2cqw 7cqw 8cqw;justify-content:flex-start}
  .gkv .ill{width:auto;height:100%;max-width:96%;margin:0 auto}
  .gkv .eb{font-size:2.6cqw;margin-bottom:3cqw}.gkv .eb:before{width:6cqw}
- .gkv .kk{font-size:4.6cqw}.gkv .h{font-size:13.5cqw}.gkv .n b{font-size:12cqw}.gkv .n span{font-size:4.6cqw}
+ .gkv .kk{font-size:4.6cqw}.gkv .h{font-size:12.5cqw}.gkv .n b{font-size:11cqw}.gkv .n span{font-size:4.6cqw}
  .gkv .tg li{font-size:3.9cqw;padding:1.3cqw 3.4cqw}.gkv .lgs{max-width:none;gap:2cqw}.gkv .lgs li{height:10cqw;border-radius:2cqw;padding:1.6cqw 2cqw}.gkv .lgs li.tx2{font-size:3cqw}.gkv .lg{right:5cqw;top:5cqw;padding:1.4cqw 2.8cqw}.gkv .lg .lo{height:3.8cqw!important}}
 '''
 
-def kv(eb, kk, h, nb, ns, tags, variant='red', alt='', logos=None, products=None):
+def kv(eb, kk, h, nb, ns, tags, variant='red', alt='', logos=None, products=None, bg=None):
     chars = ''.join(sorted(set(kk + h + ns + ''.join(tags))))
     ft = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Playfair+Display:ital,wght@1,900&display=swap&text='
           + up.quote(chars + nb, safe='') + '">')
-    cls = 'gkv' + ('' if variant == 'red' else ' green')
-    return (ft + f'<style>{KV_CSS}</style><div class="{cls}" role="img" aria-label="{E(alt)}"><div class="f">'
+    cls = 'gkv' + (' red' if variant == 'red' else ' green')
+    return (ft + f'<style>{KV_CSS}</style><div class="{cls}" role="img" aria-label="{E(alt)}"><div class="f"' + (f' style="background:{bg}"' if bg else '') + '>'
             f'<div class="tx"><p class="eb">{eb}</p><p class="kk">{kk}</p><p class="h">{h}</p><div class="n"><b>{nb}</b><span>{ns}</span></div>'
             + (('<ul class="lgs">' + ''.join((f'<li><img src="{E(u)}" alt="{E(n)} logo" loading="eager"></li>' if u else f'<li class="tx2">{n}</li>') for n, u in logos) + '</ul>') if logos else
-               ('<ul class="tg">' + ''.join(f'<li>{t}</li>' for t in tags) + '</ul>')) + '</div>'
+               (('<ul class="tg">' + ''.join(f'<li>{t}</li>' for t in tags) + '</ul>') if tags else '')) + '</div>'
             + (f'<div class="ar col">{illustration(variant, False)}{collage(products)}</div>' if products else f'<div class="ar">{illustration(variant)}</div>') + f'<span class="lg">{LOGO}</span></div></div>')
 
 # ---------- 正文組件 ----------
@@ -124,21 +127,27 @@ DESIGN_CSS_BASE = '''
 .aoq .rnav a{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #E1D6BE;border-radius:30px;padding:6px 12px;font-size:14px;font-weight:700;color:#1A1A1A!important;text-decoration:none!important}
 .aoq .rnav a i{font-style:normal;font-size:11.5px;color:#fff;background:#B3261E;border-radius:20px;padding:1px 7px}
 .aoq .rnav a:hover{border-color:#B3261E;color:#B3261E!important}
-.aoq .eb2{display:flex;align-items:center;gap:10px;margin:42px 0 -6px!important;font:800 12px/1 -apple-system,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.28em!important;color:#B3261E!important}
+.aoq .eb2{display:flex;align-items:center;gap:10px;margin:42px 0 -6px!important;font:800 14px/1 -apple-system,"Helvetica Neue",Arial,sans-serif!important;letter-spacing:.28em!important;color:#B3261E!important}
 .aoq .eb2 svg{width:18px;height:22px;flex:none}
 .aoq .eb2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#E1D6BE,transparent)}
-.b2x .aoq h3.grp{display:inline-flex;align-items:center;gap:8px;margin:26px 0 10px!important;padding:8px 18px 8px 14px!important;background:#1F4D3A!important;color:#FBF3E4!important;border-radius:0 30px 30px 0!important;font-size:16.5px!important;line-height:1.4!important;position:relative;border:0!important}
-.b2x .aoq h3.grp:before{content:""!important;display:block!important;width:10px;height:10px;border-radius:50%;background:#E9C46A;position:static!important;flex:none}
-.b2x .aoq h3.grp:after{display:none!important}
+.b2x .aoq h3.grp{display:block!important;margin:38px 0 14px!important;padding:0 0 12px!important;background:none!important;color:#1F4D3A!important;border:0!important;border-bottom:1px solid #EADFC8!important;border-radius:0!important;font-size:21px!important;line-height:1.35!important;font-weight:800!important;letter-spacing:.01em!important;position:relative}
+.b2x .aoq h3.grp:before{display:none!important;content:none!important}
+.b2x .aoq h3.grp:after{content:""!important;display:block!important;position:absolute!important;left:0;bottom:-1px;width:56px;height:2px;background:#B3261E!important;border:0!important}
+.b2x .aoq h3.grp .ghm,.b2x .aoq h3.grp .ghs{display:block!important;position:static!important;height:auto!important;min-height:0!important;width:auto!important;padding:0!important;background:none!important;border:0!important;float:none!important;transform:none!important}
+.b2x .aoq h3.grp .ghm{margin:0!important}
+.b2x .aoq h3.grp .ghs{margin:6px 0 0!important;font-size:14.5px!important;font-weight:500!important;color:#7A6E5B!important;letter-spacing:.02em!important;line-height:1.5!important}
+.b2x .aoq h3.grp+p{margin-top:0!important}
+@media(max-width:480px){.b2x .aoq h3.grp{font-size:18.5px!important;margin:30px 0 12px!important;padding-bottom:10px!important}.b2x .aoq h3.grp .ghs{font-size:13.5px!important}}
 .aoq .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.aoq .tiles.c2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.aoq .tiles.c2 .tl5{padding:20px 20px 18px}
+@media(max-width:480px){.aoq .tiles.c2{grid-template-columns:1fr}}
 .aoq .tl5{background:#fff;border:1px solid #E8DFCC;border-radius:14px;padding:16px 14px;position:relative}
 .aoq .tl5 .ic{width:42px;height:42px;border-radius:50%;background:#FBF7EE;border:1px solid #EADFC8;display:flex;align-items:center;justify-content:center;margin:0 0 10px}
 .aoq .tl5 .ic svg{width:24px;height:24px}
 .aoq .tl5 b{display:block;font-size:16px;color:#1A1A1A;margin:0 0 4px}
 .b2x .aoq .tl5 p{font-size:14px!important;line-height:1.7!important;margin:0!important;color:#5c544a!important}
 .aoq .tl5.hl{background:linear-gradient(160deg,#8E1B1B,#4A0D0D);border-color:#C8A24A;color:#FBF3E4}.aoq .tl5.hl b{color:#E9C46A}.b2x .aoq .tl5.hl p{color:#F3E6C8!important}.aoq .tl5.hl a{color:#E9C46A!important}
-.aoq .xcta{position:relative;overflow:hidden}
-.aoq .xcta:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:1px dashed rgba(233,196,106,.35)}
 @media(max-width:900px){.aoq .tags4{grid-template-columns:repeat(2,minmax(0,1fr))}.aoq .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.aoq .gtag{padding:28px 10px 12px}.b2x .aoq .gtag b{font-size:16px!important;white-space:nowrap;letter-spacing:0}.b2x .aoq .gtag li{font-size:12.5px!important}.aoq .tiles{grid-template-columns:1fr}.aoq .rnav a{font-size:13px;padding:5px 10px}}
 '''
@@ -166,36 +175,49 @@ ICONS = {
 }
 def tiles(items):
     """items=[(icon, title, text, hl)]"""
-    return '<div class="tiles">' + ''.join(f'<div class="tl5{" hl" if hl else ""}"><span class="ic">{ICONS[ic]}</span><b>{t}</b><p>{x}</p></div>' for ic, t, x, hl in items) + '</div>'
+    return f'<div class="tiles{" c2" if len(items) % 2 == 0 else ""}">' + ''.join(f'<div class="tl5{" hl" if hl else ""}"><span class="ic">{ICONS[ic]}</span><b>{t}</b><p>{x}</p></div>' for ic, t, x, hl in items) + '</div>'
 
 # ---------- 對象分頁（tabs）----------
 TABS_CSS = '''
 .aoq .gtabs{margin:26px 0 10px}
-.aoq .tbar{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px 2px 12px;margin:0 0 4px;border-bottom:2px solid #EADFC8;scroll-snap-type:x proximity}
+.aoq .tbar{display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:5px;margin:0 0 6px;background:#F6F0E4;border:1px solid #EADFC8;border-radius:14px;scroll-snap-type:x proximity}
 .aoq .tbar::-webkit-scrollbar{display:none}
-.aoq .tbar button{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;border:1.5px solid #E1D6BE;background:#fff;color:#3f3a33;border-radius:30px;padding:9px 16px;font:800 14.5px/1.2 -apple-system,"PingFang HK","Noto Sans TC",sans-serif;cursor:pointer;transition:all .15s}
-.aoq .tbar button i{font-style:normal;font-size:11.5px;background:#F3EBDA;color:#9A7B2E;border-radius:20px;padding:2px 7px}
-.aoq .tbar button:hover{border-color:#B3261E;color:#B3261E}
-.aoq .tbar button[aria-selected="true"]{background:#B3261E;border-color:#B3261E;color:#fff;box-shadow:0 4px 12px rgba(179,38,30,.25)}
-.aoq .tbar button[aria-selected="true"] i{background:rgba(255,255,255,.22);color:#fff}
-.aoq .gtabs.js .tp{display:none}.aoq .gtabs.js .tp.on{display:block;animation:tpin .25s ease}
+.aoq .tbar.fx{position:fixed!important;z-index:60;margin:0!important;border-radius:0 0 14px 14px;box-shadow:0 8px 22px rgba(40,25,10,.14)}
+.aoq .tbph{height:0}
+.b2x .aoq .tbar button{flex:1 0 auto;scroll-snap-align:start;display:inline-flex!important;align-items:baseline;justify-content:center;gap:6px;border:0!important;background:transparent!important;color:#6B6152!important;border-radius:10px!important;padding:11px 16px!important;margin:0!important;font:700 14.5px/1.2 -apple-system,"PingFang HK","Noto Sans TC",sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;cursor:pointer;transition:background .15s,color .15s;box-shadow:none!important;min-height:0!important;height:auto!important;white-space:nowrap}
+.b2x .aoq .tbar button i{font-style:normal;font-size:12px;font-weight:600;color:#A89A80;font-variant-numeric:tabular-nums}
+.b2x .aoq .tbar button:hover{color:#B3261E!important;background:rgba(255,255,255,.55)!important}
+.b2x .aoq .tbar button[aria-selected="true"]{background:#fff!important;color:#B3261E!important;box-shadow:0 1px 2px rgba(60,40,20,.08),0 4px 14px rgba(60,40,20,.08)!important}
+.b2x .aoq .tbar button[aria-selected="true"] i{color:#C8A24A}
+.aoq .gtabs.js .tp.on{animation:tpin .25s ease}
+.aoq .gtabs.js .tp.off{display:none}
+.aoq .gtabs.js .tp>.eb2:first-child{display:none!important}
 .aoq .gtabs .tp>.eb2:first-child{margin-top:22px!important}
 @keyframes tpin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .aoq .tnext{display:flex;justify-content:flex-end;margin:6px 0 0}
 .aoq .tnext button{border:0;background:none;color:#B3261E;font-weight:800;font-size:14.5px;cursor:pointer;padding:6px 0;border-bottom:1.5px solid #B3261E}
 .aoq .gtabs:not(.js) .tnext{display:none}
-@media(max-width:480px){.aoq .tbar button{padding:8px 13px;font-size:13.5px}}
+@media(max-width:480px){.b2x .aoq .tbar button{padding:9px 12px!important;font-size:13.5px!important;flex:none}}
 '''
 TABS_JS = r'''<script>(function(){var w=document.querySelector('.aoq .gtabs');if(!w)return;w.classList.add('js');
-var bs=[].slice.call(w.querySelectorAll('.tbar button')),ps=[].slice.call(w.querySelectorAll('.tp'));
-function act(i,scroll){bs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});ps.forEach(function(p,k){p.classList.toggle('on',k===i)});
+var bs=[].slice.call(w.querySelectorAll('.tbar button')),ps=[].slice.call(w.querySelectorAll('.tp'));var UF='onbeforematch' in document.body;
+ps.forEach(function(p,k){p.addEventListener('beforematch',function(){act(k,false)})});
+function act(i,scroll){bs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});ps.forEach(function(p,k){p.classList.toggle('on',k===i);if(k===i){p.removeAttribute('hidden');p.classList.remove('off')}else if(UF){p.setAttribute('hidden','until-found')}else{p.classList.add('off')}});
  bs[i].scrollIntoView({block:'nearest',inline:'center'});if(scroll){var y=w.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo({top:y,behavior:'smooth'})}}
 bs.forEach(function(b,k){b.addEventListener('click',function(){act(k,false)})});
 [].slice.call(w.querySelectorAll('.tnext button')).forEach(function(b){b.addEventListener('click',function(){act(+b.getAttribute('data-n'),true)})});
 function go(h){if(!h||h.length<2)return false;var t=document.getElementById(h.slice(1));if(!t)return false;var p=t.closest&&t.closest('.tp');if(!p)return false;
- act(ps.indexOf(p),false);setTimeout(function(){window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'})},30);return true}
+ act(ps.indexOf(p),false);setTimeout(function(){window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-140,behavior:'smooth'})},30);return true}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&go(a.getAttribute('href')))e.preventDefault()});
-act(0,false);if(location.hash)go(location.hash)})();</script>'''
+act(0,false);if(location.hash)go(location.hash);
+var bar=w.querySelector('.tbar'),ph=document.createElement('div');ph.className='tbph';bar.parentNode.insertBefore(ph,bar);
+function hdr(){var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||0;return v}
+function fx(){var r=w.getBoundingClientRect(),h=hdr(),bh=bar.offsetHeight;
+ if(r.top<h&&r.bottom>bh+h+80){if(!bar.classList.contains('fx')){ph.style.height=bh+'px';bar.classList.add('fx')}bar.style.top=h+'px';bar.style.left=r.left+'px';bar.style.width=r.width+'px'}
+ else if(bar.classList.contains('fx')){bar.classList.remove('fx');ph.style.height='0';bar.style.top=bar.style.left=bar.style.width=''}}
+window.addEventListener('scroll',fx,{passive:true});window.addEventListener('resize',fx);fx();
+bs.forEach(function(b,k){b.addEventListener('click',function(){if(bar.classList.contains('fx')){var y=w.getBoundingClientRect().top+window.pageYOffset-hdr()-4;window.scrollTo({top:y,behavior:'smooth'})}})});
+})();</script>'''
 
 def tabs(panels):
     """panels=[(key, 標籤, 款數, html)]"""
@@ -210,19 +232,57 @@ DESIGN_CSS = DESIGN_CSS_BASE + TABS_CSS
 
 # ---------- 封面產品拼貼（雜誌封面風）----------
 POS = [  # left, top, width(%), rotate, z
- (6, 26, 30, -6, 3), (36, 12, 32, 4, 4), (66, 28, 29, 7, 3), (12, 63, 28, 5, 5), (43, 52, 30, -3, 6), (70, 62, 26, -7, 5)]
+ (5, 16, 27, -3, 3), (37, 14, 27, 2, 3), (69, 17, 27, 3, 3), (5, 55, 27, 2, 3), (37, 53, 27, -2, 3), (69, 56, 27, -3, 3)]
+MPOS = [(9, 20), (40, 18), (71, 20), (9, 60), (40, 58), (71, 60)]
 COL_CSS = """
 .gkv .ar.col{display:block;overflow:hidden}
 .gkv .ar.col .ill{position:absolute;inset:0;width:100%;height:100%;margin:0}
-.gkv .pc{position:absolute;left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--w)*1%);transform:rotate(var(--r));aspect-ratio:1/1;background:#fff;border-radius:1.2cqw;box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.32);padding:1.4cqw;z-index:2}
+.gkv .pc{position:absolute;left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--w)*1%);transform:rotate(var(--r));aspect-ratio:5/6;background:#fff;border-radius:1.2cqw;box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.32);padding:1.2cqw 1.2cqw 2.2cqw;z-index:2;display:flex;flex-direction:column}
+.gkv .pc .pi{flex:1;min-height:0;display:block;font-style:normal}
+.gkv .pc .pn{display:block;font:700 max(8px,1.05cqw)/1.25 -apple-system,"PingFang HK",sans-serif;color:#2B2722;text-align:center;font-style:normal;margin:.6cqw 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gkv .pc img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;margin:0!important;border-radius:0!important;box-shadow:none!important;display:block}
 .gkv .pc b{position:absolute;left:50%;bottom:-1.3cqw;transform:translateX(-50%);white-space:nowrap;background:#E9C46A;color:#1A1A1A;font:800 max(9px,1.25cqw)/1 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:.55cqw 1.1cqw;border-radius:30px;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.25)}
 .gkv .pc:after{content:"";position:absolute;top:-1.1cqw;left:50%;width:4.4cqw;height:2cqw;margin-left:-2.2cqw;background:rgba(255,255,255,.55);transform:rotate(-4deg);box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08)}
-@container (max-width:600px){.gkv .pc{left:calc(var(--l)*0.9% + 3%);top:calc(var(--t)*0.78% + 4%);width:calc(var(--w)*0.8%);border-radius:2cqw;padding:2.2cqw}.gkv .pc b{font-size:2.6cqw;padding:1cqw 2cqw;bottom:-2.4cqw}.gkv .pc:after{width:8cqw;height:3.4cqw;margin-left:-4cqw;top:-2cqw}}
+@container (max-width:600px){.gkv .pc{left:calc(var(--ml)*1%);top:calc(var(--mt)*1%);width:20%;transform:rotate(calc(var(--r) * .5));border-radius:2cqw;padding:1.8cqw 1.8cqw 3.6cqw}.gkv .pc .pn{font-size:2.3cqw;margin-top:1cqw}.gkv .pc b{font-size:2.7cqw;padding:.9cqw 2.2cqw;bottom:-2.2cqw}.gkv .pc:after{width:8cqw;height:3.4cqw;margin-left:-4cqw;top:-2cqw}}
 """
 def collage(products):
     out = ''
-    for (img, lab), (l, t, w, r, z) in zip(products, POS):
-        out += f'<span class="pc" style="--l:{l};--t:{t};--w:{w};--r:{r}deg;z-index:{z}"><img src="{E(img)}" alt="" loading="eager" referrerpolicy="no-referrer">' + (f'<b>{lab}</b>' if lab else '') + '</span>'
+    for p, (l, t, w, r, z) in zip(products, POS):
+        img, lab = p[0], p[1]; nm = p[2] if len(p) > 2 else ''
+        k = len(out.split('class="pc"')) - 1
+        ml, mt = MPOS[k]
+        out += f'<span class="pc" style="--l:{l};--t:{t};--w:{w};--r:{r}deg;--ml:{ml};--mt:{mt};z-index:{z}"><i class="pi"><img src="{E(img)}" alt="" loading="eager" referrerpolicy="no-referrer"></i>' + (f'<em class="pn">{nm}</em>' if nm else '') + (f'<b>{lab}</b>' if lab else '') + '</span>'
     return out
 KV_CSS += COL_CSS
+
+DESIGN_CSS += '''
+.b2x .aoq .xcta b{line-height:1.45!important;max-width:640px;margin:8px auto 6px!important;font-size:22px!important}
+.b2x .aoq .xcta span{max-width:620px;margin:0 auto;line-height:1.7!important}
+.b2x .aoq .xcta{padding:30px 26px 28px!important}
+@media(max-width:480px){.b2x .aoq .xcta b{font-size:18.5px!important}.b2x .aoq .xcta{padding:26px 18px 24px!important}}
+'''
+
+DESIGN_CSS += '''
+.b2x .aoq .btab{border:0!important;border-radius:16px!important;overflow:hidden;box-shadow:0 6px 22px rgba(60,30,10,.10)}
+.b2x .aoq .btab table{border-collapse:separate!important;border-spacing:0 6px!important;background:transparent!important;margin:0!important}
+.b2x .aoq .btab thead th{background:#1F4D3A!important;color:#F3E6C8!important;font-weight:800!important;letter-spacing:.08em;padding:14px 18px!important;border:0!important}
+.b2x .aoq .btab thead th:first-child{border-radius:12px 0 0 12px}.b2x .aoq .btab thead th:last-child{border-radius:0 12px 12px 0}
+.b2x .aoq .btab tbody td{border:0!important;padding:15px 18px!important;font-size:15.5px!important;color:#2B2722!important}
+.b2x .aoq .btab tbody td:first-child{color:#fff!important;font-weight:800!important;white-space:nowrap;font-variant-numeric:tabular-nums;border-radius:12px 0 0 12px;width:30%}
+.b2x .aoq .btab tbody td:last-child{border-radius:0 12px 12px 0}
+.b2x .aoq .btab tr.r1 td:first-child{background:#B3261E!important}.b2x .aoq .btab tr.r1 td:last-child{background:#FBEDEB!important}
+.b2x .aoq .btab tr.r2 td:first-child{background:#1F4D3A!important}.b2x .aoq .btab tr.r2 td:last-child{background:#E9F2EC!important}
+.b2x .aoq .btab tr.r3 td:first-child{background:#B8912F!important}.b2x .aoq .btab tr.r3 td:last-child{background:#FBF4E2!important}
+.b2x .aoq .btab tr.r4 td:first-child{background:#6E1414!important}.b2x .aoq .btab tr.r4 td:last-child{background:#F5E8E4!important}
+.b2x .aoq .btab tbody td:first-child:before{content:"\\2744";margin-right:8px;opacity:.75;font-weight:400}
+.b2x .aoq .btab{box-shadow:none!important;padding:0!important;border:0!important;overflow:visible!important;border-radius:0!important}
+.b2x .aoq .btab table{min-width:0!important}
+@media(max-width:480px){.b2x .aoq .btab tbody td{padding:12px 12px!important;font-size:14px!important}.b2x .aoq .btab tbody td:first-child:before{display:none}}
+'''
+
+U_IMG = lambda pid: f'https://images.unsplash.com/{pid}?fm=jpg&q=70&w=1600&auto=format&fit=crop'
+BGS = {
+ 'A': ('松枝暖燈', 'linear-gradient(100deg,rgba(8,18,12,.86) 0,rgba(8,18,12,.55) 45%,rgba(8,18,12,.12) 100%),linear-gradient(180deg,transparent 45%,rgba(5,12,8,.55) 100%),url(' + U_IMG('photo-1609023537806-5cf023ecb0ea') + ') center/cover no-repeat,#13251B'),
+ 'B': ('紅底聖誕花環', 'linear-gradient(100deg,rgba(80,8,8,.55) 0,rgba(80,8,8,.25) 45%,rgba(0,0,0,.05) 100%),linear-gradient(180deg,transparent 45%,rgba(60,6,6,.55) 100%),url(' + U_IMG('photo-1511268011861-691ed210aae8') + ') 70% center/cover no-repeat,#9E1B1B'),
+ 'C': ('金色燈飾光暈', 'linear-gradient(100deg,rgba(38,22,4,.88) 0,rgba(38,22,4,.55) 45%,rgba(38,22,4,.15) 100%),linear-gradient(180deg,transparent 45%,rgba(30,18,4,.6) 100%),url(' + U_IMG('photo-1576741713169-ddbd38095765') + ') center/cover no-repeat,#3A2608'),
+}
