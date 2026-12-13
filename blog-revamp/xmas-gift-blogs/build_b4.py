@@ -124,9 +124,20 @@ BODY = f'''<div class="aoq">
 TOC = [('pt', '第一部分', '選禮原則'), ('tips', '01', '交換禮物最想收到甚麼'),
        ('pt', '第二部分', '四大商戶推薦'), ('muji', '02', 'MUJI 無印良品'), ('ikea', '03', 'IKEA'), ('logon', '04', 'LOG-ON'), ('donki', '05', 'DON DON DONKI'),
        ('pt', '第三部分', '比較及避雷'), ('rank', '06', '交換禮物排行榜'), ('avoid', '07', '最不想收到的伏禮物'), ('party', '08', '聖誕派對美食安排'), ('faq', '09', '常見問題')]
-# 4 個商戶 logo：請把官方 logo 上載到 WordPress 媒體庫，再把網址填入（None 時顯示白底文字）
-LOGOS = [('MUJI', None), ('IKEA', None), ('LOG-ON', None), ('DON DON DONKI', None)]
-KV = dict(html=gkv('CHRISTMAS GIFT EXCHANGE 2026', '聖誕交換禮物', '推薦清單', '16', '款 $100–500 實用之選', ['MUJI', 'IKEA', 'LOG-ON', 'Donki'], 'green', '2026 聖誕交換禮物推薦：16 款 $100 至 $500 實用之選', logos=LOGOS))
+
+import re as _r, html as _h
+def _pick(sub):
+    for c in (MUJI+IKEA+LOGON+DONKI):
+        if sub in c:
+            m=_r.search(r'<img src="([^"]+)"',c); return _h.unescape(m.group(1))
+    raise SystemExit('no img '+sub)
+PRODS=[(_pick(a),b) for a,b in [('LED 鏡', 'MUJI $228'), ('SKAFTSÄRV', 'IKEA $49.9'), ('菲林相機', 'LOG-ON $196'), ('NATTBAD', 'IKEA $399.9'), ('大猩猩', 'LOG-ON $498'), ('手提風扇', 'MUJI $128')]]
+# 4 個商戶 logo：取自各商戶香港官方網站頁頂（2026-12-13）；建議日後上載到 WordPress 媒體庫再換網址
+LOGOS = [('MUJI 無印良品', 'https://img.shoplineapp.com/media/image_clips/625fe6e27948c2000fb0ecf1/original.png'),  # onlineshop.muji.com.hk 網站頁頂
+         ('IKEA', 'https://www.ikea.com.hk/webroot/img/logos/IKEA_logo.svg'),  # ikea.com.hk
+         ('LOG-ON', 'https://logon.citysuper.com.hk/cdn/shop/files/LOG-ON_logo.svg'),  # logon.citysuper.com.hk
+         ('DON DON DONKI', 'https://www.dondondonki.com/hk/all_assets/img/common/img_logo01.png')]  # dondondonki.com/hk
+KV = dict(html=gkv('CHRISTMAS GIFT EXCHANGE 2026', '聖誕交換禮物', '推薦清單', '16', '款 $100–500 實用之選', ['MUJI', 'IKEA', 'LOG-ON', 'Donki'], 'green', '2026 聖誕交換禮物推薦：16 款 $100 至 $500 實用之選', logos=LOGOS, products=PRODS))
 OUT = os.path.join(HERE, 'christmas-gift-exchange-ideas-BLOG-WORDPRESS.html')
 wrap(OUT, KV, TOC, BODY, FAQ, '2026-12-13', 6)
 mockup(OUT, os.path.join(HERE, 'christmas-gift-exchange-ideas-mockup.html'), '聖誕交換禮物推薦 2026：$100 至 $500 實用之選，MUJI、IKEA、LOG-ON、Donki 送禮攻略')

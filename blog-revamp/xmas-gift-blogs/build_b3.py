@@ -163,7 +163,15 @@ BODY = f'''<div class="aoq">
 TOC = [('pt', '第一部分', '按對象選禮'), ('women', '01', '女生：女朋友及老婆'), ('men', '02', '男生：男朋友及老公'), ('parents', '03', '父母及長輩'),
        ('kids', '04', '小朋友及中學生'), ('friends', '05', '朋友及同事'),
        ('pt', '第二部分', '送禮貼士'), ('nothing', '06', '甚麼都不缺的人'), ('faq', '07', '常見問題')]
-KV = dict(html=gkv('CHRISTMAS GIFT GUIDE 2026', '聖誕禮物推薦', '送禮指南', '50', '款實用聖誕禮物', ['女生', '男生', '父母', '小朋友', '同事'], 'red', '2026 聖誕禮物推薦：50 款實用聖誕禮物送禮指南'))
+
+import re as _r, html as _h
+def _pick(sub):
+    for c in (GF+GW+BF+BH+PK+PH+KD+TN+FR+CW):
+        if sub in c:
+            m=_r.search(r'<img src="([^"]+)"',c); return _h.unescape(m.group(1))
+    raise SystemExit('no img '+sub)
+PRODS=[(_pick(a),b) for a,b in [('Miss Dior', '女朋友'), ('Apple Watch', '男朋友'), ('LEGO', '小朋友'), ('Pandora', '老婆'), ('WF-C510', '情侶'), ('Le Creuset', '父母')]]
+KV = dict(html=gkv('CHRISTMAS GIFT GUIDE 2026', '聖誕禮物推薦', '送禮指南', '50', '款實用聖誕禮物', ['女生', '男生', '父母', '小朋友', '同事'], 'red', '2026 聖誕禮物推薦：50 款實用聖誕禮物送禮指南', products=PRODS))
 OUT = os.path.join(HERE, 'christmas-gift-ideas-hong-kong-BLOG-WORDPRESS.html')
 import re as _re
 _M=[('women','聖誕禮物女生推薦',14,'FOR HER'),('men','聖誕禮物男生推薦',14,'FOR HIM'),('parents','父母及長輩聖誕禮物',7,'FOR FAMILY'),('kids','小朋友聖誕禮物',4,'FOR KIDS'),('friends','朋友及同事聖誕禮物',11,'FOR FRIENDS')]

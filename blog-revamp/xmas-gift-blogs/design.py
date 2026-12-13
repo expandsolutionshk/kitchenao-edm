@@ -38,7 +38,7 @@ def _flake(x, y, s, o=.55):
 def _star(x, y, s, col=GOLD):
     return f'<path transform="translate({x} {y})" d="M0 {-s} L{s*.25} {-s*.25} L{s} 0 L{s*.25} {s*.25} L0 {s} L{-s*.25} {s*.25} L{-s} 0 L{-s*.25} {-s*.25}Z" fill="{col}"/>'
 
-def illustration(variant='red'):
+def illustration(variant='red', boxes_on=True):
     """禮物堆插畫（600x520）"""
     if variant == 'red':
         boxes = (_box(330, 210, 170, 250, PINE, RED, rot=2) + _box(110, 250, 250, 220, RED, GOLD) + _box(40, 380, 150, 110, GOLD, RED, rot=-4))
@@ -57,7 +57,7 @@ def illustration(variant='red'):
     return (f'<svg class="ill" viewBox="0 0 600 520" aria-hidden="true"><defs>'
             f'<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>'
             f'<radialGradient id="shine" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></radialGradient></defs>'
-            f'<ellipse cx="290" cy="492" rx="260" ry="18" fill="#000" opacity=".22"/>{orns}{deco}{boxes}{tag}</svg>')
+            + (f'<ellipse cx="290" cy="492" rx="260" ry="18" fill="#000" opacity=".22"/>' if boxes_on else '') + f'{orns}{deco}' + (boxes + tag if boxes_on else '') + '</svg>')
 
 KV_CSS = '''
 .gkv{container-type:inline-size;margin:0 0 26px;border-radius:18px;overflow:hidden;position:relative}
@@ -74,8 +74,8 @@ KV_CSS = '''
 .gkv .n{display:flex;align-items:baseline;gap:1.2cqw;margin:2.2cqw 0 0}
 .gkv .n b{font:italic 900 7cqw/1 "Playfair Display",Georgia,serif;color:#E9C46A}
 .gkv .n span{font-family:"Noto Serif TC",serif;font-weight:900;font-size:2.6cqw;color:#fff}
-.gkv .tg{display:flex;flex-wrap:wrap;gap:.8cqw;margin:2.4cqw 0 0;padding:0;list-style:none}
-.gkv .tg li{font-size:max(10px,1.45cqw);font-weight:700;color:#FBF3E4;border:1px solid rgba(233,196,106,.7);border-radius:30px;padding:.5cqw 1.4cqw;margin:0!important;line-height:1.3}
+.gkv .tg{display:flex;flex-wrap:wrap;gap:1cqw;margin:2.4cqw 0 0;padding:0;list-style:none}
+.gkv .tg li{font-size:max(13px,1.9cqw);font-weight:700;color:#FBF3E4;border:1.5px solid rgba(233,196,106,.8);border-radius:30px;padding:.65cqw 1.8cqw;margin:0!important;line-height:1.3}
 .gkv .lgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9cqw;margin:2.4cqw 0 0;padding:0;list-style:none;max-width:40cqw}
 .gkv .lgs li{margin:0!important;background:#fff;border-radius:.9cqw;height:5.2cqw;display:flex;align-items:center;justify-content:center;padding:.8cqw 1cqw;box-shadow:0 .3cqw .9cqw rgba(0,0,0,.18)}
 .gkv .lgs li img{max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain;margin:0!important;border-radius:0!important;box-shadow:none!important;display:block}
@@ -90,10 +90,10 @@ KV_CSS = '''
  .gkv .ill{width:auto;height:100%;max-width:96%;margin:0 auto}
  .gkv .eb{font-size:2.6cqw;margin-bottom:3cqw}.gkv .eb:before{width:6cqw}
  .gkv .kk{font-size:4.6cqw}.gkv .h{font-size:13.5cqw}.gkv .n b{font-size:12cqw}.gkv .n span{font-size:4.6cqw}
- .gkv .tg li{font-size:3cqw;padding:1cqw 2.6cqw}.gkv .lgs{max-width:none;gap:2cqw}.gkv .lgs li{height:10cqw;border-radius:2cqw;padding:1.6cqw 2cqw}.gkv .lgs li.tx2{font-size:3.4cqw}.gkv .lg{right:5cqw;top:5cqw;padding:1.4cqw 2.8cqw}.gkv .lg .lo{height:3.8cqw!important}}
+ .gkv .tg li{font-size:3.9cqw;padding:1.3cqw 3.4cqw}.gkv .lgs{max-width:none;gap:2cqw}.gkv .lgs li{height:10cqw;border-radius:2cqw;padding:1.6cqw 2cqw}.gkv .lgs li.tx2{font-size:3cqw}.gkv .lg{right:5cqw;top:5cqw;padding:1.4cqw 2.8cqw}.gkv .lg .lo{height:3.8cqw!important}}
 '''
 
-def kv(eb, kk, h, nb, ns, tags, variant='red', alt='', logos=None):
+def kv(eb, kk, h, nb, ns, tags, variant='red', alt='', logos=None, products=None):
     chars = ''.join(sorted(set(kk + h + ns + ''.join(tags))))
     ft = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Playfair+Display:ital,wght@1,900&display=swap&text='
           + up.quote(chars + nb, safe='') + '">')
@@ -102,7 +102,7 @@ def kv(eb, kk, h, nb, ns, tags, variant='red', alt='', logos=None):
             f'<div class="tx"><p class="eb">{eb}</p><p class="kk">{kk}</p><p class="h">{h}</p><div class="n"><b>{nb}</b><span>{ns}</span></div>'
             + (('<ul class="lgs">' + ''.join((f'<li><img src="{E(u)}" alt="{E(n)} logo" loading="eager"></li>' if u else f'<li class="tx2">{n}</li>') for n, u in logos) + '</ul>') if logos else
                ('<ul class="tg">' + ''.join(f'<li>{t}</li>' for t in tags) + '</ul>')) + '</div>'
-            f'<div class="ar">{illustration(variant)}</div><span class="lg">{LOGO}</span></div></div>')
+            + (f'<div class="ar col">{illustration(variant, False)}{collage(products)}</div>' if products else f'<div class="ar">{illustration(variant)}</div>') + f'<span class="lg">{LOGO}</span></div></div>')
 
 # ---------- 正文組件 ----------
 DESIGN_CSS_BASE = '''
@@ -207,3 +207,22 @@ def tabs(panels):
     return f'<div class="gtabs">{bar}{body}</div>' + TABS_JS
 
 DESIGN_CSS = DESIGN_CSS_BASE + TABS_CSS
+
+# ---------- 封面產品拼貼（雜誌封面風）----------
+POS = [  # left, top, width(%), rotate, z
+ (6, 26, 30, -6, 3), (36, 12, 32, 4, 4), (66, 28, 29, 7, 3), (12, 63, 28, 5, 5), (43, 52, 30, -3, 6), (70, 62, 26, -7, 5)]
+COL_CSS = """
+.gkv .ar.col{display:block;overflow:hidden}
+.gkv .ar.col .ill{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.gkv .pc{position:absolute;left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--w)*1%);transform:rotate(var(--r));aspect-ratio:1/1;background:#fff;border-radius:1.2cqw;box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.32);padding:1.4cqw;z-index:2}
+.gkv .pc img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;margin:0!important;border-radius:0!important;box-shadow:none!important;display:block}
+.gkv .pc b{position:absolute;left:50%;bottom:-1.3cqw;transform:translateX(-50%);white-space:nowrap;background:#E9C46A;color:#1A1A1A;font:800 max(9px,1.25cqw)/1 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:.55cqw 1.1cqw;border-radius:30px;box-shadow:0 .3cqw .8cqw rgba(0,0,0,.25)}
+.gkv .pc:after{content:"";position:absolute;top:-1.1cqw;left:50%;width:4.4cqw;height:2cqw;margin-left:-2.2cqw;background:rgba(255,255,255,.55);transform:rotate(-4deg);box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08)}
+@container (max-width:600px){.gkv .pc{left:calc(var(--l)*0.9% + 3%);top:calc(var(--t)*0.78% + 4%);width:calc(var(--w)*0.8%);border-radius:2cqw;padding:2.2cqw}.gkv .pc b{font-size:2.6cqw;padding:1cqw 2cqw;bottom:-2.4cqw}.gkv .pc:after{width:8cqw;height:3.4cqw;margin-left:-4cqw;top:-2cqw}}
+"""
+def collage(products):
+    out = ''
+    for (img, lab), (l, t, w, r, z) in zip(products, POS):
+        out += f'<span class="pc" style="--l:{l};--t:{t};--w:{w};--r:{r}deg;z-index:{z}"><img src="{E(img)}" alt="" loading="eager" referrerpolicy="no-referrer">' + (f'<b>{lab}</b>' if lab else '') + '</span>'
+    return out
+KV_CSS += COL_CSS
