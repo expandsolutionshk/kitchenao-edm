@@ -38,6 +38,6 @@ def make(variant,out,eb,kk,h,nb,ns,tags):
     lh=34; lg=lg.resize((int(lg.width*lh/lg.height),lh),Image.LANCZOS); px,py=W-60-lg.width-36,56
     d.rounded_rectangle((px,py,px+lg.width+36,py+lh+22),radius=28,fill='white'); im.alpha_composite(lg,(px+18,py+11))
     im.convert('RGB').save('img/'+out,'JPEG',quality=88,optimize=True,progressive=True)
-make('red','christmas-gift-ideas-hong-kong.jpg','CHRISTMAS GIFT GUIDE 2026','聖誕禮物推薦','送禮指南','50','款實用聖誕禮物',['女生','男生','父母','小朋友','同事'])
+make('red','christmas-gift-ideas-hong-kong.jpg','CHRISTMAS GIFT GUIDE 2026','聖誕禮物推薦','送禮指南','63','款實用聖誕禮物',['女生','男生','父母','小朋友','同事'])
 make('green','christmas-gift-exchange-ideas.jpg','CHRISTMAS GIFT EXCHANGE 2026','聖誕交換禮物','推薦清單','16','款 $100–500 實用之選',['MUJI','IKEA','LOG-ON','Donki'])
 print('ok')

@@ -41,6 +41,8 @@ GIFT_CSS = '''
 .aoq .gf .go.na{border-color:#E1D6BE;color:#8a8070!important;font-weight:600}
 @media(max-width:900px){.aoq .gifts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.aoq .gifts{gap:10px}.aoq .gf .tx{padding:10px 10px 12px;gap:5px}.b2x .aoq .gf h3,.b2x .aoq .gf h4{font-size:14px!important}.aoq .gf .pr strong{font-size:16px}.b2x .aoq .gf p.ds{font-size:13px!important;-webkit-line-clamp:4}.b2x .aoq .gf p.inc{display:none}.aoq .gf .ph .tier{font-size:10.5px;padding:2px 6px}.aoq .gf .br{font-size:10.5px;letter-spacing:.06em}.aoq .gf .go{font-size:12.5px;padding:6px 6px}}
+.b2x .aoq .gf h3,.b2x .aoq .gf h4,.b2x .aoq .gf p.ds,.b2x .aoq .gf p.inc{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+.b2x .aoq .tw:not(.btab) table:has(thead th:nth-child(2):last-child){min-width:0!important}.b2x .aoq .tw:not(.btab) table:has(thead th:nth-child(2):last-child) td:last-child,.b2x .aoq .tw:not(.btab) table:has(thead th:nth-child(2):last-child) th:last-child{white-space:nowrap;text-align:right;width:1%}.b2x .aoq .tw:not(.btab):has(table thead th:nth-child(2):last-child){overflow-x:visible}
 .aoq h3.grp{margin:22px 0 4px!important}
 '''
 

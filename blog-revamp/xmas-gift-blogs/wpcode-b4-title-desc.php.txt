@@ -1,0 +1,39 @@
+/*
+ * Kitchen AO b4 聖誕交換禮物推薦：SEO Title／Meta Description（中英）
+ * 原因：Rank Math 編輯器讀不到這篇的 WPBakery Raw HTML 內容，Title／Description 填了也存不到
+ * 做法：直接在前台輸出時覆蓋 Rank Math 的 title、description、OG 及 Twitter
+ * 只影響 /blog/christmas-gift-exchange-ideas/（中文及 /en/）
+ */
+function ao_b4_is_page() {
+	if ( ! is_singular( 'post' ) ) {
+		return false;
+	}
+	$p = get_queried_object();
+	return $p && isset( $p->post_name ) && 'christmas-gift-exchange-ideas' === $p->post_name;
+}
+function ao_b4_is_en() {
+	global $TRP_LANGUAGE;
+	return ! empty( $TRP_LANGUAGE ) && 0 === strpos( $TRP_LANGUAGE, 'en' );
+}
+function ao_b4_title( $title ) {
+	if ( ! ao_b4_is_page() ) {
+		return $title;
+	}
+	return ao_b4_is_en()
+		? 'Christmas Gift Exchange Ideas 2026 | $100–500 Practical Picks | Kitchen AO'
+		: '聖誕交換禮物推薦 2026｜$100–500 實用之選｜Kitchen AO';
+}
+function ao_b4_desc( $desc ) {
+	if ( ! ao_b4_is_page() ) {
+		return $desc;
+	}
+	return ao_b4_is_en()
+		? 'What to give at a Christmas gift exchange? 35 practical gifts from HK$100 to HK$500 at MUJI, IKEA, LOG-ON, Donki and M&S, with a budget guide and gifts to avoid.'
+		: '聖誕交換禮物送甚麼？35 款 HK$100 至 HK$500 實用交換禮物，MUJI、IKEA、LOG-ON、Donki 及 M&S 精選，附預算速查表及避雷清單。';
+}
+add_filter( 'rank_math/frontend/title', 'ao_b4_title', 99 );
+add_filter( 'rank_math/frontend/description', 'ao_b4_desc', 99 );
+add_filter( 'rank_math/opengraph/facebook/og_title', 'ao_b4_title', 99 );
+add_filter( 'rank_math/opengraph/facebook/og_description', 'ao_b4_desc', 99 );
+add_filter( 'rank_math/opengraph/twitter/twitter_title', 'ao_b4_title', 99 );
+add_filter( 'rank_math/opengraph/twitter/twitter_description', 'ao_b4_desc', 99 );
