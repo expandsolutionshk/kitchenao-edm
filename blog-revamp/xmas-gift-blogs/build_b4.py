@@ -54,7 +54,7 @@ MNS_DECO = [
  g4('M&S 聖誕老人聖誕掛飾', '79', '經典聖誕老人造型，掛在聖誕樹或門把上即添節日氣氛，是 $100 以下的交換禮物之選。', 'https://www.marksandspencer.hk/zh/fashion/products/santa-christmas-hanging-decoration/61229171', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/353d29fc-8aad-4fcd-8f43-53bade803b00'),
  g4('M&S 絨毛趣味狐狸裝飾品', '99', '毛絨狐狸造型可愛討好，每年聖誕都可以拿出來佈置，年年用得着。', 'https://www.marksandspencer.hk/zh/fashion/products/felt-novelty-fox-decoration/61229170', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/367f8bc3-c040-4e84-8c09-91b1a7c854f8'),
  g4('M&S 節日臘腸狗聖誕掛飾', '79', '愛狗之人一定喜歡，臘腸狗造型掛飾為聖誕樹添點趣味。', 'https://www.marksandspencer.hk/zh/fashion/products/festive-dachshund-christmas-hanging-decoration/61229201', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/923e3f6f-c246-45b0-a5ce-bec1933deed4'),
- g4('M&S 點亮紐約市雪景球', '329', '雪景球內是紐約市景，附燈光效果，搖一搖就下起雪，最有聖誕氛圍。', 'https://www.marksandspencer.hk/zh/fashion/products/light-up-new-york-city-snow-globe/61229220', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/63fd98fe-fd5b-4047-b41a-e6965ed5e3fc'),
+ g4('M&S 點亮倫敦雪景球', '329', '雪景球內是倫敦地標，附燈光效果，搖一搖就下起雪，最有聖誕氛圍。', 'https://www.marksandspencer.hk/zh/fashion/products/light-up-london-snow-globe/61229214', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/fd1a394a-a387-4ef7-b10a-80c02d9efa32'),
  g4('M&S 木條樹聖誕倒數日曆', '129', '木製聖誕樹造型倒數日曆，每年十二月都可以重用，一家人一起倒數聖誕。', 'https://www.marksandspencer.hk/zh/fashion/products/wooden-stripe-tree-advent-calendar/61229219', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/a8dd7e04-1e82-4aad-b768-64e35bfa6c0b'),
 ]
 MNS_WINE = [
@@ -71,7 +71,7 @@ MNS_HER = [
  g4('M&S 檸檬草、丁香及肉桂洗手液及潤手乳套裝', '129', '溫暖辛香調洗手液及潤手乳，放在家中洗手間也帶點節日氣氛。', 'https://www.marksandspencer.hk/zh/fashion/products/mandarin-clove-cinnamon-hand-wash-lotion-set/60756575', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/3cd6c023-10cc-4743-a1a8-25f99e2ad6b3'),
  g4('M&S 溫暖護手洗手液及潤手乳禮品套裝', '179', '禮盒包裝，送禮體面，冬天乾燥時最實用。', 'https://www.marksandspencer.hk/zh/fashion/products/warmth-hand-wash-and-lotion-gift-duo/61219583', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/c8074cf7-0721-462c-9f8a-6ceb9a9e8d91'),
  g4('M&S 2 雙裝保暖花紋圓領襪', '159', '保暖花紋襪，冬天在家或上班都用得着。', 'https://www.marksandspencer.hk/zh/fashion/products/2pk-thermal-fairisle-crew-socks/T609864H', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/bb7674b0-c43b-4c03-b7a4-6f29b212f6ec'),
- g4('M&S 針織手套', '119', '柔軟針織手套，冬天外出保暖，簡約設計百搭。', 'https://www.marksandspencer.hk/zh/fashion/products/knitted-long-gloves/T017405G', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/8a5ffa1f-9b75-409c-ac7f-aea42b04ed14'),
+ g4('M&S 針織手套', '229', '柔軟針織手套，冬天外出保暖，簡約設計百搭。', 'https://www.marksandspencer.hk/zh/fashion/products/knitted-long-gloves/T017405G', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/8a5ffa1f-9b75-409c-ac7f-aea42b04ed14'),
 ]
 MNS_HIM = [
  g4('M&S Thermowarmth 保暖紋理毛帽', '199', '採用 Thermowarmth 保暖技術，紋理設計低調實用，冬天出門必備。', 'https://www.marksandspencer.hk/zh/fashion/products/textured-beanie-hat-with-thermowarmth/T092119M', 'https://cdn-tp1.euw1.kibocommerce.com/100067-100717/cms/100717/files/3a37ddda-91e1-4046-a2a9-d47937be063b'),
@@ -105,7 +105,7 @@ BODY = f'''<div class="aoq">
 <tr class="r1"><td>HK$100 以下</td><td>IKEA LED 裝飾燈 $49.9、Donki 日本蘋果汁 $58、MUJI 擴香石 $65、LOG-ON 益智扭計骰 $85、M&S 聖誕掛飾 $79、M&S 聖誕熱紅酒 $99</td></tr>
 <tr class="r2"><td>HK$100–200</td><td>MUJI 手提風扇 $128、IKEA 食物盒 $149.9、Donki 日本麵食禮物包 $165.7、LOG-ON 菲林相機 $196、M&S 迷你護手霜禮盒 $179</td></tr>
 <tr class="r3"><td>HK$200–300</td><td>MUJI LED 鏡 $228、IKEA 暖氈 $249.9、LOG-ON 65W 充電器 $259、Donki 威士忌 $289.9、M&S 絨毛內裡拖鞋 $229</td></tr>
-<tr class="r4"><td>HK$300–500</td><td>MUJI 通勤禮物包 $329、Donki 零食福袋 $353.9、IKEA 藍牙喇叭 $399.9、LOG-ON 大猩猩按摩器 $498、M&S 紐約雪景球 $329</td></tr>
+<tr class="r4"><td>HK$300–500</td><td>MUJI 通勤禮物包 $329、Donki 零食福袋 $353.9、IKEA 藍牙喇叭 $399.9、LOG-ON 大猩猩按摩器 $498、M&S 倫敦雪景球 $329</td></tr>
 </tbody></table></div>
 <p class="note gnote">註：本文價格僅供參考，實際售價、優惠及庫存以商戶公布為準。</p>
 
@@ -236,7 +236,7 @@ def _pick(sub):
         if sub in c:
             m=_r.search(r'<img src="([^"]+)"',c); return _h.unescape(m.group(1))
     raise SystemExit('no img '+sub)
-PRODS=[(_pick(a),b,c) for a,b,c in [('LED 鏡', 'MUJI $228', 'LED 化妝鏡'), ('SKAFTSÄRV', 'IKEA $49.9', 'LED 裝飾燈'), ('菲林相機', 'LOG-ON $196', '菲林相機'), ('NATTBAD', 'IKEA $399.9', '藍牙喇叭'), ('大猩猩', 'LOG-ON $498', '大猩猩肩頸按摩器'), ('雪景球', 'M&S $329', '紐約雪景球')]]
+PRODS=[(_pick(a),b,c) for a,b,c in [('LED 鏡', 'MUJI $228', 'LED 化妝鏡'), ('SKAFTSÄRV', 'IKEA $49.9', 'LED 裝飾燈'), ('菲林相機', 'LOG-ON $196', '菲林相機'), ('NATTBAD', 'IKEA $399.9', '藍牙喇叭'), ('大猩猩', 'LOG-ON $498', '大猩猩肩頸按摩器'), ('雪景球', 'M&S $329', '倫敦雪景球')]]
 # 4 個商戶 logo：取自各商戶香港官方網站頁頂（2026-12-13）；建議日後上載到 WordPress 媒體庫再換網址
 LOGOS = [('MUJI 無印良品', 'https://img.shoplineapp.com/media/image_clips/625fe6e27948c2000fb0ecf1/original.png'),  # onlineshop.muji.com.hk 網站頁頂
          ('IKEA', 'https://www.ikea.com.hk/webroot/img/logos/IKEA_logo.svg'),  # ikea.com.hk

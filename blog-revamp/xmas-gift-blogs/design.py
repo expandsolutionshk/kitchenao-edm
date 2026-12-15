@@ -203,7 +203,7 @@ TABS_JS = r'''<script>(function(){var w=document.querySelector('.aoq .gtabs');if
 var bs=[].slice.call(w.querySelectorAll('.tbar button')),ps=[].slice.call(w.querySelectorAll('.tp'));var UF='onbeforematch' in document.body;
 ps.forEach(function(p,k){p.addEventListener('beforematch',function(){act(k,false)})});
 function act(i,scroll){bs.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false');b.tabIndex=k===i?0:-1});ps.forEach(function(p,k){p.classList.toggle('on',k===i);if(k===i){p.removeAttribute('hidden');p.classList.remove('off')}else if(UF){p.setAttribute('hidden','until-found')}else{p.classList.add('off')}});
- var tb=bs[i].parentNode;if(tb&&tb.scrollWidth>tb.clientWidth){tb.scrollLeft=bs[i].offsetLeft-(tb.clientWidth-bs[i].offsetWidth)/2};if(scroll){var y=w.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo({top:y,behavior:'smooth'})}}
+ var tb=bs[i].parentNode;if(tb&&tb.scrollWidth>tb.clientWidth){tb.scrollLeft+=(bs[i].getBoundingClientRect().left-tb.getBoundingClientRect().left)-(tb.clientWidth-bs[i].offsetWidth)/2};if(scroll){var y=w.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo({top:y,behavior:'smooth'})}}
 bs.forEach(function(b,k){b.addEventListener('click',function(){act(k,false)})});
 [].slice.call(w.querySelectorAll('.tnext button')).forEach(function(b){b.addEventListener('click',function(){act(+b.getAttribute('data-n'),true)})});
 function go(h){if(!h||h.length<2)return false;var t=document.getElementById(h.slice(1));if(!t)return false;var p=t.closest&&t.closest('.tp');if(!p)return false;

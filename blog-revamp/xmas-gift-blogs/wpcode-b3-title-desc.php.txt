@@ -1,0 +1,39 @@
+/*
+ * Kitchen AO b3 聖誕禮物推薦：SEO Title／Meta Description（中英）
+ * 原因：Rank Math 編輯器讀不到這篇的 WPBakery Raw HTML 內容，Title／Description 存不到
+ * 做法：在前台輸出時覆蓋 Rank Math 的 title、description、OG 及 Twitter
+ * 只影響 /blog/christmas-gift-ideas-hong-kong/（中文及 /en/）
+ */
+function ao_b3_is_page() {
+	if ( ! is_singular( 'post' ) ) {
+		return false;
+	}
+	$p = get_queried_object();
+	return $p && isset( $p->post_name ) && 'christmas-gift-ideas-hong-kong' === $p->post_name;
+}
+function ao_b3_is_en() {
+	global $TRP_LANGUAGE;
+	return ! empty( $TRP_LANGUAGE ) && 0 === strpos( $TRP_LANGUAGE, 'en' );
+}
+function ao_b3_title( $title ) {
+	if ( ! ao_b3_is_page() ) {
+		return $title;
+	}
+	return ao_b3_is_en()
+		? 'Christmas Gift Ideas 2026 | 63 Practical Gifts for Her, Him and Family | Kitchen AO'
+		: '聖誕禮物推薦 2026｜63 款實用聖誕禮物：女生、男生、父母及同事｜Kitchen AO';
+}
+function ao_b3_desc( $desc ) {
+	if ( ! ao_b3_is_page() ) {
+		return $desc;
+	}
+	return ao_b3_is_en()
+		? '63 practical Christmas gifts from HK$100 to HK$3,999 for her, him, couples, parents, kids and colleagues, with a budget guide and gift etiquette tips.'
+		: '2026 聖誕禮物推薦：63 款 HK$100 至 HK$3,999 實用聖誕禮物，按女生、男生、男女朋友、父母、小朋友及同事分類，附預算速查表及送禮禁忌。';
+}
+add_filter( 'rank_math/frontend/title', 'ao_b3_title', 99 );
+add_filter( 'rank_math/frontend/description', 'ao_b3_desc', 99 );
+add_filter( 'rank_math/opengraph/facebook/og_title', 'ao_b3_title', 99 );
+add_filter( 'rank_math/opengraph/facebook/og_description', 'ao_b3_desc', 99 );
+add_filter( 'rank_math/opengraph/twitter/twitter_title', 'ao_b3_title', 99 );
+add_filter( 'rank_math/opengraph/twitter/twitter_description', 'ao_b3_desc', 99 );
