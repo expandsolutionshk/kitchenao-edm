@@ -41,10 +41,10 @@ def mm(direction, nodes, edges):
     return '\n'.join(L)
 
 # ---------- 共用頂部選單（index.html 及各 KW 頁）----------
-ORDER = ['全站總覽', '船河', '素食', '生日會', '公司午餐', '學校飯盒', '中秋節', '萬聖節', '聖誕節', '野餐', '訂製食物', '地區頁']
-GROUP = {'Seasonal': ['中秋節', '萬聖節', '聖誕節']}
-KWPAGE = {'素食': 'vegetarian-kw.html', '聖誕節': 'xmas-kw.html'}   # 這些分頁＝架構圖＋KW 分配，同一頁
-LABEL = {'素食': '🥦 素食', '聖誕節': '🎄 聖誕節'}
+ORDER = ['全站總覽', '船河', '素食', '生日會', '公司午餐', '學校飯盒', '中秋節', '萬聖節', '聖誕節', '新年', '野餐', '訂製食物', '地區頁']
+GROUP = {'Seasonal': ['中秋節', '萬聖節', '聖誕節', '新年']}
+KWPAGE = {'素食': 'vegetarian-kw.html', '聖誕節': 'xmas-kw.html', '新年': 'cny-kw.html'}   # 這些分頁＝架構圖＋KW 分配，同一頁
+LABEL = {'素食': '🥦 素食', '聖誕節': '🎄 聖誕節', '新年': '🧧 新年 CNY'}
 CORE = ('🏢 核心頁面 KW 分配', 'core-pages-kw.html')
 import urllib.parse as _u
 def href(k):
