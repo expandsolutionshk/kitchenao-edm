@@ -1,0 +1,50 @@
+<div class="ao-mbar2" id="aoMbar2">
+<style>
+body:has(.ao-mbar2){overflow-x:hidden}
+.vc_row:has(.ao-mbar2){padding-top:0 !important}
+.vc_row:has(.ao-mbar2) > .wpb_column > .vc_column-inner{padding-top:0 !important}
+.wpb_raw_code:has(.ao-mbar2){margin:0 !important}
+.ao-mbar2{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);background:#141414;color:#F4ECDD;font-size:14px;line-height:1.5;font-family:inherit;position:relative;z-index:5}
+.ao-mbar2 *{box-sizing:border-box}
+.ao-mbar2.off{display:none}
+.ao-mbar2 .in{max-width:1180px;margin:0 auto;padding:10px 52px;position:relative;min-height:44px;display:flex;align-items:center;justify-content:center}
+/* CLS 修正 2026-12-06：所有訊息疊在同一格，訊息條高度固定為最長一句，輪播時頁面不再跳動 */
+.ao-mbar2 .msg{display:flex;grid-area:1/1;visibility:hidden;opacity:0;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
+.ao-mbar2 .msg.on{visibility:visible;opacity:1;animation:aoMbFade .5s ease}
+html[lang^="en"] .ao-mbar2 .msg[data-lang="zh"],html:not([lang^="en"]) .ao-mbar2 .msg[data-lang="en"]{display:none}
+@keyframes aoMbFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ao-mbar2 b{color:#E4C77E;font-weight:800}
+.ao-mbar2 a.more{color:#fff !important;font-weight:700;border-bottom:1px solid #C8A24A;padding-bottom:1px;text-decoration:none !important;white-space:nowrap}
+.ao-mbar2 a.more:hover{color:#E4C77E !important}
+.ao-mbar2 .row{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.ao-mbar2 .msgs{min-width:0;display:grid}
+.ao-mbar2 .nav{flex:0 0 28px;width:28px;height:28px;border-radius:50%;border:1px solid #3a3226;background:transparent;color:#E4C77E;font-size:16px;line-height:26px;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.ao-mbar2 .nav:hover{background:#E4C77E;color:#141414}
+.ao-mbar2 .x{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:#BFB8AC;font-size:20px;line-height:30px;cursor:pointer;padding:0}
+.ao-mbar2 .x:hover{background:#2E2822;color:#fff}
+.ao-mbar2 br{display:none}
+/* 手機版：每句固定兩行（文字斷行位置已預設，連結放第二行尾） */
+@media(max-width:600px){.ao-mbar2 .msg{display:block;line-height:1.55}.ao-mbar2 br.m{display:inline}.ao-mbar2 .msg a.more{margin-left:8px}}
+@media(max-width:380px){#aoMbar2.ao-mbar2{font-size:12px}#aoMbar2 .in{padding:8px 30px 8px 4px}#aoMbar2 .row{gap:4px}#aoMbar2 .msg a.more{margin-left:6px}#aoMbar2 .tg{font-size:11px;padding:3px 6px;margin-right:6px}}
+.ao-mbar2 .xm a.more{color:#E4C77E !important}
+.ao-mbar2 .tg{display:inline-block;background:#C8A24A;color:#141414;font-size:12px;font-weight:800;letter-spacing:.08em;line-height:1;padding:4px 8px;margin-right:8px;vertical-align:1px}
+@media(max-width:600px){.ao-mbar2{font-size:13px}.ao-mbar2 .in{padding:10px 36px 10px 8px}.ao-mbar2 .row{gap:6px}.ao-mbar2 .msg{gap:4px 8px}.ao-mbar2 .nav{flex-basis:26px;width:26px;height:26px;line-height:24px}.ao-mbar2 .x{right:4px}}
+.ao-mbar2 .tg.ext{background:linear-gradient(100deg,#F7E6AE 0%,#E4C77E 45%,#C8A24A 100%);box-shadow:0 0 0 1px rgba(255,236,170,.4),0 0 10px rgba(228,199,126,.45)}.ao-mbar2 .xm b.gd{color:#F0D58C}
+</style>
+<div class="in">
+ <div class="row"><button type="button" class="nav prev" aria-label="Previous">‹</button><div class="msgs">
+ <div class="msg xm" data-lang="zh" data-until="2026-12-25T23:59:59+08:00" data-no-translation><span><span class="tg">時段已滿</span>多謝支持！12 月 24 日 17:30–19:30、18:30–20:30<br class="m">及 25 日 17:30–19:30 送貨時段已滿額</span><a class="more" href="https://aoaodelivery.com/delivery/" target="_blank" rel="noopener">送貨需知</a></div>
+ <div class="msg xm" data-lang="zh" data-from="2026-12-01T00:00:00+08:00" data-until="2026-12-31T23:59:59+08:00" data-no-translation><span><span class="tg ext">延長供應</span>聖誕到會套餐 <b class="gd">12.12 – 12.31</b> 供應<br class="m"></span><a class="more" href="https://aoaodelivery.com/catering/christmas/" target="_blank" rel="noopener">查看聖誕套餐</a></div>
+ <div class="msg" data-lang="zh" data-no-translation><span>會員上次訂單滿 <b>HK$2,000</b>，<br class="m">今次自動減 <b>HK$100</b></span><a class="more" href="https://aoaodelivery.com/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af/" target="_blank" rel="noopener">了解詳情</a></div>
+ <div class="msg" data-lang="zh" data-no-translation><span>網站下單滿 <b>HK$1,500</b><br class="m">起送小食、冷泡茶或紅白酒</span><a class="more" href="https://aoaodelivery.com/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af/" target="_blank" rel="noopener">了解詳情</a></div>
+ <div class="msg" data-lang="zh" data-no-translation><span>單一訂單滿 <b>HK$1,450</b> 全港免運費<br class="m"></span><a class="more" href="https://aoaodelivery.com/delivery/" target="_blank" rel="noopener">運費詳情</a></div>
+ <div class="msg xm" data-lang="en" data-until="2026-12-25T23:59:59+08:00" data-no-translation><span><span class="tg">FULLY BOOKED</span>Thank you! 24 Dec 17:30–19:30, 18:30–20:30<br class="m">and 25 Dec 17:30–19:30 are fully booked</span><a class="more" href="https://aoaodelivery.com/en/delivery/" target="_blank" rel="noopener">Delivery info</a></div>
+ <div class="msg xm" data-lang="en" data-from="2026-12-01T00:00:00+08:00" data-until="2026-12-31T23:59:59+08:00" data-no-translation><span><span class="tg ext">EXTENDED</span>Christmas catering available <b class="gd">12.12 – 12.31</b><br class="m"></span><a class="more" href="https://aoaodelivery.com/en/catering/christmas/" target="_blank" rel="noopener">View Christmas sets</a></div>
+ <div class="msg" data-lang="en" data-no-translation><span>Members: spent <b>HK$2,000</b> last order?<br class="m">Get <b>HK$100</b> off</span><a class="more" href="https://aoaodelivery.com/en/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af/" target="_blank" rel="noopener">Learn more</a></div>
+ <div class="msg" data-lang="en" data-no-translation><span>Order online from <b>HK$1,500</b> for free<br class="m">snacks, cold brew tea or wine</span><a class="more" href="https://aoaodelivery.com/en/%e6%9c%80%e6%96%b0%e6%b6%88%e6%81%af/" target="_blank" rel="noopener">Learn more</a></div>
+ <div class="msg" data-lang="en" data-no-translation><span>Free delivery across Hong Kong<br class="m">over <b>HK$1,450</b></span><a class="more" href="https://aoaodelivery.com/en/delivery/" target="_blank" rel="noopener">Delivery info</a></div>
+ </div><button type="button" class="nav next" aria-label="Next">›</button></div>
+ <button type="button" class="x" aria-label="Close">×</button>
+</div>
+<script>(function(){var b=document.getElementById("aoMbar2");if(!b)return;var L=/^en/i.test(document.documentElement.lang||"")?"en":"zh";var N=Date.now();[].slice.call(b.querySelectorAll(".msg")).forEach(function(x){var f=x.getAttribute("data-from"),u=x.getAttribute("data-until");if(x.getAttribute("data-lang")!==L||(f&&N<Date.parse(f))||(u&&N>Date.parse(u)))x.parentNode.removeChild(x)});var m=[].slice.call(b.querySelectorAll(".msg")),i=0,t,paused=false;if(!m.length)return;m[0].classList.add("on");function go(k){m[i].classList.remove("on");i=(k+m.length)%m.length;m[i].classList.add("on")}function loop(){clearInterval(t);t=setInterval(function(){if(!paused)go(i+1)},5000)}loop();b.querySelector(".prev").addEventListener("click",function(){go(i-1);loop()});b.querySelector(".next").addEventListener("click",function(){go(i+1);loop()});b.addEventListener("mouseenter",function(){paused=true});b.addEventListener("mouseleave",function(){paused=false});b.querySelector(".x").addEventListener("click",function(){b.classList.add("off");clearInterval(t);})})();</script>
+</div>
