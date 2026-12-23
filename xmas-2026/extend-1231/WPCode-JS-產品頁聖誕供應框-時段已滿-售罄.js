@@ -45,16 +45,8 @@
 		return noteLine('ao-sold', ic, en ? 'Christmas Reindeer Crunchy Pistachio Chocolate Tart is sold out 🦌' : '「聖誕馴鹿脆脆開心果朱古力撻」已售罄 🦌');
 	}
 	function fullItem(en) {
-		var li = el('li', 'hl');
-		li.appendChild(el('b', '', en ? 'Thank you for your support. These delivery slots are now fully booked:' : '多謝各位支持，以下送貨時段已滿額：'));
-		var s = el('span', '');
-		s.style.cssText = 'display:block;margin-top:4px';
-		s.appendChild(el('span', '', en ? '24 Dec (Christmas Eve): 17:30–19:30, 18:30–20:30' : '12 月 24 日（平安夜）：17:30–19:30、18:30–20:30'));
-		s.appendChild(el('br'));
-		s.appendChild(el('span', '', en ? '25 Dec (Christmas Day): 17:30–19:30' : '12 月 25 日（聖誕節）：17:30–19:30'));
-		s.appendChild(el('br'));
-		s.appendChild(el('span', '', en ? 'Other time slots are still available at checkout.' : '其他時段仍可預訂，請於落單時選擇送貨時間。'));
-		li.appendChild(s);
+		var li = el('li', 'hl', en ? 'Thank you for your support. Some delivery slots on 24 & 25 Dec are fully booked. Please choose a remaining slot at checkout, or ' : '多謝各位支持，12 月 24 及 25 日部分送貨時段已滿額，請於落單時選擇尚餘時段，或');
+		li.appendChild(link(en ? 'contact us to arrange self pick-up ›' : '聯絡客服安排自取 ›', WA + encodeURIComponent(en ? 'Hi, I would like to arrange self pick-up on 24 / 25 Dec.' : '你好，我想安排 12 月 24 / 25 日自取。')));
 		return li;
 	}
 	function waLink(en) {
