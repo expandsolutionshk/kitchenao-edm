@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
 <title>CNY 2027 LP｜D 紙紋正紅</title><style>
 :root{color-scheme:light}
 *{box-sizing:border-box}
@@ -156,8 +156,10 @@ body.tD .sec{box-shadow:0 18px 40px rgba(60,0,0,.28)}
 .gz.hop .gt{animation:hop 1.15s cubic-bezier(.45,.05,.4,1) infinite}
 .gz.hop .gs{animation:shad 1.15s cubic-bezier(.45,.05,.4,1) infinite}
 .gz.hop .gsp{animation:spk 1.15s ease-out infinite}
-@media (prefers-reduced-motion:reduce){.gz.hop .gt,.gz.hop .gs,.gz.hop .gsp{animation:none}}
-body{padding-bottom:96px}@media(max-width:700px){body{padding-bottom:84px}}</style></head><body class="tD">
+@keyframes hopSoft{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.gz.hop .gt{animation:hopSoft 1.15s ease-in-out infinite}.gz.hop .gs,.gz.hop .gsp{animation:none}}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}@media(max-width:700px){body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+.cb.fx{height:calc(var(--h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}</style></head><body class="tD">
 
 <div class="pls l"></div><div class="pls r"></div><div class="plw" aria-hidden="true"><div class="mpl l"></div><div class="mpl r"></div></div>
 <div class="wrap">
@@ -181,7 +183,8 @@ function lay(){if(innerWidth===w)return;w=innerWidth;var h=nb.offsetHeight,sv=(w
 function st(){nb.classList.toggle('stuck',nb.getBoundingClientRect().top<=0.5)}
 lay();st();addEventListener('load',function(){w=0;lay()});addEventListener('resize',lay);addEventListener('scroll',st,{passive:true})})();
 (function(){var gz=document.querySelector('.cb.fx .gz'),gt=gz&&gz.querySelector('.gt'),ly=scrollY,last=0;if(!gz)return;
-addEventListener('scroll',function(){var y=scrollY;if(y>ly+2){last=Date.now();gz.classList.add('hop')}ly=y},{passive:true});
+addEventListener('scroll',function(){var y=scrollY;if(y-ly>=1){last=Date.now();gz.classList.add('hop');ly=y}else if(y<ly){ly=y}},{passive:true});
+var ty=null;addEventListener('touchstart',function(e){ty=e.touches[0].clientY},{passive:true});addEventListener('touchmove',function(e){var y=e.touches[0].clientY;if(ty!==null&&ty-y>=4){last=Date.now();gz.classList.add('hop');ty=y}else if(y>ty){ty=y}},{passive:true});
 gt.addEventListener('animationiteration',function(){if(Date.now()-last>650)gz.classList.remove('hop')});
 var cb=document.querySelector('.cb.fx'),sel=cb.querySelector('select'),lab=cb.querySelector('.sel'),cta=cb.querySelector('.cta');
 cta.addEventListener('click',function(e){e.preventDefault();if(!sel.value){lab.classList.remove('err');void lab.offsetWidth;lab.classList.add('err');sel.focus();return}
