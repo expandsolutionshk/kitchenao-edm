@@ -1,44 +1,32 @@
 # -*- coding: utf-8 -*-
 """農曆新年（CNY）KW 分配頁（Seasonal › 新年）
-資料：Semrush HK（2026-12-16）、GSC 近 3 個月（2026-09-14 至 12-14 匯出）、GKP 公司字（11-03）、core-kw-sources.json（Semrush 10-23）
+資料：gkp/cny-kw-data-2026-12-30.json（KP 12-30＋Semrush 12-30）、Semrush HK（2026-12-16）、GSC 近 3 個月（2026-09-14 至 12-14 匯出）、GKP 公司字（11-03）、core-kw-sources.json（Semrush 10-23）
 未有數字的字標「待 KP」：請用 Keyword Planner 補（頁底有複製清單）。
 輸出：cny-kw.html
 """
-import json, html, os
+import json, html, os, re
 from diag_embed import section as DSEC, mm, N, CSS as DCSS, NAV_CSS, NAV_JS, top_html, TOP_CSS
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = 'https://aoaodelivery.com'
 E = html.escape
-MON = ['11 月', '12 月', '1 月', '2 月', '3 月', '4 月', '5 月', '6 月', '7 月', '8 月', '9 月', '10 月']   # Semrush trend 由 2025-11 至 2026-10
-
-# 關鍵字資料：kw -> (平均月搜, KD, 高峰月 index 或 None, 來源)
-SEM = {
- '團年飯': (1900, 15, None, 'Semrush（12-06 策略頁）'), '冬至': (18100, 29, 1, 'Semrush'), '冬至習俗': (480, 30, 1, 'Semrush'),
- '元宵節': (27100, 35, 4, 'Semrush'), '湯圓': (5400, 24, 1, 'Semrush'), '蘿蔔糕': (6600, 34, 3, 'Semrush'), '年糕': (5400, 36, 3, 'Semrush'),
- 'turnip cake': (1600, 44, 3, 'Semrush'), '新年食品': (720, 20, 3, 'Semrush'), '新年全盒': (720, 20, 3, 'Semrush'),
- 'chinese new year food': (590, 24, 3, 'Semrush'), '新年習俗': (590, 34, 3, 'Semrush'), '新年禁忌': (480, 27, 3, 'Semrush'),
- '年菜': (210, 28, 11, 'Semrush'), '新春': (480, 37, 3, 'Semrush'), '盆菜': (1600, 17, 0, 'Semrush（盆菜 2024）'),
- 'poon choi': (720, 24, 3, 'Semrush'), 'poon choi hong kong': (40, 17, 3, 'Semrush'),
- '賀年禮盒': (1300, 17, 9, 'Semrush'), '新年禮盒': (590, 20, 9, 'Semrush'), '新年送禮': (480, 14, 3, 'Semrush'), '拜年': (1300, 28, 3, 'Semrush'),
- '新年祝福語': (8100, 27, 3, 'Semrush'), '新年賀詞': (720, 21, 3, 'Semrush'), '新年祝福語四字': (1300, 31, 3, 'Semrush'),
- '公司開年飯': (70, 12, None, 'Semrush 10-23'), '公司團年飯': (50, 12, None, 'Semrush 10-23'), '團年飯到會': (50, 13, None, 'Semrush 10-23'),
- '春茗遊戲': (70, 10, None, 'Semrush 10-23'), '公司春茗': (90, None, None, 'GKP 11-03（2 至 3 月 260）'), '團年飯外賣': (40, None, None, 'GKP 11-03'),
- '開年飯到會': (10, None, None, 'GKP 11-03'), 'annual dinner': (1600, 12, 3, 'Semrush'), 'spring dinner': (70, 30, 3, 'Semrush'),
- '新年快樂': (4400, 33, 3, 'Semrush'), '嚦咕嚦咕新年財': (3600, 35, 3, 'Semrush'), '新年好去處': (1600, 16, 3, 'Semrush'), '新年貼圖': (1000, 17, 9, 'Semrush'),
- 'lunar new year': (9900, 72, 3, 'Semrush'), 'chinese new year 2027': (3600, 50, 11, 'Semrush'), '新年剪頭髮': (720, 21, 3, 'Semrush'), '新年假期': (390, 49, 2, 'Semrush'),
-}
+KEY = lambda k: re.sub(r'(?<=[\u4e00-\u9fff0-9]) (?=[\u4e00-\u9fff0-9])', '', k).lower()
+GK = {KEY(r['kw']): r for r in json.load(open(os.path.join(HERE, 'gkp', 'cny-kw-data-2026-12-30.json'), encoding='utf-8'))['rows']}
 # GSC 近 3 個月（曝光, 排名）
 GSC = {'開年飯': (103, 23.9), '開年飯到會': (73, 37.3), '新年到會2026': (66, 48.3), '新年到會': (56, 47.1), '團年飯': (36, 19.8), 'new year catering': (35, 43.9),
        '團年飯寓意': (29, 13.7), '年三十晚團年飯': (15, 19.4), '團年': (8, 9.5), '團年飯菜式': (4, 8.3), 'year end lunch': (4, 2.3), 'year end team lunch': (3, 3.3)}
 
 PAGES = {
  'LP':    ('新年到會 Landing page（中文）', '建議新增：/catering/chinese-new-year/'),
- 'PRD':   ('開年飯／新春套餐產品頁', '待套餐推出：/product/{人數}pax-cny-set-{系列}/'),
- 'B1':    ('Blog 1｜團年飯及開年飯全攻略（2027 已更新）', '/blog/cny-reunion-dinner-guide/'),
- 'B2':    ('Blog 2｜新年食物：賀年糕點、全盒及新春聚會食物（新文章）', '建議新增：/blog/chinese-new-year-food-hong-kong/'),
- 'B3':    ('Blog 3｜賀年禮盒推薦：新年送禮及拜年禮物（新文章）', '建議新增：/blog/chinese-new-year-gift-ideas-hong-kong/'),
- 'CORP':  ('公司開年飯及春茗（併入現有頁）', '/blog/company-event-catering-guide/ 及 /corporate-catering-hk/'),
+ 'B1':    ('Blog 1｜團年飯及開年飯 2027 指南（已上線，要更新）', '/blog/cny-reunion-dinner-guide/'),
+ 'B2':    ('Blog 2｜賀年食品及新年食物推介（新文章）', '建議新增：/blog/chinese-new-year-food-hong-kong/'),
+ 'B3':    ('Blog 3｜新年送禮及拜年禮物（新文章）', '建議新增：/blog/chinese-new-year-gift-ideas-hong-kong/'),
+ 'B4':    ('Blog 4｜新年習俗及新年禁忌（新文章）', '建議新增：/blog/chinese-new-year-customs-taboos-hong-kong/'),
+ 'B5':    ('Blog 5｜撈起（新文章）', '建議新增：/blog/lo-hei-guide-hong-kong/'),
+ 'B6':    ('Blog 6｜公司春茗攻略（新文章）', '建議新增：/blog/spring-dinner-guide-hong-kong/'),
+ 'CORP':  ('公司開年飯及團拜到會（併入現有頁）', '/corporate-catering-hk/'),
+ 'PRD':   ('新年套餐及乳豬產品頁', '套餐頁待建立；乳豬：/product/m0600-whole-spanish-style-crispy-suckling-pig-sliced-or-unsliced/'),
  'LP-EN': ('新年到會 Landing page（英文）', '建議新增：/en/catering/chinese-new-year/'),
+ 'CORE':  ('到會通用字（由核心頁面負責）', ''),
  'X':     ('不放', ''),
 }
 R = []
@@ -46,45 +34,77 @@ def add(pg, typ, kws, lang='中', use=''):
     for k in kws: R.append(dict(kw=k, pg=pg, typ=typ, lang=lang, use=use))
 
 add('LP', '主要', ['新年到會'], use='H1／Title／首段 100 字內')
-add('LP', '次要', ['開年飯到會', '團年飯到會', '新年到會2027', '農曆新年到會', '團年飯外賣', '開年飯外賣', '賀年到會'], use='H2「按場合選：家庭開年飯／公司開工飯／團年飯」／Meta')
-add('LP', '長尾', ['新年到會2026', '開年飯套餐', '團年飯套餐', '新春套餐', '新年外賣', '新年派對到會', '新年聚會到會', '團年飯到會推介', '盆菜到會'], use='套餐列表、FAQ（「盆菜到會」只限有盆菜產品才用）')
-add('PRD', '主要', ['開年飯到會6人', '開年飯到會10人', '開年飯到會20人'], use='跟聖誕產品頁格式：人數＋「開年飯到會」作 Focus，全部連回 LP')
-add('PRD', '產品字', ['乳豬', '全隻乳豬', '豬手', '黃油雞', '鮑魚', '髮菜蠔豉', '撈起'], use='商品說明逐道菜 H3：意頭（鴻運當頭、橫財就手、金雞報喜）')
+add('LP', '次要', ['農曆新年到會', '新春到會', '團年飯到會', '開年飯到會', '新年到會2026', '團年飯外賣', '新年外賣', '新年套餐', '團年飯套餐', '賀年到會', '過年到會', '新年到會推介', '新年到會2027', '開年飯外賣'], use='H2「按場合選：團年飯／開年飯／公司開工飯」、套餐列表、Meta')
+add('LP', '主題字', ['丁未年', '丁未羊年'], use='年份主題：LP 及各篇新年 Blog 的 Title／H1／Meta 可加「丁未羊年」，不作 Focus')
+add('LP', '長尾', ['開年飯套餐', '新春套餐', '賀年套餐', '新年飯', '新年餐', '年菜外賣', '新年 party', '新年 party food', '新年派對到會', '春節到會', '拜年到會', '在家團年飯', '新年家庭聚會', '新年聚會到會', '團年飯到會推介'], use='套餐列表說明、FAQ')
+add('PRD', '主要', ['乳豬外賣', '乳豬到會'], use='M0600 乳豬產品頁 Focus；LP「鎮桌加配」連入')
+add('PRD', '次要', ['全隻乳豬', '燒乳豬訂購', '黃油雞'], use='產品名／商品說明 H3')
+add('PRD', '長尾', ['開年飯到會6人', '開年飯到會10人', '開年飯到會20人', '乳豬', '豬手', '鮑魚'], use='套餐頁：人數＋「新年到會／開年飯到會」作 Focus，全部連回 LP')
 add('B1', '主要', ['團年飯', '開年飯'], use='Title 開頭／H1／首段')
-add('B1', '次要', ['團年飯寓意', '團年飯菜式', '團年飯幾時食', '開年飯幾時食', '開年飯寓意', '年三十晚團年飯', '團年飯2027', '開年飯2027', '新年意頭菜'], use='H2／速覽表／FAQ（現已有，保持字眼一致）')
-add('B1', '長尾', ['團年', '冬至', '冬至習俗', '尾禡', '年初二', '盆菜由來', '團年飯習俗', '團年飯 意頭菜'], use='比較表（冬至 vs 團年 vs 開年）、月曆、盆菜由來段落')
-add('B2', '主要', ['新年食品'], use='Title／H1／首段（Title 以「新年食物」或「新年食品」開頭）')
-add('B2', '次要', ['蘿蔔糕', '年糕', '新年全盒', '新年習俗', '新年禁忌', '年菜', '盆菜', '湯圓', '元宵節'], use='H2：賀年糕點（蘿蔔糕、年糕）／全盒放甚麼／年菜及盆菜／元宵湯圓／新年飲食禁忌')
-add('B2', '長尾', ['賀年糕點', '新年小食', '新年零食', '新年糖果', '全盒擺法', '全盒意思', '蘿蔔糕做法', '年糕做法', '新年菜式', '新春聚會食物'], use='H3／FAQ／搵食清單')
-add('B2', '長尾', ['chinese new year food', 'turnip cake', 'poon choi'], lang='EN', use='中文 Blog 內以括號寫英文名')
-add('B3', '主要', ['賀年禮盒'], use='Title／H1／首段')
-add('B3', '次要', ['新年禮盒', '新年送禮', '拜年', '拜年禮物', '新年禮物', '企業賀年禮品', '公司賀年禮物', '賀年禮籃'], use='H2：按對象（長輩、客戶、同事）、按預算、企業訂製（連去客製化紀念品頁）')
-add('B3', '長尾', ['新年祝福語', '新年賀詞', '新年祝福語四字'], use='H2「禮物卡及拜年祝福語」：20 句實用祝福語（量大但資訊型，只做一節，不作 Title）')
-add('CORP', '主要', ['公司開年飯', '公司春茗'], use='company-event-catering-guide：H2「公司開年飯及春茗」；公司到會頁：H3')
-add('CORP', '次要', ['公司團年飯', '春茗遊戲', '春茗到會', '開工飯', 'annual dinner', 'spring dinner', '年尾飯'], use='同上；遊戲及抽獎放 Blog，訂購放公司到會頁及 LP')
+add('B1', '次要', ['團年飯幾時食', '團年飯寓意', '團年飯推介', '團年飯菜式', '團年飯2027', '年三十晚團年飯', '新年意頭菜', '開年飯幾時食', '年初二開年', '開年飯推介', '年初二開年飯', '開年飯菜式', '開年飯2027', '開年飯寓意'], use='H2／速覽表／FAQ')
+add('B1', '長尾', ['髮菜蠔豉', '團年', '冬至', '冬至習俗', '尾禡', '盆菜由來', '團年飯習俗', '團年飯 意頭菜'], use='比較表（冬至 vs 團年 vs 開年）、月曆、盆菜由來段落（現已有）')
+add('B2', '主要', ['賀年食品'], use='Title 開頭／H1／首段（KP 2 月 8,100，高於「新年食品」3,600）')
+add('B2', '次要', ['新年食品', '新年全盒', '新年菜式', '賀年糕點', '新年糕點', '農曆新年食物', '新年菜', '年菜', '賀年菜', '新年小食', '新年糖果', '新年零食'], use='H2：新年糕點／全盒／新年菜式及年菜／新年小食')
+add('B2', '長尾', ['蘿蔔糕', '年糕', '蘿蔔糕做法', '年糕做法', '湯圓', '元宵節', '全盒擺法', '全盒意思', '年初一食咩', '拜年食物', '新春聚會食物'], use='H3／FAQ／食物清單')
+add('B2', '長尾', ['chinese new year food', 'turnip cake'], lang='EN', use='中文 Blog 內以括號寫英文名')
+add('B3', '主要', ['新年送禮'], use='Title／H1／首段')
+add('B3', '次要', ['新年禮物', '拜年禮物', '新年禮盒', '賀年禮盒', '賀年禮籃', '企業賀年禮品', '公司賀年禮物'], use='H2：按對象（長輩、客戶、同事）、按預算、企業訂製（連去客製化紀念品頁）')
+add('B3', '長尾', ['新年祝福語', '新年賀詞', '新年祝福語四字'], use='H2「禮物卡及拜年祝福語」：量大但屬資訊型，只做一節，不作 Title')
+add('B4', '主要', ['新年禁忌', '新年習俗'], use='Title 開頭／H1／首段')
+add('B4', '次要', ['新年剪頭髮'], use='H2「新年前後剪頭髮」及 FAQ')
+add('B4', '長尾', ['年初二', '拜年'], use='年初一至十五習俗表各一節：量大但意圖很闊，不作 Title 主字')
+add('B5', '主要', ['撈起'], use='Title 開頭／H1／首段')
+add('B5', '次要', ['魚生撈起'], use='H2：意思／材料／步驟及說話／魚生以外的撈起')
+add('B6', '主要', ['春茗'], use='Title 開頭／H1／首段')
+add('B6', '次要', ['公司春茗', '春茗套餐', '春茗遊戲', '春茗到會', '公司春茗到會', 'spring dinner'], use='H2：日期／人數及預算／形式比較／遊戲及抽獎；訂購連去公司到會頁')
+add('CORP', '主要', ['公司開年飯'], use='公司到會頁「年會、春茗及團年飯」分頁 H3；公司活動指南 H2')
+add('CORP', '次要', ['公司團年飯', '開工飯', '開工到會', '團拜到會', '公司新年到會', 'annual dinner', '年尾飯'], use='同上；訂購字放公司到會頁')
 add('LP-EN', '主要', ['chinese new year catering'], lang='EN', use='EN H1／Title')
-add('LP-EN', '次要', ['cny catering', 'lunar new year catering hong kong', 'new year catering', 'poon choi hong kong', 'chinese new year food delivery'], lang='EN', use='EN 頁頂／FAQ')
-add('X', '不放', ['新年快樂', '嚦咕嚦咕新年財', '新年好去處', '新年貼圖', 'lunar new year', 'chinese new year 2027', '新年剪頭髮', '新年假期'], use='同到會及禮盒無關，或 KD 太高（lunar new year 72）')
-add('X', '不放', ['利是', '利是封', '揮春', '年宵'], use='待 KP；同到會關係弱，不做')
+add('LP-EN', '次要', ['cny catering', 'lunar new year catering', 'chinese new year catering hong kong', 'cny catering hong kong', 'lunar new year catering hong kong', 'new year catering', 'chinese new year food delivery', 'chinese new year party food', 'reunion dinner catering', 'reunion dinner hong kong', 'suckling pig hong kong'], lang='EN', use='EN 頁頂／FAQ（量少，不另開英文廣告組）')
+add('CORE', '通用', ['到會推介', '到會服務', '到會套餐', '家庭到會', '自助餐到會', '到會10人', '到會20人', '到會30人', '到會50人', '到會100人'], use='全年字，不放新年頁；由首頁、到會推介頁及人數選餐分類負責')
+add('X', '不放', ['盆菜', '盆菜外賣', '盆菜到會'], use='沒有盆菜產品：不做專頁，Google Ads 加否定關鍵字（B1 只保留盆菜由來一節）')
+add('X', '不放', ['poon choi', 'poon choi hong kong'], lang='EN', use='沒有盆菜產品')
+add('X', '不放', ['丁未年生肖', '丁未年五行', '丁未月', '丁未月柱', '月柱丁未', '2022年丁未月', '2022丁未月', '丁未月2022', '丁未月運勢', '壬寅年丁未月'], use='命理或 2022 年月份搜尋，與到會無關')
+add('X', '不放', ['新年快樂', '嚦咕嚦咕新年財', '新年好去處', '新年貼圖', 'lunar new year', 'chinese new year 2027', '新年假期'], use='與到會及禮盒無關，或 KD 太高（lunar new year 72）')
+add('X', '不放', ['利是', '利是封', '揮春', '年宵'], use='與到會關係弱，不做')
+_k = [r['kw'] for r in R]
+assert len(_k) == len(set(_k)), [k for k in _k if _k.count(k) > 1]
+assert {KEY(k) for k in _k} == set(GK), {KEY(k) for k in _k} ^ set(GK)
+PR = lambda x: 'P1' if x.startswith('P1') else 'P2' if x.startswith('P2') else 'SEO' if x.startswith('SEO') else ''
 
 rows = []
 for r in R:
-    s = SEM.get(r['kw']); g = GSC.get(r['kw'])
+    k = GK[KEY(r['kw'])]; g = GSC.get(r['kw']); i = lambda v: None if v is None else int(v)
     rows.append(dict(kw=r['kw'], pg=r['pg'], typ=r['typ'], lang=r['lang'], use=r['use'],
-        vol=s[0] if s else None, kd=s[1] if s else None, pk=MON[s[2]] if s and s[2] is not None else '',
-        gi=g[0] if g else None, gp=g[1] if g else None, src=(s[3] if s else '') + ('、GSC' if g else '') or '待 KP'))
+        vol=i(k['avg']), jan=i(k['m'][1]), feb=i(k['m'][2]), mar=i(k['m'][3]), comp=k['comp'] or '',
+        bid=f"${k['low']:.2f}–${k['high']:.2f}" if k['low'] is not None and k['high'] is not None else '',
+        ad=PR(k['prio']), sv=i(k['sv']), kd=i(k['kd']), gi=g[0] if g else None, gp=g[1] if g else None))
+CORE_T = ('主要', '次要')
 
 def stats(pg):
     rs = [r for r in rows if r['pg'] == pg]
-    return len(rs), sum(r['vol'] or 0 for r in rs), sum(r['gi'] or 0 for r in rs)
-def kwli(pg, typs=None, lim=8):
-    ORD = {'主要': 0, '次要': 1}
-    rs = sorted([r for r in rows if r['pg'] == pg and (not typs or r['typ'] in typs)], key=lambda r: (ORD.get(r['typ'], 2), -(r['vol'] or 0), -(r['gi'] or 0)))[:lim]
-    out = ''.join(f"<li>{'<mark>' + E(r['kw']) + '</mark>' if r['typ'] == '主要' else E(r['kw'])}<span>{'Vol ' + format(r['vol'], ',') if r['vol'] else '待 KP'}{' · KD ' + str(r['kd']) if r['kd'] else ''}{' · GSC ' + str(r['gi']) + ' #' + str(r['gp']) if r['gi'] else ''}</span></li>" for r in rs)
+    m = [r for r in rs if r['typ'] in CORE_T] or rs
+    return len(rs), sum(r['jan'] or 0 for r in m), sum(r['feb'] or 0 for r in m), sum(r['gi'] or 0 for r in rs)
+def T(pg): return f'{stats(pg)[2]:,}'
+def kwli(pg, typs=None, lim=10):
+    ORD = {'主要': 0, '次要': 1, '主題字': 2}
+    rs = sorted([r for r in rows if r['pg'] == pg and (not typs or r['typ'] in typs)], key=lambda r: (ORD.get(r['typ'], 3), -(r['feb'] or 0), -(r['vol'] or 0), -(r['gi'] or 0)))[:lim]
+    def meta(r):
+        a = []
+        if r['feb'] is not None: a.append(f"2 月 {r['feb']:,}")
+        if r['vol'] is not None: a.append(f"月均 {r['vol']:,}")
+        if not a: a.append('KP 沒有數據')
+        if r['kd']: a.append(f"KD {r['kd']}")
+        if r['ad']: a.append(r['ad'])
+        if r['gi']: a.append(f"GSC {r['gi']} #{r['gp']}")
+        return ' · '.join(a)
+    out = ''.join(f"<li>{'<mark>' + E(r['kw']) + '</mark>' if r['typ'] == '主要' else E(r['kw'])}<span>{meta(r)}</span></li>" for r in rs)
     return f'<ul class="kw">{out}</ul>'
 def num(pg):
-    c, v, g = stats(pg)
-    return f'<div class="num"><div><b>{c}</b><small>關鍵字</small></div><div><b>{int(v):,}</b><small>平均月搜合計（已知）</small></div><div><b>{int(g):,}</b><small>GSC 3 個月曝光</small></div></div>'
+    c, a, b, g = stats(pg)
+    z = lambda v: f'{v:,}' if v else '—'
+    return f'<div class="num n4"><div><b>{c}</b><small>關鍵字</small></div><div><b>{z(a)}</b><small>主攻字 1 月搜尋（KP）</small></div><div><b>{z(b)}</b><small>主攻字 2 月搜尋（KP）</small></div><div><b>{z(g)}</b><small>GSC 3 個月曝光</small></div></div>'
+
 def card(pg, status, seo, outline, notes, links):
     name, url = PAGES[pg]
     u = f'<a href="{P}{url}" target="_blank">{E(url)}</a>' if url.startswith('/') else E(url)
@@ -94,156 +114,231 @@ def card(pg, status, seo, outline, notes, links):
     ln = ''.join(f'<span class="ln">{x}</span>' for x in links)
     return f'''<div class="pc big" id="{pg}" data-pg="{pg}"><div class="ph"><b>{pg}</b><span class="st">{status}</span><a class="anc" href="#{pg}" title="複製這頁的連結">🔗</a></div>
 <h3>{name}</h3><p class="u">{u}</p>{num(pg)}
-<div class="two"><div><h4>建議 SEO 設定</h4><div class="seo">{s}</div><h4>主攻字</h4>{kwli(pg, ('主要', '次要'))}</div>
+<div class="two"><div><h4>建議 SEO 設定</h4><div class="seo">{s}</div><h4>主攻字</h4>{kwli(pg, ('主要', '次要', '主題字'))}</div>
 <div><h4>建議內容架構</h4><ol class="out">{o}</ol><h4>注意</h4><ul class="iss">{nt}</ul></div></div>
 <div class="lns">{ln}</div><button class="more" data-pg="{pg}">查看全部關鍵字 ↓</button></div>'''
 
 LP = card('LP', '交易型｜1 月 5 日前上線', [
-  ('H1', '新年到會 2027｜開年飯及團年飯到會套餐・家庭新春聚會及公司開工飯'),
-  ('SEO Title', '新年到會 2027｜開年飯・團年飯到會套餐全港送貨｜Kitchen AO'),
-  ('Meta Description', 'Kitchen AO 2027 新年到會套餐：年初二開年飯、除夕團年飯及公司開工飯，乳豬、黃油雞、豬手等意頭菜按人數配搭，熱食保溫全港送貨，新春假期送貨時段有限，宜提早預訂。'),
-  ('Focus Keyword', '<mark>新年到會</mark>（副：開年飯到會、團年飯到會）'),
+  ('H1', '新年到會 2027｜丁未羊年賀年套餐・團年飯及開年飯到會'),
+  ('SEO Title', '新年到會 2027｜團年飯・開年飯到會套餐全港送貨｜Kitchen AO'),
+  ('Meta Description', 'Kitchen AO 丁未羊年新年到會：5 至 100 人賀年套餐，團年飯、年初二開年飯及公司開工飯適用，9 款賀年新菜配西班牙乳豬加配，1 月 30 日至 2 月 21 日全港送貨（年初一休息），宜提早預訂。'),
+  ('Focus Keyword', '<mark>新年到會</mark>（副：農曆新年到會、新春到會、團年飯到會、開年飯到會）'),
   ('網址', '<code>/catering/chinese-new-year/</code>（不帶年份，每年沿用；跟 <code>/catering/christmas/</code> 同一格式）')], [
-  '頁頂 150 至 300 字：2027 新年到會、適合人數、供應日子（團年 2 月 5 日、開年 2 月 7 日、開工後至元宵 2 月 20 日）及截單日（「新年到會」放首段 100 字內）',
-  '按場合選：家庭團年飯／年初二開年飯／公司開工飯（開年飯）／春茗（連去公司到會）',
-  '開年飯套餐列表（產品分類本身）＋按人數對照表，連去產品頁',
-  '意頭菜加配：乳豬（鴻運當頭）、豬手（橫財就手）、黃油雞（金雞報喜）、鮑魚酥（包你發財）',
-  '新春假期送貨安排：年廿九至年初四送貨時段及休息日，連去送貨需知',
-  '常見問題（FAQPage）：要提早多久訂、年初一二有冇送貨、可否加素食（初一食齋，連去初一十五食齋 Blog）、團年飯同開年飯點揀菜',
-  'KOL／傳媒推介條＋「新春派對必讀」系列導航（B1、B2、B3）'], [
-  'GSC 已有需求：「開年飯到會」73 曝光 #37、「新年到會」56 #47、「新年到會2026」66 #48，現時冇專頁承接，Blog 1 排唔上交易字。',
-  '對手（Kama、Bear）用「新年到會」專頁排「團年飯到會」第 1 名，所以要專頁而唔係只靠 Blog。',
-  '聖誕 LP 經驗：11-19 上線，到 12 月中仍只排 #20（619 曝光）；新年 LP 最遲 1 月 5 日上線，比高峰（1 月中至 2 月初）早 3 至 4 星期。',
-  '套餐未推出前：可先上「預先登記＋WhatsApp 查詢」版本，避免錯過收錄時間；推出後換成套餐列表。',
-  '節後（元宵後 2 月 21 日起）：保留頁面，頁頂改為「2027 新年到會已完結」，連去現行活動，唔好 301。'],
-  ['← 首頁 Hero／優惠訊息條', '← B1、B2、B3 CTA', '→ 開年飯套餐產品頁', '→ 公司到會', '→ 送貨需知', '→ 初一十五食齋 Blog'])
+  '頁頂 150 至 300 字：2027 新年到會、5 至 100 人、送貨期 1 月 30 日至 2 月 21 日（年初一休息）及截單日（「新年到會」放首段 100 字內）',
+  '新春賀年新品 9 款（蟹皇撈連去 B5，賀年菜寓意連去 B2）',
+  '鎮桌加配：全隻西班牙乳豬，連去乳豬產品頁',
+  '丁未賀年套餐：10 個人數（5–6 至 90–100 人）',
+  '按場合選：團年飯及年初二開年飯（連 B1）／公司開工飯及春茗（連 B6、公司到會）',
+  '新春送貨安排：連去送貨需知',
+  '常見問題（FAQPage）：團年飯及開年飯日子、要提早多久訂、年初一有沒有送貨、可否加素食',
+  '「新春派對必讀」系列導航：B1 至 B6'], [
+  'KP：「新年到會」1 月 1,300、2 月 1,900，競爭 High，首頁出價 $5.72–$16.16，是本頁及 Google Ads 主力。',
+  'KP：「團年飯外賣」「新年外賣」平日幾乎沒有搜尋，2 月分別升到 390 及 590，套餐列表及 FAQ 要出現「外賣」一詞。',
+  'GSC 已有需求：「開年飯到會」73 曝光 #37、「新年到會」56 #47、「新年到會2026」66 #48，現時沒有專頁承接。',
+  'KP：「新年到會2026」1 月 720、2 月 1,000，即是很多人連年份一起搜尋，所以 Title 及 H1 要寫「新年到會 2027」。',
+  '「丁未年」11 月升到 720、「丁未羊年」170，仍在上升：放 H1 及 Meta 作主題字，不作 Focus。',
+  '2027 年初一（2 月 6 日）比 2026 年（2 月 17 日）早 11 日，高峰預計提早到 1 月尾至 2 月初，LP 不可遲過 1 月 5 日。',
+  '節後（送貨期 2 月 21 日完結後）：保留頁面，頁頂改為「2027 新年到會已完結」，連去現行活動，不要 301。'],
+  ['← 首頁 Hero／優惠訊息條', '← B1 至 B6 CTA', '→ 新年套餐產品頁', '→ 乳豬產品頁', '→ 公司到會', '→ 送貨需知', '→ 初一十五食齋 Blog'])
 
-PRD = card('PRD', '交易型｜套餐推出後', [
-  ('Focus Keyword', '<mark>開年飯到會＋人數</mark>（例如 開年飯到會10人）'),
-  ('SEO Title', '{人數}人開年飯到會｜{主菜}｜Kitchen AO'),
-  ('產品名（H1）', 'AO {人數}pax ＋ 系列名．主菜全名｜新春套餐（名稱不帶年份）')], [
-  '跟聖誕 16 個產品頁同一格式：簡短說明首句寫人數及場合，再列主打菜',
-  'H3 逐道菜：寫意頭（乳豬鴻運當頭、豬手橫財就手、雞金雞報喜）',
-  '資料表：適合人數、場合（家庭開年、公司開工飯）、溫馨提示、WhatsApp 查詢',
+PRD = card('PRD', '交易型｜套餐頁待價錢及網址', [
+  ('乳豬頁 Focus', '<mark>乳豬外賣</mark>（副：乳豬到會、全隻乳豬）'),
+  ('套餐頁 Focus', '新年到會＋人數（例如 新年到會 10 人）；商品說明加「開年飯到會」'),
+  ('套餐頁 SEO Title', '{人數}人新年到會套餐｜{主菜}｜Kitchen AO')], [
+  '乳豬 M0600：Title 及首段加「乳豬外賣」「乳豬到會」，寫明須於三日前訂購',
+  '套餐頁 10 個人數：簡短說明首句寫人數及場合，再列主菜',
+  'H3 逐道菜寫意頭（9 款新菜已有吉祥語）',
   '延伸閱讀：LP、公司到會（12 人以上）、送貨需知'], [
-  '產品名、網址唔好帶年份，明年沿用排名；節後設缺貨及目錄隱藏，唔好轉址。',
-  '套餐內容未定：請提供套餐名、人數、主菜及價錢，我再寫 16 頁格式嘅 SEO 欄位。'],
-  ['← LP 按人數連入', '→ LP', '→ 公司到會'])
+  'KP：「乳豬外賣」2 月 390，首頁出價只需 $0.83–$6.42，低於「新年到會」，適合獨立廣告組。',
+  '產品名、網址不要帶年份，明年沿用排名；節後設缺貨及目錄隱藏，不要轉址。'],
+  ['← LP 鎮桌加配', '← B1 意頭菜', '→ LP', '→ 公司到會'])
 
-B1 = card('B1', '資訊型｜已上線（12-08 更新 2027）｜要微調', [
+B1 = card('B1', '資訊型｜已上線｜1 月 2 日前更新', [
   ('現時 Title', '【農曆新年冷知識】2027 團年飯及開年飯：日子、寓意及意頭菜｜Kitchen AO'),
-  ('建議 Title', '團年飯 2027｜團年飯及開年飯幾時食？日子、寓意及 8 款意頭菜｜Kitchen AO（Focus 放最前；「冷知識」可留喺 H1）'),
-  ('Focus Keyword', '<mark>團年飯</mark>（副：開年飯、團年飯寓意、開年飯幾時食）'),
+  ('建議 Title', '2027 團年飯及開年飯幾時食？菜式推介、寓意及意頭菜一覽｜Kitchen AO'),
+  ('Focus Keyword', '<mark>團年飯</mark>、<mark>開年飯</mark>（副：團年飯幾時食、開年飯幾時食、團年飯菜式、團年飯寓意）'),
   ('分類', '節日攻略（現時「香港到會資訊」，同聖誕 Blog 一致改）')], [
-  '保留現有 8 節架構（分別、日子、寓意、開年、公司開年飯、盆菜、FAQ、到會）',
-  '「2027 開年飯套餐即將推出」框：LP 上線後改連 LP，連結文字用「新年到會」及「開年飯到會」',
-  '加「新春派對必讀」系列導航：B1 ↔ B2 新年食物 ↔ B3 賀年禮盒 ↔ LP',
-  '「照顧飲食需要」一點加連結去初一十五食齋 Blog（年初一食齋）',
-  'FAQ 加一條「團年飯／開年飯到會要提早幾耐訂？」連去 LP'], [
-  'GSC：頁面 474 曝光 #16.8、3 click；「開年飯」103 曝光 #23.9（Blog 排緊但未入第一頁）、「團年飯寓意」29 #13.7、「團年飯」36 #19.8。12-06 策略頁：「團年飯」月搜 1,900、KD 15，係新年最大可攻字。',
-  'Title 前面嘅「【農曆新年冷知識】」佔咗 9 個字，Focus「團年飯」被推到後面，搜尋結果手機版可能截斷；建議 Title 以「團年飯 2027」開頭，H1 可保留冷知識。',
-  '冬至（月搜 18,100，12 月高峰）文中已有比較表及 FAQ，冬至前（12-22）唔使另寫文章。',
-  '英文網址 /en/blog/cny-reunion-dinner-guide/ 仍有 41 曝光：Blog 應只留中文版，請確認有 301。',
-  '交易字（新年到會、開年飯到會）唔好再加入呢篇 Title／H1，交畀 LP，避免互搶。'],
-  ['→ LP（新年到會）', '→ 公司活動到會指南', '→ 公司到會', '→ 初一十五食齋', '↔ B2、B3'])
+  '沿用現有 8 節，團年飯及開年飯留在同一篇，不另開開年飯文章',
+  '第 3 節改為「團年飯菜式推介及寓意」：加菜式配搭，以及自己煮、酒樓、外賣或到會的比較',
+  '第 4 節改為「開年飯幾時食？年初二開年習俗及菜式推介」：加開年飯菜式',
+  'FAQ 加兩條：團年飯到會要提早多久預訂、開年飯可否改期',
+  'LP 上線後：「即將推出」框改連 LP；B4 上線後：習俗一節連去 B4'], [
+  'KP：「團年飯」2 月 12,100、「開年飯」6,600；「開年飯幾時食」2,400、「團年飯幾時食」1,300、「團年飯菜式」1,000。主攻字 2 月合計 ' + T('B1') + '，是六篇中最多的一篇。',
+  'GSC 12 月 20 至 26 日：頁面 21 click、844 曝光、#6.5；「團年飯 2027」181 曝光 #6.5，但「團年飯」#26.8、「開年飯」#25.6，所以 Title 前段要同時有「團年飯」及「開年飯」。',
+  '合併的好處：沿用已收錄的網址，不會有兩篇互搶。如 1 月中仍未入前 20 名，再考慮分拆。',
+  '交易字（團年飯到會、開年飯到會、外賣）不要放 Title／H1，交給 LP。',
+  '英文網址 /en/blog/cny-reunion-dinner-guide/ 12 月中仍有 41 曝光，請確認有 301。'],
+  ['→ LP（團年飯及開年飯到會）', '→ 乳豬產品頁', '→ 公司到會', '↔ B4 習俗及禁忌', '↔ B2 賀年食品', '→ 初一十五食齋'])
 
 B2 = card('B2', '資訊型｜新文章｜1 月 12 日前上線', [
-  ('H1', '新年食物 2027：賀年糕點、全盒、年菜及新春聚會食物推介'),
-  ('SEO Title', '新年食物 2027｜蘿蔔糕、年糕、全盒及賀年食品推介｜Kitchen AO'),
-  ('Meta Description', '2027 新年食品一覽：蘿蔔糕、年糕等賀年糕點、全盒擺法、年菜及盆菜，附新年飲食禁忌及新春聚會食物配搭，家庭團年及開年飯都適用。'),
-  ('Focus Keyword', '<mark>新年食品</mark>（副：蘿蔔糕、年糕、新年全盒）')], [
-  '30 秒速覽：新年吃甚麼？一表看清（賀年糕點／全盒／年菜／元宵）',
-  '賀年糕點：蘿蔔糕、年糕、芋頭糕、馬蹄糕（寓意＋簡易做法或煎法）',
+  ('H1', '賀年食品 2027：新年糕點、全盒、賀年菜及新春聚會食物推介'),
+  ('SEO Title', '賀年食品推介 2027｜新年糕點、全盒及賀年菜寓意｜Kitchen AO'),
+  ('Meta Description', '2027 賀年食品一覽：蘿蔔糕、年糕等新年糕點、全盒擺法、賀年菜及年菜寓意，附新年飲食禁忌及新春聚會食物配搭，團年飯及開年飯都適用。'),
+  ('Focus Keyword', '<mark>賀年食品</mark>（副：新年糕點、農曆新年食物、新年菜、年菜）')], [
+  '30 秒速覽：新年吃甚麼？一表看清（糕點／全盒／賀年菜／元宵）',
+  '新年糕點：蘿蔔糕、年糕、芋頭糕、馬蹄糕（寓意＋煎法）',
   '新年全盒：放甚麼、擺法及意思',
-  '年菜及盆菜：家庭團年常見菜式（連去 B1 意頭菜表）',
-  '新春聚會食物：開年飯及公司開工飯的派對食物配搭（連去 LP 及單點小食）',
+  '賀年菜及年菜：寓意表，連去 LP 9 款新品（牛翼板、黃油雞、百花菇等）',
+  '新春聚會食物：連去 LP 及單點小食',
   '元宵節及湯圓（2 月 20 日）',
-  '新年飲食禁忌及習俗',
-  'FAQ（FAQPage）'], [
-  '聖誕 B2（聖誕小食）係今季表現最好嘅 Blog：3,574 曝光 #6.8、91 click；新年用同一打法：大量資訊字＋清單，再連去 LP。',
-  '蘿蔔糕（6,600）、年糕（5,400）主要係食譜搜尋，KD 34 至 36，做 H2 即可，唔好放 Title 開頭。',
-  'Kitchen AO 冇賣賀年糕點：寫類別同做法，唔好寫對手品牌（酒樓、餅店）；派對食物部分連去自家單點。',
-  '元宵節（27,100）及湯圓（5,400）高峰喺 2 至 3 月，放一節即可，2 月中再更新。'],
-  ['→ LP', '→ 單點小食', '↔ B1 意頭菜', '↔ B3 禮盒'])
+  '新年飲食禁忌：一段摘要，連去 B4',
+  'FAQ（FAQPage）：年初一吃甚麼、拜年帶甚麼食物'], [
+  'Focus 由「新年食品」改為「賀年食品」：KP 1 月 4,400、2 月 8,100。連同新年食品（3,600）、新年全盒（3,600）、新年菜式（1,900）等，主攻字 2 月合計 ' + T('B2') + '。',
+  '聖誕 B2（聖誕小食）同類做法有效：3,574 曝光 #6.8、91 click。',
+  '蘿蔔糕（2 月 40,500）、年糕（27,100）量最大，但主要是食譜及外購搜尋，KD 32 至 34，做一節即可，不計入主攻字；Kitchen AO 沒有賣賀年糕點，只寫類別及做法，不寫其他品牌。',
+  '盆菜不再做 H2：沒有產品，B1 已有由來一節。'],
+  ['→ LP（9 款新品）', '→ 單點小食', '↔ B1 意頭菜', '↔ B3 禮盒', '↔ B4 習俗及禁忌', '↔ B5 撈起'])
 
-B3 = card('B3', '資訊型（送禮）｜新文章｜1 月 5 日前上線', [
-  ('H1', '賀年禮盒推薦 2027：新年送禮及拜年禮物，按對象及預算選（長輩、客戶、同事）'),
-  ('SEO Title', '賀年禮盒推薦 2027｜新年送禮・拜年禮物及企業賀年禮品｜Kitchen AO'),
-  ('Focus Keyword', '<mark>賀年禮盒</mark>（副：新年禮盒、新年送禮、拜年禮物）'),
+B3 = card('B3', '資訊型（送禮）｜新文章｜1 月 14 日前上線', [
+  ('H1', '新年送禮 2027：拜年禮物及新年禮物推薦，按對象及預算選（長輩、客戶、同事）'),
+  ('SEO Title', '新年送禮 2027｜拜年禮物、新年禮物及企業賀年禮品推薦｜Kitchen AO'),
+  ('Meta Description', '新年送禮送甚麼？按長輩、親戚、客戶及同事整理拜年禮物，附預算參考、送禮禁忌及拜年祝福語，並介紹企業賀年禮品訂製。'),
+  ('Focus Keyword', '<mark>新年送禮</mark>（副：新年禮物、拜年禮物、賀年禮盒）'),
   ('分類', '節日攻略')], [
   '預算速查表：$200／$500／$1,000 以上',
   '按對象：長輩及父母、親戚拜年、客戶及合作伙伴、同事',
   '企業賀年禮品：大量訂製、印 logo（連去客製化紀念品訂製服務）',
   '拜年禮物禁忌（送鐘、送梨等）',
-  '禮物卡及拜年祝福語：20 句（承接「新年祝福語」8,100）',
-  'CTA：新春聚會美食交畀 Kitchen AO（連去 LP）'], [
-  '「賀年禮盒」1,300、KD 17，聖誕禮物 Blog 打法可以沿用；Semrush 顯示禮盒字由 8 月起已升，愈早上線愈好。',
+  '拜年祝福語：20 句（承接「新年祝福語」2 月 74,000）',
+  'CTA：新春聚會美食（連去 LP）'], [
+  '主字由「賀年禮盒」改為「新年送禮」：KP 顯示「賀年禮盒」每月平均只有 10、「新年禮盒」40；「新年送禮」2 月 3,600、「新年禮物」1,300、「拜年禮物」1,000。主攻字 2 月合計 ' + T('B3') + '。',
+  '兩個工具不一致：Semrush 顯示賀年禮盒、新年禮盒各 1,300（KD 17、14），高峰卻在 8 至 10 月，與新年時間不符，所以以 KP 為準；內文仍保留「賀年禮盒」一節。',
+  '與到會的關係較弱，六篇中次序排後；如時間不足可先不做。',
   '企業送禮連去「客製化紀念品訂製服務」（GSC 546 曝光 #37.9），幫該頁加內鏈。',
-  '「新年祝福語」量大但同生意無關：只做一節，唔好放 Title。',
-  '跟聖誕 B3 規則：唔寫冇根據嘅排行、唔用「酒店級」；價錢寫參考價及整理日期。'],
+  '「新年祝福語」量很大，但與生意無關：只做一節，不要放 Title。',
+  '不寫沒有根據的排行、不用「酒店級」；價錢寫參考價及整理日期。'],
   ['→ 客製化紀念品', '→ LP', '↔ B2'])
 
+B4 = card('B4', '資訊型｜新文章｜1 月 8 日前上線', [
+  ('H1', '新年禁忌及新年習俗 2027：年廿八至正月十五要做及避免的事'),
+  ('SEO Title', '新年禁忌及習俗 2027｜初一至十五習俗、剪頭髮及拜年禁忌一覽｜Kitchen AO'),
+  ('Meta Description', '2027 農曆新年習俗及禁忌一覽：由年廿八大掃除、除夕團年、年初一拜年、年初二開年到元宵，逐日整理習俗、寓意及禁忌，包括新年可否剪頭髮、掃地及洗頭。'),
+  ('Focus Keyword', '<mark>新年禁忌</mark>、<mark>新年習俗</mark>（副：新年剪頭髮）'),
+  ('分類', '節日攻略')], [
+  '速覽表：2027 年新年日期（除夕 2 月 5 日、年初一 2 月 6 日、年初二 2 月 7 日、元宵 2 月 20 日）',
+  '新年前：大掃除、辦年貨、貼揮春、剪頭髮的時間',
+  '年初一至十五逐日習俗表（拜年、開年、赤口、人日、元宵）',
+  '新年禁忌一覽：禁忌、傳統說法、現代做法（掃地、洗頭、剪頭髮、打爛東西、借錢）',
+  '新年剪頭髮：何時剪、正月剪髮的說法（獨立一節＋FAQ）',
+  '飲食習俗：團年飯、開年飯連去 B1；糕點、全盒連去 B2；撈起連去 B5',
+  '拜年禮儀及利是：連去 B3',
+  'FAQ（FAQPage）＋CTA 新春聚會到會（連去 LP）'], [
+  'KP：「新年禁忌」2 月 4,400、「新年習俗」3,600、「新年剪頭髮」6,600；主攻字 2 月合計 ' + T('B4') + '，競爭全部 Low。',
+  '「年初二」2 月 12,100、「拜年」8,100：各做一節，不作主字。',
+  'KD：新年習俗 34、新年禁忌 27（12-16 數字），禁忌較易排名，Title 要同時有兩個字。',
+  '習俗及禁忌屬傳統說法，要寫「傳統認為」，並引用可靠來源；不寫吉凶預測。',
+  '這篇與到會關係較間接，作用是帶流量去 B1、B2 及 LP。'],
+  ['↔ B1 團年飯及開年飯', '↔ B2 賀年食品', '↔ B3 拜年禮物', '↔ B5 撈起', '→ LP'])
+
+B5 = card('B5', '資訊型｜新文章｜1 月 10 日前上線', [
+  ('H1', '撈起 2027：撈起意思、材料、步驟及吉祥說話'),
+  ('SEO Title', '撈起 2027｜撈起意思、材料步驟及吉祥說話一覽｜Kitchen AO'),
+  ('Meta Description', '新年撈起怎樣做？整理撈起的意思及由來、材料寓意、落料次序及每一步的吉祥說話，並介紹不用魚生的蟹肉撈起，適合團年飯、開年飯及公司春茗。'),
+  ('Focus Keyword', '<mark>撈起</mark>（副：魚生撈起、撈起吉祥說話、撈起材料）'),
+  ('分類', '節日攻略')], [
+  '速答：撈起是甚麼、甚麼時候做',
+  '意思及由來（要引用可靠來源）',
+  '材料及寓意表',
+  '步驟及每一步的吉祥說話（可列印）',
+  '魚生以外的撈起：介紹金絲銀縷蟹皇撈（稻庭烏冬、蟹肉、蟹籽），連去 LP',
+  '人數及份量、公司春茗撈起安排，連去 B6',
+  'FAQ（FAQPage）'], [
+  'KP：「撈起」1 月 2,400、2 月 9,900，競爭 Low，配合新菜「金絲銀縷蟹皇撈」。',
+  '蟹皇撈沒有魚生：Title 不要寫「魚生撈起推介」，只在內文比較。',
+  '撈起意思、吉祥說話、材料、步驟未查 KP，現作內文小標題，不當作目標字。'],
+  ['→ LP（蟹皇撈）', '↔ B2 賀年食品', '↔ B6 春茗'])
+
+B6 = card('B6', '資訊型（公司）｜新文章｜1 月 15 日前上線', [
+  ('H1', '春茗 2027：公司春茗日期、預算、形式及到會安排'),
+  ('SEO Title', '春茗 2027｜公司春茗日期、預算、遊戲及到會安排｜Kitchen AO'),
+  ('Meta Description', '2027 公司春茗攻略：春茗是甚麼、適合舉行的日期、按人數估算預算、酒樓與辦公室到會比較、春茗遊戲及流程，附預訂時間表。'),
+  ('Focus Keyword', '<mark>春茗</mark>（副：公司春茗、春茗套餐、春茗遊戲）'),
+  ('分類', '同公司活動到會指南一致')], [
+  '春茗是甚麼、與開年飯及團拜的分別',
+  '2027 春茗日期：開工後至 3 月',
+  '人數及預算表（價錢待套餐公布）',
+  '形式比較：酒樓、場地、辦公室到會',
+  '流程、遊戲及抽獎（春茗遊戲 1、2 月各 320，KD 10）；加入撈起環節，連去 B5',
+  '預訂時間表及報價，連去公司到會頁',
+  'FAQ（FAQPage）'], [
+  'KP：「春茗」2 月 4,400、3 月仍有 3,600，是新年大字中唯一延續到 3 月的；「公司春茗」2、3 月各 260，首頁出價 $6.89–$21.88。',
+  '改變 12-16 的決定：當時春茗併入公司活動到會指南；KP 顯示量足夠獨立成篇。',
+  '公司活動到會指南現時標題有「春茗」：B6 上線同日要把該字移出指南標題，內文留一段連去 B6，否則兩篇互搶。',
+  '送貨期 2 月 21 日完結，之後的春茗查詢連去公司到會頁及全年套餐。'],
+  ['→ 公司到會', '→ 報價查詢', '→ LP（大人數套餐）', '↔ 公司活動到會指南', '↔ B1、B5'])
+
 CORP = card('CORP', '併入現有頁｜1 月 10 日前更新', [
-  ('Focus（Blog）', 'company-event-catering-guide 已有「春茗」：加 H2「公司開年飯（開工飯）及春茗安排」'),
-  ('Focus（公司到會頁）', '公司到會頁「年會、春茗及團年飯」分頁：加「公司開年飯」「公司團年飯」')], [
-  '開年飯／春茗日子：開工後至元宵（2027 年 2 月 20 日）；尾禡 1 月 23 日',
+  ('公司到會頁', '「年會、春茗及團年飯」分頁：加 H3「公司開年飯」「公司團年飯」及團拜到會'),
+  ('公司活動到會指南', '<a href="https://aoaodelivery.com/blog/company-event-catering-guide/" target="_blank">/blog/company-event-catering-guide/</a>：加 H2「公司開年飯（開工飯）」；春茗部分縮短，連去 B6')], [
+  '公司開年飯日子：開工後至元宵（2 月 20 日）；尾禡 1 月 23 日',
   '預算及人數：每位參考、30 人以上報價',
-  '春茗遊戲及抽獎（春茗遊戲 70、KD 10）',
   'CTA：LP（新年到會）、報價查詢'], [
-  '公司字量細（公司開年飯 70、公司團年飯 50、公司春茗 90，2 至 3 月 260），但客單價高；唔另開新文，避免同公司活動指南互搶。',
-  '「annual dinner」1,600 已由 NB1 Annual Dinner 籌備全攻略負責。',
-  'company-event-catering-guide GSC：196 曝光 #19.6、0 click；更新 2027 日子同加內鏈可改善。'],
-  ['→ 公司到會', '→ LP', '→ 報價查詢'])
+  'KP：「公司開年飯」2 月 480、競爭 Low，適合用公司到會頁做廣告落地頁；「公司團年飯」1 月 140、2 月 210，首頁出價 $10.40–$20.04。',
+  '團拜到會、開工到會、公司新年到會：KP 沒有數據，只作內文字眼。',
+  '「annual dinner」1,600 已由 NB1 Annual Dinner 籌備全攻略負責。'],
+  ['→ LP', '→ 報價查詢', '↔ B1 開年飯', '↔ B6 春茗'])
 
 LPEN = card('LP-EN', '交易型｜英文版｜同中文 LP 一齊上', [
   ('H1', 'Chinese New Year Catering Hong Kong 2027: Party Sets for Families and Offices'),
   ('SEO Title', 'Chinese New Year Catering Hong Kong 2027 | CNY Party Sets | Kitchen AO'),
   ('Focus Keyword', '<mark>chinese new year catering</mark>')], [
-  '英文頁頂介紹（Reunion dinner 2 月 5 日、Hoi Nin dinner 2 月 7 日）', '套餐列表', 'Office CNY lunch：連去 /en/corporate-catering-hk/', 'Delivery during CNY holidays：連去 /en/delivery/', 'FAQ'], [
-  'GSC：「new year catering」35 曝光 #43.9；英文字量細，但聖誕英文 LP 已排 #11（388 曝光），值得同步做。',
-  'Blog 只有中文版，英文新年字全部交畀呢頁。'],
+  '英文頁頂介紹（Reunion dinner 2 月 5 日、Hoi Nin dinner 2 月 7 日）', '套餐列表及乳豬', 'Office CNY lunch：連去 /en/corporate-catering-hk/', 'Delivery during CNY holidays：連去 /en/delivery/', 'FAQ'], [
+  'KP：英文到會字（chinese new year catering 等）在香港每月平均只有 0 至 10 次，不要獨立開英文廣告組；頁面跟中文版同步即可。',
+  'GSC：「new year catering」35 曝光 #43.9；聖誕英文 LP 排到 #11（388 曝光）。',
+  'Blog 只有中文版，英文新年字全部交給這頁。'],
   ['→ /en/corporate-catering-hk/', '→ /en/delivery/'])
 
+COREC = f'''<div class="pc" id="CORE" data-pg="CORE"><div class="ph"><b>CORE</b><span class="st">核心頁面負責</span><a class="anc" href="#CORE" title="複製這頁的連結">🔗</a></div>
+<h3>到會通用字：不放新年頁</h3>{num('CORE')}<ul class="iss"><li>全年都有搜尋，由首頁、到會推介頁及人數選餐分類負責，新年頁不要搶。詳見<a href="core-pages-kw.html">核心頁面 KW 分配</a>。</li></ul>{kwli('CORE', None, 10)}<button class="more" data-pg="CORE">查看全部 ↓</button></div>'''
+
 XC = f'''<div class="pc" id="X" data-pg="X"><div class="ph"><b>X</b><span class="st">不放</span><a class="anc" href="#X" title="複製這頁的連結">🔗</a></div>
-<h3>不放：同到會及禮盒無關、或難度太高</h3>{num('X')}<ul class="iss"><li>新年快樂、新年好去處、新年貼圖等量大，但同到會冇關係，寫咗都唔會帶訂單。</li><li>「lunar new year」KD 72、「chinese new year 2027」KD 50，排名難。</li></ul>{kwli('X', None, 8)}<button class="more" data-pg="X">查看全部 ↓</button></div>'''
+<h3>不放：沒有產品、與到會無關、或難度太高</h3>{num('X')}<ul class="iss"><li>「盆菜」2 月 40,500、「盆菜到會」平均 1,000，但沒有盆菜產品：不做頁，並加入 Google Ads 否定關鍵字。</li><li>丁未月、丁未年五行等是命理搜尋。</li><li>新年快樂、新年好去處、新年貼圖等量大，但與到會無關，不會帶來訂單。</li><li>「lunar new year」KD 76、「chinese new year 2027」KD 50，排名難。</li></ul>{kwli('X', None, 8)}<button class="more" data-pg="X">查看全部 ↓</button></div>'''
 
 # ---------- 架構圖 ----------
+PIG = '/product/m0600-whole-spanish-style-crispy-suckling-pig-sliced-or-unsliced/'
 nodes = [N('H', '首頁', '/', 'ok', '首頁'), N('LP', 'LP｜新年到會 Landing page（建議新增）', '', 'new', '場景 Landing 頁'),
- N('EN', 'LP-EN｜Chinese New Year Catering（建議新增）', '', 'new', '頁面'), N('PP', '開年飯／新春套餐產品頁（待推出）', '', 'new', '產品頁'),
- N('B1', 'B1｜團年飯及開年飯全攻略（已上線，要微調）', '/blog/cny-reunion-dinner-guide/', 'old', 'Blog 文章'),
- N('B2', 'B2｜新年食物：賀年糕點、全盒（新文章）', '', 'new', '計劃中'), N('B3', 'B3｜賀年禮盒推薦（新文章）', '', 'new', '計劃中'),
- N('CG', '公司活動到會指南（加公司開年飯及春茗）', '/blog/company-event-catering-guide/', 'old', 'Blog 文章'),
- N('V1', '公司到會', '/corporate-catering-hk/', 'ok', '服務頁'), N('GF', '客製化紀念品訂製服務', '/客製化紀念品訂製服務/', 'ok', '服務頁'),
+ N('EN', 'LP-EN｜Chinese New Year Catering（建議新增）', '', 'new', '頁面'), N('PP', '新年套餐產品頁：10 個人數（待建立）', '', 'new', '產品頁'),
+ N('PG', '全隻西班牙乳豬 M0600', PIG, 'ok', '產品頁'),
+ N('B1', 'B1｜團年飯及開年飯 2027 指南（已上線，要更新）', '/blog/cny-reunion-dinner-guide/', 'old', 'Blog 文章'),
+ N('B2', 'B2｜賀年食品及新年食物（新文章）', '', 'new', '計劃中'), N('B3', 'B3｜新年送禮及拜年禮物（新文章）', '', 'new', '計劃中'),
+ N('B4', 'B4｜新年習俗及新年禁忌（新文章）', '', 'new', '計劃中'), N('B5', 'B5｜撈起（新文章）', '', 'new', '計劃中'), N('B6', 'B6｜公司春茗攻略（新文章）', '', 'new', '計劃中'),
+ N('CG', '公司活動到會指南（春茗移去 B6）', '/blog/company-event-catering-guide/', 'old', 'Blog 文章'),
+ N('V1', '公司到會（加公司開年飯）', '/corporate-catering-hk/', 'old', '服務頁'), N('GF', '客製化紀念品訂製服務', '/客製化紀念品訂製服務/', 'ok', '服務頁'),
  N('VG', '初一十五食齋懶人包', '/blog/chu-yat-sap-ng-vegetarian-guide/', 'ok', 'Blog 文章'), N('DL', '送貨需知（新春假期送貨）', '/delivery/', 'ok', '支援頁'),
  N('Q', '報價查詢', '/catering-quote-enquiry/', 'ok', '支援頁'), N('S1', '單點小食', '/product-category/a-la-carte/snacks/', 'ok', '產品分類頁')]
-edges = ['H -- 首頁 banner／訊息條 --> LP', 'LP --> PP', 'PP -. "CTA：查看全部新年套餐" .-> LP', 'B1 -. "開年飯到會" .-> LP', 'B2 -. "新春聚會食物" .-> LP', 'B3 -. "新春聚會美食" .-> LP',
- 'B1 <-. 系列導航 .-> B2', 'B2 <-. 系列導航 .-> B3', 'B1 -. "公司開年飯" .-> CG', 'CG -. "訂購" .-> V1', 'LP -. "公司開工飯" .-> V1', 'B3 -. "企業賀年禮品" .-> GF',
+edges = ['H -- 首頁 banner／訊息條 --> LP', 'LP --> PP', 'LP -- 鎮桌加配 --> PG', 'PP -. "CTA：查看全部新年套餐" .-> LP',
+ 'B1 -. "團年飯／開年飯到會" .-> LP', 'B2 -. "9 款賀年新品" .-> LP', 'B3 -. "新春聚會美食" .-> LP', 'B4 -. "新春聚會到會" .-> LP', 'B5 -. "金絲銀縷蟹皇撈" .-> LP', 'B6 -. "大人數套餐" .-> LP',
+ 'B1 <-. 系列導航 .-> B4', 'B1 <-. 系列導航 .-> B2', 'B2 <-. 系列導航 .-> B3', 'B2 <-. 系列導航 .-> B5', 'B4 <-. 系列導航 .-> B2', 'B5 <-. 系列導航 .-> B6',
+ 'B1 -. "乳豬" .-> PG', 'B1 -. "公司開年飯" .-> V1', 'B6 -. "公司春茗到會" .-> V1', 'B6 -. "索取報價" .-> Q', 'CG -. "春茗攻略" .-> B6', 'CG -. "訂購" .-> V1', 'LP -. "公司開工飯" .-> V1', 'B3 -. "企業賀年禮品" .-> GF',
  'B1 -. "年初一食齋" .-> VG', 'LP -. "FAQ：素食" .-> VG', 'LP -. "新春假期送貨" .-> DL', 'LP -. "大型活動報價" .-> Q', 'B2 -. "派對小食" .-> S1', 'LP <-. 中英版本 .-> EN']
 DIAG = mm('LR', nodes, edges)
 
 TL = '''<h2 id="time">時間表（2027 農曆新年：2 月 6 日）</h2><div class="card"><div class="tw"><table class="pmap"><tr><th>日子</th><th>工作</th><th>原因</th></tr>
-<tr><td>12 月內</td><td>B1 微調 Title、分類、系列導航</td><td>「團年飯」「開年飯」1 月開始升，現在改，1 月前重新收錄</td></tr>
-<tr><td>12 月底</td><td>確定開年飯套餐（名稱、人數、主菜、價錢、截單日）</td><td>LP 及產品頁需要真實資料</td></tr>
-<tr class=gap><td>1 月 5 日前</td><td>LP（中＋英）上線；B3 賀年禮盒上線；首頁 Hero／訊息條換新年</td><td>交易字高峰 1 月中至 2 月初；禮盒字更早</td></tr>
-<tr><td>1 月 10 日前</td><td>公司活動到會指南加公司開年飯及春茗；公司到會頁加字</td><td>公司開工飯多數 1 月中前落實</td></tr>
-<tr><td>1 月 12 日前</td><td>B2 新年食物上線</td><td>蘿蔔糕、年糕、全盒 1 月尾至 2 月初高峰</td></tr>
-<tr><td>1 月 23 日</td><td>尾禡：社交帖連去 CORP／LP</td><td>公司年尾飯日子</td></tr>
-<tr><td>2 月 21 日起</td><td>節後設定：LP 保留改「已完結」、產品缺貨及隱藏、首頁連結移除</td><td>跟聖誕節後同一做法，唔好 301</td></tr>
+<tr class=gap><td>1 月 2 日前</td><td><b>B1</b> 更新 Title、菜式推介、開年飯菜式及 FAQ</td><td>「團年飯」2 月 12,100、「開年飯」6,600，要趕在高峰前重新收錄</td></tr>
+<tr><td>1 月 5 日前</td><td><b>LP</b>（中＋英）上線；乳豬產品頁加字；首頁 Hero／訊息條換新年</td><td>交易字高峰 1 月中至 2 月初</td></tr>
+<tr><td>1 月 8 日前</td><td><b>B4</b> 新年習俗及禁忌上線，B1 習俗一節連去 B4</td><td>「新年剪頭髮」2 月 6,600、「新年禁忌」4,400、「新年習俗」3,600</td></tr>
+<tr><td>1 月 10 日前</td><td><b>B5</b> 撈起上線；公司到會頁及公司活動指南加「公司開年飯」</td><td>「撈起」2 月 9,900；公司開工飯多數 1 月中前落實</td></tr>
+<tr><td>1 月 12 日前</td><td><b>B2</b> 賀年食品上線</td><td>「賀年食品」1 月 4,400、2 月 8,100</td></tr>
+<tr><td>1 月 14 日前</td><td><b>B3</b> 新年送禮上線（時間不足可先不做）</td><td>「新年送禮」1 月 1,300、2 月 3,600；與到會關係較弱</td></tr>
+<tr><td>1 月 15 日前</td><td><b>B6</b> 春茗上線，同日把「春茗」移出公司活動指南標題</td><td>「春茗」2 月 4,400、3 月 3,600，高峰較遲</td></tr>
+<tr><td>1 月 23 日</td><td>尾禡：社交帖連去公司到會頁／LP</td><td>公司年尾飯日子</td></tr>
+<tr><td>2 月 22 日起</td><td>節後設定：LP 保留改「已完結」、產品缺貨及隱藏、首頁連結移除；B6 保留推廣至 3 月</td><td>送貨期 2 月 21 日完結；不要 301</td></tr>
 </table></div></div>'''
 
-GKPLIST = [r['kw'] for r in rows if r['vol'] is None]
-GKPBOX = f'''<h2 id="gkp">待 KP：請用 Keyword Planner 補數字（{len(GKPLIST)} 個）</h2><div class="card"><p style="margin:0 0 8px;font-size:14px;color:#6b6252">Semrush 香港中文字數據唔齊（好多新年字冇數字）。請喺 Google Keyword Planner「取得搜尋量和預測」貼入以下清單，地區揀香港，時間揀最近 12 個月，匯出後畀我，我會補返入表。</p><textarea readonly style="width:100%;height:120px;font-size:13px">{E(chr(10).join(GKPLIST))}</textarea></div>'''
+NODATA = [r['kw'] for r in rows if r['vol'] is None]
+GKPBOX = f'''<h2 id="gkp">KP 沒有數據的字（{len(NODATA)} 個）</h2><div class="card"><p style="margin:0;font-size:14px;line-height:1.7">{len(rows)} 個字已於 12-30 全部查過，不用再查。以下的字 KP 沒有數據，只作內文字眼，不作主字或廣告字：{E('、'.join(NODATA))}</p></div>'''
 
 CSS = open(os.path.join(HERE, 'core-kw.css'), encoding='utf-8').read() + DCSS + NAV_CSS + TOP_CSS + '''
 .pc{scroll-margin-top:16px}.pc .anc{margin-left:auto;text-decoration:none;font-size:15px;opacity:.55}.pc .anc:hover{opacity:1}.pc.hit{outline:3px solid #C8A24A;outline-offset:2px}
 .copied{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1A1A1A;color:#F7CE46;padding:8px 16px;border-radius:20px;font-size:14px;z-index:9}
-.pmap tr.gap td{background:#FFF8E6}'''
+.pmap tr.gap td{background:#FFF8E6}
+.num.n4{grid-template-columns:repeat(4,1fr);max-width:680px}@media(max-width:600px){.num.n4{grid-template-columns:1fr 1fr}}'''
 JS = r'''const sel=document.getElementById('pg'),typ=document.getElementById('typ');
 Object.entries(D.pages).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=k+' '+v;sel.appendChild(o)});
 [...new Set(D.rows.map(r=>r.typ))].forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;typ.appendChild(o)});
 const f=x=>x==null||x===''?'':Number(x).toLocaleString();
-const C=[['kw','關鍵字'],['pg','頁面'],['typ','角色'],['lang','語言'],['vol','平均月搜'],['kd','KD'],['pk','高峰月'],['gi','GSC 曝光'],['gp','GSC 排名'],['src','來源'],['use','用法']];
-const NUM=['vol','kd','gi','gp'];let sk='vol',sd=-1,cur=[];
+const C=[['kw','關鍵字'],['pg','頁面'],['typ','角色'],['lang','語言'],['vol','KP 月均'],['jan','1 月'],['feb','2 月'],['mar','3 月'],['comp','競爭'],['bid','首頁出價 HKD'],['ad','廣告／SEO'],['sv','Semrush 月均'],['kd','KD'],['gi','GSC 曝光'],['gp','GSC 排名'],['use','用法']];
+const NUM=['vol','jan','feb','mar','sv','kd','gi','gp'];let sk='feb',sd=-1,cur=[];
 function draw(){const pg=sel.value,tp=typ.value,q=document.getElementById('q').value.trim().toLowerCase();
 let rs=D.rows.filter(r=>(!pg||r.pg===pg)&&(!tp||r.typ===tp)&&(!q||r.kw.toLowerCase().includes(q)));
 rs.sort((a,b)=>{let x=a[sk],y=b[sk];if(NUM.includes(sk)){if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*sd}return String(x||'').localeCompare(String(y||''),'zh-HK')*sd});cur=rs;
@@ -258,23 +353,29 @@ function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)ret
 document.querySelectorAll('.pc .anc').forEach(a=>a.onclick=e=>{e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));goHash();(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>{const d=document.createElement('div');d.className='copied';d.textContent='已複製連結';document.body.appendChild(d);setTimeout(()=>d.remove(),1500);}).catch(()=>{});});
 window.addEventListener('hashchange',goHash);draw();setTimeout(goHash,200);'''
 
+PLAN = [('B1', '已上線，要更新', '1 月 2 日前'), ('B2', '新文章', '1 月 12 日前'), ('B3', '新文章', '1 月 14 日前'), ('B4', '新文章', '1 月 8 日前'), ('B5', '新文章', '1 月 10 日前'), ('B6', '新文章', '1 月 15 日前')]
+def _pr(pg):
+    k = next(r for r in rows if r['pg'] == pg and r['typ'] == '主要'); c, a, b, g = stats(pg)
+    return k['kw'], f"{k['jan']:,}", f"{k['feb']:,}", f'{b:,}'
+SUMT = '<h2 id="blogs">Blog 編號總表（B1 至 B6）</h2><div class="card"><table class="pmap own"><tr><th>編號</th><th>文章</th><th>主字</th><th>主字 1 月</th><th>主字 2 月</th><th>主攻字合計 2 月</th><th>狀態</th><th>上線／更新</th></tr>' + ''.join('<tr><td><b><a href="#{0}">{0}</a></b></td><td>{1}</td><td><mark>{2}</mark></td><td class=n>{3}</td><td class=n>{4}</td><td class=n>{5}</td><td>{6}</td><td>{7}</td></tr>'.format(k, PAGES[k][0].split('｜', 1)[1].split('（')[0], *_pr(k), st, dt) for k, st, dt in PLAN) + '</table><p class="foot">搜尋量＝KP 2026 年 1 月及 2 月；主攻字＝主要＋次要，不計只做一節的大字（例如蘿蔔糕、年初二）。2027 年初一早了 11 日，高峰預計較去年提早。</p></div>'
 DATA = json.dumps(dict(rows=rows, pages={k: v[0] for k, v in PAGES.items()}), ensure_ascii=False)
 page = f'''<!DOCTYPE html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>新年 CNY KW 分配｜Kitchen AO</title><style>{CSS}</style></head><body>
 {top_html('新年')}
 <header><h1>🧧 農曆新年（CNY）：架構圖＋KW 分配</h1>
-<p>資料：Semrush HK（2026-12-16）、GSC 近 3 個月（2026-09-14 至 12-14）、GKP 公司字（11-03）｜2026-12-16 初版：檢視現有團年飯 Blog，建議新增新年到會 LP、新年食物及賀年禮盒兩篇 Blog，公司開年飯及春茗併入現有頁｜2027 年團年飯 2 月 5 日、年初一 2 月 6 日、開年飯 2 月 7 日、元宵 2 月 20 日</p></header>
+<p>資料：KP 174 字（香港，2025-12 至 2026-11，匯出 12-30）、Semrush HK（12-30）、GSC（9-14 至 12-14；B1 另有 12-20 至 12-26）｜<b>2026-12-30 更新：</b>合併兩個關鍵字清單，Blog 定為 B1 至 B6｜2027 年團年飯 2 月 5 日、年初一 2 月 6 日、開年飯 2 月 7 日、元宵 2 月 20 日</p></header>
 <div class="wrap">
-{DSEC(DIAG, "架構圖（新年）", "12-16 初版：綠＝建議新增；黃＝已有要整理；藍＝已有。LP 及產品頁要等開年飯套餐資料。")}
-<div class="rule"><b>分工：</b><b>新年到會 LP</b> 負責所有訂購字（新年到會、開年飯到會、團年飯到會、團年飯外賣），1 月 5 日前上線；<b>B1 團年飯 Blog</b>（已有）負責「團年飯」「開年飯」資訊字，唔好再加交易字；<b>B2 新年食物</b>負責賀年糕點、全盒、年菜等大量資訊字；<b>B3 賀年禮盒</b>負責送禮字並連去客製化紀念品；公司開年飯及春茗併入<b>公司活動到會指南</b>及<b>公司到會頁</b>，唔另開新文。四篇用「新春派對必讀」系列導航互連，全部 CTA 去 LP。英文字全部交畀英文 LP。<br><b>同聖誕嘅分別：</b>新年對手（Kama、Bear）已有「新年到會」專頁排第 1，所以 LP 要早上線；Semrush 中文新年字數據唔齊，最後請用 GKP 補數（見頁底）。</div>
-<h2>頁面分配</h2><div class="grid1">{LP}{B1}{B2}{B3}{CORP}{PRD}{LPEN}</div>
-<div class="grid">{XC}</div>
+{DSEC(DIAG, "架構圖（新年）", "12-30 更新：開年飯留在 B1；加入 B4 新年習俗及禁忌、B5 撈起、B6 公司春茗及乳豬產品頁。")}
+{SUMT}
+<div class="rule"><b>分工：</b>訂購字（新年到會、團年飯到會／外賣、開年飯到會、新年外賣）全部交給 <b>LP</b>；資訊字分給 <b>B1 至 B6</b>，每個字只屬一頁；公司開年飯交給<b>公司到會頁</b>；乳豬字交給<b>乳豬產品頁</b>；英文字交給 <b>LP-EN</b>。六篇 Blog 用「新春派對必讀」系列導航互連，CTA 去 LP（B6 主要去公司到會頁）。<br><b>與 12-16 初版的分別：</b>①開年飯維持與團年飯同一篇（B1），B4 改為新年習俗及新年禁忌；②「春茗」由公司活動指南分拆成 B6；③新增 B5 撈起；④B2 主字由「新年食品」改為「賀年食品」；⑤B3 主字由「賀年禮盒」改為「新年送禮」；⑥盆菜字全部移到「不放」。B1、B2、B3 編號不變。</div>
+<h2>頁面分配</h2><div class="grid1">{LP}{B1}{B2}{B3}{B4}{B5}{B6}{CORP}{PRD}{LPEN}</div>
+<div class="grid">{COREC}{XC}</div>
 {TL}
 {GKPBOX}
 <h2 id="all">全部關鍵字</h2><div class="card">
 <div class="tools"><select id="pg"><option value="">全部頁面</option></select><select id="typ"><option value="">全部角色</option></select><input id="q" placeholder="搜尋關鍵字"><span id="cnt"></span><button class="dl" id="dl">⬇ 下載 CSV</button></div>
 <div class="tw"><table id="tb"></table></div>
-<p class="foot">平均月搜及 KD＝Semrush HK（12-16；公司字用 10-23 Semrush 或 11-03 GKP）；高峰月按 Semrush 近 12 個月趨勢（2025-11 至 2026-10）；GSC＝近 3 個月曝光／平均排名；「待 KP」＝未有數字，請用 Keyword Planner 補。</p></div>
+<p class="foot">KP 月均＝2025-12 至 2026-11 平均；1 至 3 月＝KP 2026 年該月搜尋；競爭及出價＝KP；Semrush 月均＝12-30 查詢，空白＝Semrush 沒有資料；KD＝Semrush 12-30，沒有新值時用 12-16；廣告／SEO：P1＝廣告主力、P2＝廣告次要、SEO＝用內容承接；GSC＝9-14 至 12-14 曝光／平均排名。</p></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 <script>try{{mermaid.initialize({{startOnLoad:true,securityLevel:'loose',flowchart:{{htmlLabels:true,curve:'basis'}}}});}}catch(e){{}}const D={DATA};{JS}</script>{NAV_JS}</body></html>'''
