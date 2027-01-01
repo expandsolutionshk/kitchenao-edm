@@ -289,6 +289,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}@media(max-widt
 .mnA .d u{font-size:13px}
 .sl .pc{font:700 24px/1.2 "Songti TC","AO Serif HK","Noto Serif TC",Georgia,serif;letter-spacing:.01em}
 @media(max-width:820px){.o4 .sq .ds,.o4 .vs .ds,.o4 .lh .ds{font-size:14px;line-height:1.65}.o4 .sq .ds{text-wrap:pretty}.o4s{gap:12px;margin:10px 0 22px}.o4s:before,.o4s:after{width:34px}.o4s h3{font-size:24px;letter-spacing:.08em;white-space:nowrap}}   /* 手機分類標題 24px，與賀年菜單分類一致 */
+body[data-b] .pills a{white-space:nowrap}@media(min-width:601px) and (max-width:780px){.pills{gap:6px;padding:0 12px}body[data-b="C2"] .pills a{font-size:14px;letter-spacing:0;padding-left:36px;padding-right:2px}}   /* 小平板按鈕不拆行 */
 
 /* 撈起動畫 v5 */
 .lhp{position:relative;filter:none}.lhp img{filter:drop-shadow(0 14px 16px rgba(30,0,5,.5))}.chop{position:absolute;left:0;top:0;width:100%;height:auto;overflow:visible;pointer-events:none}
@@ -302,6 +303,7 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}@media(max-widt
 @keyframes ckW1{0%,40.0%{transform:none}45.4%{transform:translateY(-5px) scale(1.12) rotate(-2deg)}49.7%{transform:scale(.98)}52.3%,100%{transform:none}}
 @keyframes ckW2{0%,45.4%{transform:none}49.2%{transform:translateY(-3px) scale(1.1)}53.1%{transform:scale(.98)}56.2%,100%{transform:none}}
 @media(max-width:820px){.sec.o4{overflow:clip}.chop .ck{filter:none}.wds{width:167px;margin:0 auto 6px}}
+.w8 *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.chop{display:none}.wds .w1,.wds .w2{animation:none}}
 </style></head><body class="tD" data-b="C2">
 
@@ -355,4 +357,11 @@ if(window.matchMedia&&matchMedia('(hover:hover)').matches){c.addEventListener('m
 window.addEventListener('scroll',function(){var y=window.pageYOffset,down=y>ly,r=c.getBoundingClientRect(),h=window.innerHeight,bar=document.getElementById('nvb'),t=bar?Math.max(0,bar.getBoundingClientRect().bottom):0;ly=y;
 if(r.bottom<0||r.top>h){ready=true;return}
 if(!calm&&down&&ready&&r.top>=Math.min(t,160)-20&&r.bottom<=h-40){ready=false;turn(360,1.5)}},{passive:true})})();
-</script></body></html>
+</script><script>(function(){var c=document.querySelector(".chop"),w=document.querySelector(".wds");if(!c)return;if(!w)return;if(!window.IntersectionObserver)return;
+var on=false,pl=c.parentNode,see={p:false,w:false};
+function set(t){[c,w].forEach(function(e){if(e.getAnimations)e.getAnimations({subtree:true}).forEach(function(a){a.currentTime=t})})}
+function stop(){on=false;c.classList.add("w8");w.classList.add("w8");set(0)}
+function go(){if(on)return;on=true;c.classList.remove("w8");w.classList.remove("w8");set(500)}
+stop();
+new IntersectionObserver(function(r){r.forEach(function(e){if(e.intersectionRatio>=.75)go()})},{threshold:[0,.75,1],rootMargin:"0px 0px -76px 0px"}).observe(w);
+var o=new IntersectionObserver(function(r){r.forEach(function(e){see[e.target===w?"w":"p"]=e.isIntersecting});if(!see.p)if(!see.w)if(on)stop()});o.observe(w);o.observe(pl)})()</script></body></html>
