@@ -350,13 +350,10 @@ if(end)hit=L.reduce(function(p,a){var s=document.getElementById(a.getAttribute('
 if(hit===cur)return;cur=hit;L.forEach(function(a){var on=a===hit;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 function q(){if(!tick)tick=requestAnimationFrame(spy)}
 window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);window.addEventListener('load',q);q()})();
-/* 玉羊迎春金圓章：向下滾動進入畫面時轉 360 度；滑鼠移上轉到小羊，移開再轉回正面（永遠同一方向，像金幣） */
-(function(){var c=document.querySelector('.intro .yy');if(!c)return;var f=c.querySelector('.fl'),deg=0,ready=true,ly=window.pageYOffset,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* 玉羊迎春金圓章：只在滑鼠移上時轉到小羊，移開再轉回正面（永遠同一方向，像金幣） */
+(function(){var c=document.querySelector('.intro .yy');if(!c)return;var f=c.querySelector('.fl'),deg=0,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function turn(d,s){deg+=d;f.style.transition=calm?'none':'transform '+s+'s cubic-bezier(.35,.05,.25,1)';f.style.transform='translateZ(-3px) rotateY('+deg+'deg)'}
-if(window.matchMedia&&matchMedia('(hover:hover)').matches){c.addEventListener('mouseenter',function(){c.classList.add('hv');turn(180,.7)});c.addEventListener('mouseleave',function(){c.classList.remove('hv');turn(180,.7)})}
-window.addEventListener('scroll',function(){var y=window.pageYOffset,down=y>ly,r=c.getBoundingClientRect(),h=window.innerHeight,bar=document.getElementById('nvb'),t=bar?Math.max(0,bar.getBoundingClientRect().bottom):0;ly=y;
-if(r.bottom<0||r.top>h){ready=true;return}
-if(!calm&&down&&ready&&r.top>=Math.min(t,160)-20&&r.bottom<=h-40){ready=false;turn(360,1.5)}},{passive:true})})();
+if(window.matchMedia&&matchMedia('(hover:hover)').matches){c.addEventListener('mouseenter',function(){c.classList.add('hv');turn(180,.7)});c.addEventListener('mouseleave',function(){c.classList.remove('hv');turn(180,.7)})}})();
 </script><script>(function(){var c=document.querySelector(".chop"),w=document.querySelector(".wds");if(!c)return;if(!w)return;if(!window.IntersectionObserver)return;
 var on=false,pl=c.parentNode,see={p:false,w:false};
 function set(t){[c,w].forEach(function(e){if(e.getAnimations)e.getAnimations({subtree:true}).forEach(function(a){a.currentTime=t})})}
